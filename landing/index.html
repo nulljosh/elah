@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="tokens.css?v=3">
 <link rel="stylesheet" href="landing.css?v=4">
-<link rel="stylesheet" href="hero.css?v=4">
+<link rel="stylesheet" href="hero.css?v=5">
 <script src="landing.js" defer></script>
 </head>
 <body>
@@ -40,16 +40,34 @@
      David Slays Goliath, Saul Attempts to Kill David, David Shows Saul How He Spared His Life, David Mourns the Death of Absalom. -->
 <main id="top">
 <section class="hero" id="hero">
-  <div class="hero-bg" aria-hidden="true" inert><div class="ewall" id="ewall"></div></div>
+  <div class="backdrop" aria-hidden="true" inert><div class="ground" id="board"></div></div>
+  <div class="sky" id="sky" aria-hidden="true" inert></div>
   <div class="wrap center hero-copy">
     <p class="label">Elah &middot; Nine Bibles, offline, on your iPhone, iPad and Mac</p>
-    <h1><a href="read">Read the Bible, anywhere</a></h1>
-    <p class="lead">It opens on David and Goliath.</p>
+    <h1><a href="read">Read the Bible, anywhere.</a></h1>
+    <p class="lead">It opens on David and Goliath. Read it, hear it, keep what matters.</p>
     <div class="cta">
       <a class="btn btn-solid" href="read">Read 1 Samuel 17</a>
       <a class="btn btn-ghost" href="#features">See what it does</a>
     </div>
+    <p class="readout" aria-hidden="true"><span class="ref" id="rRef">1 Sam 17:40</span><span class="said" id="rSaid"></span></p>
     <p class="fine">Free. Works offline. No account, no ads.</p>
+  </div>
+</section>
+
+<section class="sec field" id="screens">
+  <div class="wrap center">
+    <div class="reveal">
+      <i class="mark" aria-hidden="true"></i>
+      <p class="label">1 Samuel 17:45</p>
+      <p class="verse">Thou comest to me with a sword, and with a spear, and with a shield: but I come to thee in the name of the LORD of hosts.</p>
+    </div>
+  </div>
+  <div class="shots reveal">
+    <picture><source media="(prefers-color-scheme: dark)" srcset="shots/dark-bible.jpg"><img src="shots/light-bible.jpg" alt="1 Samuel 17 in the reader, with a highlight and a bookmark" width="600" height="1304" loading="lazy"></picture>
+    <picture><source media="(prefers-color-scheme: dark)" srcset="shots/dark-today.jpg"><img src="shots/light-today.jpg" alt="Today: continue reading and the verse of the day" width="600" height="1304" loading="lazy"></picture>
+    <picture><source media="(prefers-color-scheme: dark)" srcset="shots/dark-search.jpg"><img src="shots/light-search.jpg" alt="Search for smooth stones" width="600" height="1304" loading="lazy"></picture>
+    <picture><source media="(prefers-color-scheme: dark)" srcset="shots/dark-saved.jpg"><img src="shots/light-saved.jpg" alt="Saved notes" width="600" height="1304" loading="lazy"></picture>
   </div>
 </section>
 
@@ -77,22 +95,6 @@
   </div>
 </section>
 
-<section class="sec field" id="screens">
-  <div class="wrap center">
-    <div class="reveal">
-      <i class="mark" aria-hidden="true"></i>
-      <p class="label">1 Samuel 17:45</p>
-      <p class="verse">Thou comest to me with a sword, and with a spear, and with a shield: but I come to thee in the name of the LORD of hosts.</p>
-    </div>
-  </div>
-  <div class="shots reveal">
-    <picture><source media="(prefers-color-scheme: dark)" srcset="shots/dark-bible.jpg"><img src="shots/light-bible.jpg" alt="1 Samuel 17 in the reader, with a highlight and a bookmark" width="600" height="1304" loading="lazy"></picture>
-    <picture><source media="(prefers-color-scheme: dark)" srcset="shots/dark-today.jpg"><img src="shots/light-today.jpg" alt="Today: continue reading and the verse of the day" width="600" height="1304" loading="lazy"></picture>
-    <picture><source media="(prefers-color-scheme: dark)" srcset="shots/dark-search.jpg"><img src="shots/light-search.jpg" alt="Search for smooth stones" width="600" height="1304" loading="lazy"></picture>
-    <picture><source media="(prefers-color-scheme: dark)" srcset="shots/dark-saved.jpg"><img src="shots/light-saved.jpg" alt="Saved notes" width="600" height="1304" loading="lazy"></picture>
-  </div>
-</section>
-
 <section class="sec plats" id="get">
   <div class="wrap center">
     <p class="label reveal">Get it</p>
@@ -114,7 +116,7 @@
     <nav class="foot-cols" aria-label="Footer">
       <div><p class="label">Elah</p><a href="read">Read online</a><a href="#features">Features</a><a href="#get">Get the app</a><a href="support">Support</a></div>
       <div><p class="label">Source</p><a href="https://github.com/nulljosh/elah">GitHub</a><a href="https://github.com/nulljosh/elah/blob/main/WHITEPAPER.md">Whitepaper</a><a href="https://github.com/nulljosh/elah/blob/main/docs/roadmap.md">Roadmap</a></div>
-      <div><p class="label">More</p><a href="mailto:trommatic@icloud.com?subject=Elah">Feedback</a><a href="https://jaybulb.com">More apps</a><a href="#top">Back to top</a></div>
+      <div><p class="label">More</p><a href="mailto:info@jaybulb.com?subject=Elah">Feedback</a><a href="https://jaybulb.com">More apps</a><a href="#top">Back to top</a></div>
     </nav>
   </div>
   <figure class="xref">
@@ -125,6 +127,6 @@
 </footer>
 
 <script src="footer-band.js?v=3" defer></script>
-<script src="hero.js?v=6" defer></script>
+<script src="hero.js?v=7" defer></script>
 </body>
 </html>

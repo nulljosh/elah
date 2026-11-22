@@ -1,32 +1,77 @@
-/* Hero: one open page of 1 Samuel 17 behind the copy, set like a printed Bible: running head, drop cap,
-   three columns with rules, the reader's highlight walking the verses. Text and parallax in hero.js. */
-.hero { position: relative; isolation: isolate; overflow: hidden; min-height: calc(100svh - 56px); display: grid; align-items: center; padding: var(--sp-8) 0; }
-.hero-copy { position: relative; z-index: 2; }
-.hero::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse 46% 42% at 50% 52%, var(--bg) 58%, color-mix(in srgb, var(--bg) 70%, transparent) 78%, transparent 100%); }
-.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30%; z-index: 1; pointer-events: none; background: linear-gradient(transparent, var(--bg)); }
-/* the page sits flat, then as you scroll it drifts slower than the copy, tilts back and recedes like a book laid down */
-.hero-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; perspective: 1400px; perspective-origin: 50% 0; }
-.ewall { transform-origin: 50% 100%; transform: translate3d(0, var(--py, 0px), 0) rotateX(calc(var(--p, 0) * 14deg)) scale(calc(1 - var(--p, 0) * .08)); will-change: transform; }
+/* Hero, after Keyrate and Plank: one scene in Elah's own objects. An open page of 1 Samuel 17 lies tilted on the desk
+   under the title; one verse at a time is read (Read), outlined word by word as if spoken (Listen) and highlighted in
+   one of the app's four colours (Keep). Loose reference tiles (Gen 1, Ps 23, Jn 3:16) drift around it at three depths.
+   hero.js moves every layer at its own scroll speed and leans the scene away from the pointer. */
+.hero { position: relative; isolation: isolate; overflow: hidden; min-height: calc(100svh - 56px); display: flex; flex-direction: column; align-items: center;
+        padding: clamp(72px, 13vh, 144px) 0 calc(var(--ln) * 12); --ln: clamp(18px, 2.4vw, 30px); }
+.hero-copy { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; }
+.hero h1 { font-size: clamp(44px, 7vw, 92px); letter-spacing: -.035em; line-height: 1.02; max-width: 11em; }
 .hero h1 a { color: inherit; text-decoration: none; }
+.hero .lead { font-size: clamp(17px, 1.6vw, 20px); line-height: 1.5; margin-top: 20px; color: var(--sub); }
+.hero .cta { margin-top: 32px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.hero .btn { height: 46px; padding: 0 22px; font-size: 16px; }
 
-.ewall { position: absolute; inset: var(--sp-6) clamp(16px, 4vw, 64px) 0; max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; --o: .9; opacity: max(0, calc(var(--o) * (1 - var(--p, 0) * 1.6))); text-align: left; overflow: hidden; }
-.ep-hd { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-4); padding-bottom: var(--sp-3); margin-bottom: var(--sp-5); border-bottom: 1px solid var(--line); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--sub); }
-.ep-hd b { font-family: var(--serif); font-size: 15px; letter-spacing: .06em; color: var(--text); }
-.ep-txt { flex: 1; min-height: 0; columns: 3; column-gap: var(--sp-7); column-rule: 1px solid var(--line); column-fill: auto; font-family: var(--serif); font-size: 18px; line-height: 30px; color: color-mix(in srgb, var(--text) 52%, var(--bg)); text-align: justify; hyphens: auto; -webkit-hyphens: auto; text-wrap: pretty; }
-.ep-txt sup { line-height: 0; vertical-align: .55em; font-family: var(--font); font-size: 10px; font-weight: 700; color: var(--accent); margin: 0 2px 0 1px; }
-.ep-txt span { border-radius: 3px; transition: background .6s ease, color .6s ease; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-/* ink in: the verses print one after another when the page opens */
-.js-ink .ep-txt span { opacity: 0; animation: ink .9s cubic-bezier(.2, .7, .2, 1) forwards; animation-delay: calc(var(--i) * 28ms + 150ms); }
-.js-ink .ep-hd, .js-ink .ep-cap { opacity: 0; animation: ink 1.2s ease forwards; }
-@keyframes ink { from { opacity: 0; filter: blur(3px); } to { opacity: 1; filter: none; } }
-.ep-txt span.on { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--text); }
-.ep-cap { float: left; font-style: normal; font-size: 92px; line-height: 76px; font-weight: 700; color: var(--accent); margin: 4px 10px 0 0; }
-@media (max-width: 1000px) { .ep-txt { columns: 2; } }
-@media (max-width: 600px) {
-  .ep-txt { columns: 1; font-size: 16px; line-height: 26px; }
-  .ep-hd span:last-child { display: none; }
-  .ewall { --o: .7; }
-  .hero::before { background: radial-gradient(ellipse 120% 44% at 50% 50%, var(--bg) 60%, transparent 100%); }
-  .nav { grid-template-columns: auto 1fr; } .nav-brand { grid-column: 1; } .nav-end { grid-column: 2; justify-self: end; }
+/* the ground: a Bible page tilted onto the desk, feathered at the edges, a clearing behind the title */
+.backdrop { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+            -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+.backdrop::after { content: ""; position: absolute; inset: 0;
+            background: radial-gradient(ellipse 46% 40% at 50% 30%, color-mix(in srgb, var(--bg) 94%, transparent),
+                        color-mix(in srgb, var(--bg) 55%, transparent) 70%, color-mix(in srgb, var(--bg) 10%, transparent)); }
+.ground { position: absolute; left: 0; right: 0; bottom: calc(var(--ln) * -1.5); display: flex; justify-content: center; will-change: transform;
+          -webkit-mask-image: radial-gradient(ellipse 62% 80% at 50% 40%, #000 55%, transparent 100%);
+          mask-image: radial-gradient(ellipse 62% 80% at 50% 40%, #000 55%, transparent 100%); }
+.pg { width: min(1180px, 120vw); transform: perspective(1500px) rotateX(38deg); transform-origin: 50% 100%;
+      background: var(--surface); border: 1px solid var(--line); border-radius: calc(var(--ln) * .6);
+      box-shadow: 0 calc(var(--ln) * .4) 0 var(--line), 0 40px 80px -30px rgba(0, 0, 0, .25); overflow: hidden; }
+.pg-bar { display: flex; align-items: center; gap: calc(var(--ln) * .5); padding: calc(var(--ln) * .5) calc(var(--ln) * .9); border-bottom: 1px solid var(--line);
+          font: 600 calc(var(--ln) * .5)/1 var(--font); letter-spacing: .1em; text-transform: uppercase; color: var(--sub); }
+.pg-bar b { font: 700 calc(var(--ln) * .62)/1 var(--serif); letter-spacing: .04em; text-transform: none; color: var(--text); }
+.stages { margin-left: auto; display: flex; gap: calc(var(--ln) * .25); }
+.stages span { padding: calc(var(--ln) * .16) calc(var(--ln) * .4); border-radius: 999px; border: 1px solid var(--line); transition: background-color .25s, color .25s, border-color .25s; }
+.stages span.on { background: var(--btn); border-color: var(--btn); color: #fff; }
+.stages span.done { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
+.txt { margin: 0; padding: calc(var(--ln) * .7) calc(var(--ln) * 1.2); columns: 2; column-gap: calc(var(--ln) * 1.6); column-rule: 1px solid var(--line);
+       font: calc(var(--ln) * .66)/var(--ln) var(--serif); color: color-mix(in srgb, var(--text) 62%, var(--surface)); text-align: justify; hyphens: auto; -webkit-hyphens: auto;
+       height: calc(var(--ln) * 14); }
+.txt sup { line-height: 0; vertical-align: .55em; font: 700 calc(var(--ln) * .36)/0 var(--font); color: var(--accent); margin: 0 2px 0 1px; }
+.txt .v { border-radius: 3px; transition: background-color .5s, color .5s; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.txt .v.read { color: var(--text); }
+.txt .w { border-radius: 3px; transition: box-shadow .15s; }
+.txt .w.say { box-shadow: 0 0 0 2px var(--accent); color: var(--text); }
+.txt .v.hl-1 { background: color-mix(in srgb, #f5c542 34%, transparent); color: var(--text); }
+.txt .v.hl-2 { background: color-mix(in srgb, #5cc98a 30%, transparent); color: var(--text); }
+.txt .v.hl-3 { background: color-mix(in srgb, #5c9df5 30%, transparent); color: var(--text); }
+.txt .v.hl-4 { background: color-mix(in srgb, #ef7fa8 30%, transparent); color: var(--text); }
+@media (prefers-color-scheme: dark) { .pg { box-shadow: 0 calc(var(--ln) * .4) 0 var(--line), 0 40px 80px -30px rgba(0, 0, 0, .7); } }
+
+/* the sky: reference tiles at three depths, a few lit in Elah blue */
+.sky { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden;
+       -webkit-mask-image: linear-gradient(#000 58%, transparent); mask-image: linear-gradient(#000 58%, transparent); }
+.sky .layer { position: absolute; inset: 0; will-change: transform; }
+.tok { position: absolute; display: grid; place-items: center; height: var(--s); min-width: var(--s); padding: 0 calc(var(--s) * .3);
+       border-radius: calc(var(--s) * .22); background: var(--surface); border: 1px solid var(--line); box-shadow: 0 calc(var(--s) * .06) 0 var(--line);
+       font: 700 calc(var(--s) * .38)/1 var(--serif); color: var(--sub); white-space: nowrap; user-select: none;
+       animation: drift ease-in-out infinite alternate; }
+.tok.hot { color: var(--accent); outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 2px; }
+.sky .far .tok { filter: blur(.8px); }
+.sky .near .tok { filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .14)); }
+@keyframes drift { from { transform: translateY(-10px) rotate(var(--r)); } to { transform: translateY(10px) rotate(calc(var(--r) + 6deg)); } }
+
+/* the readout under the buttons: the reference, then the verse as it is read */
+.readout { margin-top: 28px; display: flex; align-items: center; gap: 12px; max-width: min(92vw, 640px); font: 16px/1.4 var(--serif);
+           color: var(--sub); white-space: nowrap; }
+.readout .ref { flex: none; padding: 4px 10px; border-radius: 999px; font: 600 13px/1.4 var(--font);
+                background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+.readout .said { overflow: hidden; text-overflow: ellipsis; min-height: 1.4em; }
+.readout .said::after { content: ""; display: inline-block; width: 2px; height: 1.05em; margin-left: 2px; vertical-align: -.18em; background: var(--accent); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.hero .fine { margin-top: 16px; }
+
+@media (max-width: 560px) {
+  .hero { --ln: 4.6vw; padding-bottom: calc(var(--ln) * 13); }
+  .pg { width: 150vw; transform: perspective(900px) rotateX(32deg); }
+  .stages span:nth-child(n+3) { display: none; }
+  .readout { font-size: 14px; }
 }
-@media (prefers-reduced-motion: reduce) { .ep-txt span { transition: none; } .ewall { transform: none; } }
+@media (max-width: 600px) { .nav { grid-template-columns: auto 1fr; } .nav-brand { grid-column: 1; } .nav-end { grid-column: 2; justify-self: end; } }
+@media (prefers-reduced-motion: reduce) { .tok { animation: none; } .readout .said::after { animation: none; } .txt .v, .txt .w { transition: none; } }
