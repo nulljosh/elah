@@ -1,0 +1,28 @@
+Name (<=40 chars):
+Elah
+
+Tagline (<=60 chars):
+Nine public domain Bibles, offline, no account.
+
+Description (<=260 chars):
+Nine public domain Bibles on iPhone, iPad and Mac: KJV, ASV, BBE, BSB, Darby, Geneva, NHEB, Webster and YLT. It opens on David and Goliath, works offline, and lets you highlight, bookmark and note verses. No account, no ads, no tracking. Free.
+
+Topics (3):
+Books, iOS, Mac
+
+First comment (maker story):
+This started as a reader called Bible. I renamed it Elah after the valley where David met Goliath, and it still opens there, on 1 Samuel 17. One button takes you back to that chapter whenever you wander off.
+
+The web reader is one search box. Type Psalm 23, John 3:16 or 1 Samuel 17:45-47 and it reads the passage. It stores nothing, asks for no account and runs no server of its own. Light and dark follow your system.
+
+The native app is where the rest lives. It carries nine public domain Bibles, the King James, ASV, BBE, BSB, Darby, Geneva, NHEB, Webster and Young's, all built in, so it works offline on iPhone, iPad and Mac. Highlight, bookmark and note any verse, search the whole Bible, follow cross references on a map, read the verse of the day, or have a chapter read aloud.
+
+No account, no ads, no tracking. It is free, and it will stay free. Happy to answer questions in the comments.
+
+Pricing line:
+Free.
+
+Links:
+Web: https://elah.jaybulb.com
+App Store: https://apps.apple.com/app/id6829146794
+GitHub: https://github.com/nulljosh/elah
