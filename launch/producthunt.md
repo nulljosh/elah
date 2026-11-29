@@ -26,3 +26,5 @@ Links:
 Web: https://elah.jaybulb.com
 App Store: https://apps.apple.com/app/id6829146794
 GitHub: https://github.com/nulljosh/elah
+
+Post: https://www.producthunt.com/posts/new/6NLKW6S5TFGLHFIJX6EW3IN2EEXEIHVW5C (scheduled Dec 2 2026, 12:01 a.m. PT)
