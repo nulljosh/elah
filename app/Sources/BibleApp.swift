@@ -176,7 +176,7 @@ struct ReaderView: View {
 
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {
         ToolbarItem(placement: .navigation) {
-            Button { go(.home) } label: { Label("David and Goliath", systemImage: "house") }
+            Button { go(.home) } label: { Label("Home", systemImage: "house").labelStyle(.iconOnly) } // opens David and Goliath; icon only, no title
         }
         ToolbarItem(placement: .principal) {
             Button { picking = true } label: {
