@@ -15,6 +15,14 @@ final class BibleTests: XCTestCase {
         }
     }
 
+    func testVersesAreColouredLinks() {
+        let r = VerseRef(place: .home, verse: 12)
+        XCTAssertFalse(bible.crossRefs(r).isEmpty, "1 Timothy 2:12 links somewhere")
+        let t = try! XCTUnwrap(bible.reach(r))
+        XCTAssertTrue((0...1).contains(t))
+        XCTAssertEqual(bible.reach(r, to: VerseRef(place: .home, verse: 1)), 0, "same chapter is the nearest colour")
+    }
+
     func testHomeIsFirstTimothy2() {
         XCTAssertEqual(bible.title(.home), "1 Timothy 2")
         XCTAssertEqual(bible.ref("1 Timothy 2:12")?.place, .home)
@@ -141,6 +149,34 @@ final class ScopeTests: XCTestCase {
         for plate in Plate.all {
             XCTAssertNotNil(plate.image, plate.id)
             XCTAssertFalse(Bible.shared.verses(plate.place).isEmpty, plate.id)
+        }
+    }
+}
+
+final class LinkedVerseRenderTests: XCTestCase {
+    /// Renders 1 Timothy 2 as the reader draws it, light and dark, so the link colours can be checked by eye.
+    @MainActor func testLinkedChapterRenders() throws {
+        let bible = Bible.shared, marks = Marks(defaults: UserDefaults(suiteName: "render-test")!)
+        for dark in [false, true] {
+            let page = VStack(alignment: .leading, spacing: 12) {
+                Text("1 Timothy 2").font(.system(size: 34, weight: .bold))
+                ForEach(Array(bible.verses(.home).prefix(15).enumerated()), id: \.offset) { i, v in
+                    let ref = VerseRef(place: .home, verse: i + 1)
+                    VerseRow(number: i + 1, text: v, size: 19, marks: marks, ref: ref, cite: "",
+                             link: bible.reach(ref).map { Theme.link($0, dark: dark) })
+                }
+            }
+            .padding(32).frame(width: 720).background(dark ? Color.black : Color.white)
+            .environment(\.colorScheme, dark ? .dark : .light)
+            let r = ImageRenderer(content: page); r.scale = 2
+            let url = FileManager.default.temporaryDirectory.appendingPathComponent("linked-\(dark ? "dark" : "light").png")
+            #if os(macOS)
+            let img = try XCTUnwrap(r.nsImage), rep = NSBitmapImageRep(data: try XCTUnwrap(img.tiffRepresentation))!
+            try rep.representation(using: .png, properties: [:])!.write(to: url)
+            #else
+            try XCTUnwrap(r.uiImage?.pngData()).write(to: url)
+            #endif
+            print("RENDERED \(url.path)")
         }
     }
 }

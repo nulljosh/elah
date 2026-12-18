@@ -65,6 +65,8 @@ struct VerseRow: View {
     @ObservedObject var marks: Marks
     let ref: VerseRef
     let cite: String
+    /// The verse's link colour, by how far its strongest cross reference reaches; nil draws plain text.
+    var link: Color? = nil
     @State private var editing = false
     @State private var sharingImage = false
     @State private var showingRefs = false
@@ -74,7 +76,8 @@ struct VerseRow: View {
         let mark = marks.highlight(ref)
         HStack(alignment: .firstTextBaseline, spacing: 0) {
             (Text("\(number) ").font(.system(size: size * 0.6, weight: .semibold)).foregroundColor(Theme.secondary)
-             + Text(text).font(serif ? .system(size: size, design: .serif) : Theme.sans(size)))
+             + Text(text).font(serif ? .system(size: size, design: .serif) : Theme.sans(size))
+                .foregroundColor(link ?? .primary).underline(link != nil, color: (link ?? .clear).opacity(0.35)))
                 .lineSpacing(size * spacing)
             if marks.note(ref) != nil {
                 Image(systemName: "note.text").font(.caption).foregroundStyle(Theme.accent).padding(.leading, 6)
@@ -90,6 +93,9 @@ struct VerseRow: View {
         .overlay(RoundedRectangle(cornerRadius: 6).stroke(Theme.accent, lineWidth: speaking ? 2 : 0))
         .animation(.easeInOut(duration: 0.2), value: speaking)
         .contentShape(Rectangle())
+        .onTapGesture { if link != nil { showingRefs = true } }
+        .accessibilityAddTraits(link != nil ? .isLink : [])
+        .accessibilityHint(link != nil ? "Shows cross references" : "")
         .contextMenu {
             Menu("Highlight") {
                 ForEach(Marks.colors.indices, id: \.self) { i in
@@ -136,13 +142,16 @@ struct VerseRow: View {
     }
 }
 
-/// Verses that speak to this one. Tap one to read its chapter.
+/// Verses that speak to this one, coloured by how far each reaches. Tap one to jump to it.
 struct CrossRefSheet: View {
     let ref: VerseRef
     let cite: String
     @AppStorage("book") private var book = Place.home.book
     @AppStorage("chapter") private var chapter = Place.home.chapter
+    @AppStorage("jumpVerse") private var jump = 0
+    @AppStorage("trail") private var trail = ""
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.colorScheme) private var scheme
     private let bible = Bible.shared
 
     var body: some View {
@@ -151,9 +160,16 @@ struct CrossRefSheet: View {
                 let refs = bible.crossRefs(ref)
                 if refs.isEmpty { Text("No cross references for this verse.").foregroundStyle(.secondary) }
                 ForEach(refs, id: \.key) { r in
-                    Button { book = r.place.book; chapter = r.place.chapter; dismiss() } label: {
+                    let colour = Theme.link(bible.reach(ref, to: r) ?? 0, dark: scheme == .dark)
+                    Button {
+                        trail = (trail.split(separator: ",").map(String.init) + [ref.key]).suffix(20).joined(separator: ",")
+                        book = r.place.book; chapter = r.place.chapter; jump = r.verse; dismiss()
+                    } label: {
                         VStack(alignment: .leading, spacing: 6) {
-                            Text("\(bible.title(r.place)):\(r.verse)").font(.subheadline.weight(.semibold)).foregroundStyle(Theme.accent)
+                            HStack(spacing: 8) {
+                                Circle().fill(colour).frame(width: 10, height: 10).accessibilityHidden(true)
+                                Text("\(bible.title(r.place)):\(r.verse)").font(.subheadline.weight(.semibold)).foregroundStyle(colour)
+                            }
                             Text(bible.verses(r.place)[r.verse - 1]).foregroundStyle(.primary).lineLimit(3)
                         }
                         .padding(.vertical, 4)

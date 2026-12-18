@@ -7,6 +7,7 @@ cp brand/tokens.css brand/mark.svg icon.svg landing/
 cp brand/tokens.css brand/icon-1024.png landing/brand/
 cp fonts/*.woff2 fonts/OFL.txt landing/fonts/
 mkdir -p landing/v && for v in kjv bsb asv nheb ylt darby webster bbe geneva; do cp app/Sources/Resources/$v.json landing/v/; done
+cp app/Sources/Resources/xrefs.json landing/v/
 cp favicon.svg favicon-32.png apple-touch-icon.png landing/ 2>/dev/null || true
 [ "$1" = "--copy-only" ] && exit 0
 npx wrangler deploy

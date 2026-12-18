@@ -51,19 +51,33 @@ extension Theme {
     static let arcDark: [UInt32] = [0xf2c14e, 0xf28a52, 0xef6b86, 0xa98af2, 0x6ea8ff]
 
     /// A colour along the palette, t from 0 (ochre) to 1 (blue).
-    static func arc(_ t: Double, dark: Bool) -> Color {
+    /// A verse link's colour: the arc colour, darkened in light mode so text keeps 4.5:1 on white.
+    static func link(_ t: Double, dark: Bool) -> Color { arc(t, dark: dark, shade: dark ? 0 : 0.32) }
+
+    static func arc(_ t: Double, dark: Bool, shade: Double = 0) -> Color {
         let stops = dark ? arcDark : arcLight
         let f = min(Double(stops.count - 1) - 0.0001, max(0, t) * Double(stops.count - 1))
         let i = Int(f), u = f - Double(i)
         func c(_ hex: UInt32, _ shift: UInt32) -> Double { Double(hex >> shift & 0xff) / 255 }
         let a: UInt32 = stops[i], b: UInt32 = stops[i + 1]
         func mix(_ shift: UInt32) -> Double { let x: Double = c(a, shift), y: Double = c(b, shift); return x + (y - x) * u }
-        return Color(red: mix(16), green: mix(8), blue: mix(0))
+        let k = 1 - shade
+        return Color(red: mix(16) * k, green: mix(8) * k, blue: mix(0) * k)
     }
 }
 
 /// Where an arc sits on the palette: how far it reaches, eased so the many short links still read warm.
-private func reach(_ span: Int, of count: Int) -> Double { pow(Double(span) / Double(max(1, count - 1)), 0.45) }
+func arcReach(_ span: Int, of count: Int) -> Double { pow(Double(span) / Double(max(1, count - 1)), 0.45) }
+
+extension Bible {
+    /// How far a cross reference reaches on the arc palette, 0 (next door) to 1 (across the Bible). With no target,
+    /// the verse's strongest reference; nil when it has none.
+    func reach(_ from: VerseRef, to: VerseRef? = nil) -> Double? {
+        guard let t = to ?? crossRefs(from).first else { return nil }
+        let m = ArcMap.shared
+        return arcReach(abs(m.index(t.place) - m.index(from.place)), of: m.count)
+    }
+}
 
 /// One upper half ellipse from x0 to x1 on the baseline.
 private func arcPath(_ x0: CGFloat, _ x1: CGFloat, base: CGFloat, ratio: CGFloat) -> Path {
@@ -97,7 +111,7 @@ private struct ArcField: View, Equatable {
             guard map.count > 0 else { return }
             var paths = [[Path]](repeating: [Path](repeating: Path(), count: 3), count: buckets)
             for arc in map.arcs {
-                let t: Double = reach(arc.span, of: map.count) * Double(buckets)
+                let t: Double = arcReach(arc.span, of: map.count) * Double(buckets)
                 let c: Int = min(buckets - 1, Int(t))
                 let strength: Double = (Double(arc.weight) / maxW).squareRoot() * 3
                 let w: Int = min(2, Int(strength))
@@ -166,7 +180,7 @@ struct ArcMapView: View {
                 Canvas { ctx, size in
                     let L = Layout(size: size, count: map.count)
                     for arc in map.arcs(touching: chapter).reversed() {
-                        let colour: Color = Theme.arc(reach(arc.span, of: map.count), dark: dark)
+                        let colour: Color = Theme.arc(arcReach(arc.span, of: map.count), dark: dark)
                         let path: Path = arcPath(L.x(arc.a), L.x(arc.b), base: L.base, ratio: L.ratio)
                         ctx.stroke(path, with: GraphicsContext.Shading.color(colour), lineWidth: 1.6)
                     }
@@ -226,7 +240,7 @@ struct ArcMapView: View {
                     let span: Int = abs(link.chapter - chapter)
                     Button { open(map.place(link.chapter)) } label: {
                         HStack(spacing: 8) {
-                            Circle().fill(Theme.arc(reach(span, of: map.count), dark: dark)).frame(width: 10, height: 10)
+                            Circle().fill(Theme.arc(arcReach(span, of: map.count), dark: dark)).frame(width: 10, height: 10)
                             Text(bible.title(map.place(link.chapter))).font(Theme.sans(15, .medium)).lineLimit(1)
                             Spacer(minLength: 0)
                         }

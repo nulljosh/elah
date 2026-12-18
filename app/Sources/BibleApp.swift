@@ -84,6 +84,11 @@ struct ReaderView: View {
     @State private var reading = false
     @AppStorage("serif") private var serif = false
     @AppStorage("spacing") private var spacing = 0.35
+    @AppStorage("links") private var links = true
+    @AppStorage("jumpVerse") private var jump = 0
+    @AppStorage("trail") private var trail = ""
+    @State private var flash: Int?
+    @Environment(\.colorScheme) private var scheme
     @EnvironmentObject private var marks: Marks
     @StateObject private var speaker = Speaker()
     private let bible = Bible.shared
@@ -109,6 +114,7 @@ struct ReaderView: View {
     }
 
     private var kjv: some View {
+        ScrollViewReader { proxy in
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 Text(bible.title(place)).font(serif ? .system(.largeTitle, design: .serif).bold() : Theme.sans(34, .bold, relativeTo: .largeTitle)).padding(.bottom, 8)
@@ -116,7 +122,9 @@ struct ReaderView: View {
                 ForEach(Array(text.enumerated()), id: \.offset) { i, v in
                     if !v.isEmpty {
                         let ref = VerseRef(place: place, verse: i + 1)
-                        VerseRow(number: i + 1, text: v, size: textSize, serif: serif, spacing: spacing, speaking: speaker.verse == i + 1, marks: marks, ref: ref, cite: "\(bible.title(place)):\(i + 1) \(current.rawValue)")
+                        VerseRow(number: i + 1, text: v, size: textSize, serif: serif, spacing: spacing, speaking: speaker.verse == i + 1 || flash == i + 1, marks: marks, ref: ref, cite: "\(bible.title(place)):\(i + 1) \(current.rawValue)",
+                                 link: links ? bible.reach(ref).map { Theme.link($0, dark: scheme == .dark) } : nil)
+                            .id(i + 1)
                     }
                 }
                 HStack {
@@ -131,7 +139,36 @@ struct ReaderView: View {
             .frame(maxWidth: .infinity)
         }
         .id("\(place.book).\(place.chapter).\(version)")
-        .safeAreaInset(edge: .bottom) { if speaker.active { listenBar } }
+        .task(id: "\(place.book).\(place.chapter).\(jump)") {
+            guard jump > 0 else { return }
+            let target = jump
+            try? await Task.sleep(for: .milliseconds(150))
+            withAnimation(.easeInOut(duration: 0.35)) { proxy.scrollTo(target, anchor: .center) }
+            flash = target; jump = 0
+            try? await Task.sleep(for: .seconds(1.4))
+            if flash == target { flash = nil }
+        }
+        }
+        .safeAreaInset(edge: .bottom) {
+            VStack(spacing: 0) {
+                if let last = trail.split(separator: ",").last.map(String.init), let back = Marks.ref(last) { backBar(back) }
+                if speaker.active { listenBar }
+            }
+        }
+    }
+
+    /// Walks back along the chain of cross references, one verse at a time.
+    private func backBar(_ r: VerseRef) -> some View {
+        Button {
+            trail = trail.split(separator: ",").dropLast().joined(separator: ",")
+            speaker.stop(); book = r.place.book; chapter = r.place.chapter; jump = r.verse
+        } label: {
+            Label("Back to \(bible.title(r.place)):\(r.verse)", systemImage: "arrow.uturn.backward")
+                .font(.subheadline.weight(.semibold)).padding(.horizontal, 16).frame(height: Theme.control)
+        }
+        .buttonStyle(.plain).foregroundStyle(Theme.accent)
+        .background(.regularMaterial, in: Capsule())
+        .padding(.bottom, 8)
     }
 
     private var listenBar: some View {
@@ -176,7 +213,7 @@ struct ReaderView: View {
 
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {
         ToolbarItem(placement: .navigation) {
-            Button { go(.home) } label: { Label("Home", systemImage: "house").labelStyle(.iconOnly) } // opens David and Goliath; icon only, no title
+            Button { go(.home) } label: { Label("Home", systemImage: "house").labelStyle(.iconOnly) } // opens 1 Timothy 2; icon only, no title
         }
         ToolbarItem(placement: .principal) {
             Button { picking = true } label: {
@@ -197,11 +234,11 @@ struct ReaderView: View {
                 Label(speaker.playing ? "Pause" : "Listen", systemImage: speaker.playing ? "pause.fill" : "headphones")
             }
             Button { reading = true } label: { Label("Reading Settings", systemImage: "textformat.size") }
-                .popover(isPresented: $reading) { ReadingSettings().presentationCompactAdaptation(.sheet).presentationDetents([.height(340)]) }
+                .popover(isPresented: $reading) { ReadingSettings().presentationCompactAdaptation(.sheet).presentationDetents([.height(400)]) }
         }
     }
 
-    private func go(_ p: Place) { speaker.stop(); book = p.book; chapter = p.chapter }
+    private func go(_ p: Place) { speaker.stop(); trail = ""; book = p.book; chapter = p.chapter }
 }
 
 struct BookPicker: View {

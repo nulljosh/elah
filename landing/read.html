@@ -13,6 +13,12 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="tokens.css?v=3">
 <style>
+#r p a.vl{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:3px;cursor:pointer}
+#r p.flash{animation:flash 1.4s ease}
+@keyframes flash{0%,60%{background:color-mix(in srgb,var(--arc-5) 22%,transparent)}100%{background:transparent}}
+#r .xr{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 16px}
+#r .xr button{font:inherit;font-size:.85em;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid currentColor;background:transparent;cursor:pointer}
+@media (prefers-reduced-motion:reduce){#r p.flash{animation:none}}
 *{box-sizing:border-box}
 body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:var(--size-body)/24px var(--font)}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3);padding:var(--s3) var(--page);border-bottom:1px solid var(--line)}
@@ -56,7 +62,18 @@ v.innerHTML=VERSIONS.map(([c,t])=>'<option value="'+c+'" title="'+t+'">'+c+'</op
 const cache={};
 const load=c=>cache[c]||(cache[c]=fetch('v/'+c.toLowerCase()+'.json').then(x=>{if(!x.ok)throw 0;return x.json()}));
 const norm=t=>t.toLowerCase().replace(/[^a-z0-9]/g,'');
-let bible=[];
+let bible=[],X={},ST=[[],1];
+const xrefs=fetch('v/xrefs.json').then(x=>x.ok?x.json():{}).catch(()=>({}));
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+// Link colour by how far a cross reference reaches, on the icon's arc palette; darker in light mode for 4.5:1.
+function tint(a,b){
+  const [s,n]=ST,d=Math.abs((s[b[0]]+b[1])-(s[a[0]]+a[1])),t=Math.pow(d/Math.max(1,n-1),.45);
+  const cs=getComputedStyle(document.documentElement),st=[1,2,3,4,5].map(i=>hex(cs.getPropertyValue('--arc-'+i).trim()));
+  const f=Math.min(3.9999,t*4),i=Math.floor(f),u=f-i,k=matchMedia('(prefers-color-scheme: dark)').matches?1:.68;
+  return 'rgb('+[0,1,2].map(j=>Math.round((st[i][j]+(st[i+1][j]-st[i][j])*u)*k)).join(',')+')';
+}
+const key=k=>k.split('.').map(Number);
+const cite=([b,c,v])=>bible[b].name+' '+c+':'+v;
 const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 function find(ref){
   const m=ref.trim().match(/^(.+?)\s*(\d+)?(?::(\d+)(?:\s*-\s*(\d+))?)?$/);
@@ -75,16 +92,29 @@ function show(ref){
   const {b,c,from,to}=p,book=bible[b],verses=book.chapters[c-1];
   const title=book.name+' '+c+(from>1||to<verses.length?':'+from+(to>from?'-'+to:''):'');
   let h='<h1>'+esc(title)+'</h1>';
-  for(let i=from;i<=to;i++)if(verses[i-1])h+='<p><sup>'+i+'</sup>'+esc(verses[i-1])+'</p>';
+  const one=m=>/:\d+\s*$/.test(ref.trim()),jump=one()?from:0,lo=jump?1:from,hi=jump?verses.length:to;
+  for(let i=lo;i<=hi;i++)if(verses[i-1]){const k=b+'.'+c+'.'+i,x=(X[k]||[]).filter(t=>{const[bb,cc,vv]=key(t);return bible[bb]&&bible[bb].chapters[cc-1]&&bible[bb].chapters[cc-1][vv-1]});
+    h+='<p id="v'+i+'"><sup>'+i+'</sup>'+(x.length?'<a class="vl" data-k="'+k+'" style="color:'+tint([b,c],key(x[0]))+'">'+esc(verses[i-1])+'</a>':esc(verses[i-1]))+'</p>';}
   const prev=c>1?book.name+' '+(c-1):b>0?bible[b-1].name+' '+bible[b-1].chapters.length:null;
   const next=c<book.chapters.length?book.name+' '+(c+1):b<bible.length-1?bible[b+1].name+' 1':null;
   h+='<nav>'+(prev?'<button type="button" data-go="'+prev+'">&larr; '+esc(prev)+'</button>':'<span></span>')+(next?'<button type="button" data-go="'+next+'">'+esc(next)+' &rarr;</button>':'')+'</nav>';
-  r.innerHTML=h;document.title=title+' '+v.value+' · Elah';q.value=title;
+  r.innerHTML=h;document.title=title+' '+v.value+' · Elah';q.value=jump?book.name+' '+c+':'+jump:title;
+  if(jump){const el=document.getElementById('v'+jump);if(el){el.scrollIntoView({block:'center'});el.classList.add('flash')}}
 }
-r.onclick=e=>{const g=e.target.closest('[data-go]');if(g){show(g.dataset.go);scrollTo(0,0)}};
-f.onsubmit=e=>{e.preventDefault();show(q.value)};
-document.getElementById('home').onclick=()=>show(HOME);
-const use=()=>load(v.value).then(d=>{bible=d;show(q.value)}).catch(()=>{r.innerHTML='<p>Could not load the text. Reload to try again.</p>'});
+function go(ref,push){show(ref);if(push)history.pushState({q:ref},'','?q='+encodeURIComponent(ref)+(v.value!=='KJV'?'&v='+v.value:''))}
+addEventListener('popstate',e=>{if(e.state&&e.state.q)show(e.state.q)});
+r.onclick=e=>{
+  const g=e.target.closest('[data-go]');if(g){const j=/:/.test(g.dataset.go);go(g.dataset.go,true);if(!j)scrollTo(0,0);return}
+  const a=e.target.closest('a.vl');if(!a)return;
+  const p=a.parentElement,open=p.nextElementSibling&&p.nextElementSibling.classList.contains('xr');
+  r.querySelectorAll('.xr').forEach(n=>n.remove());if(open)return;
+  const k=key(a.dataset.k),d=document.createElement('div');d.className='xr';
+  d.innerHTML=(X[a.dataset.k]||[]).map(key).filter(t=>bible[t[0]]&&bible[t[0]].chapters[t[1]-1]&&bible[t[0]].chapters[t[1]-1][t[2]-1]).map(t=>'<button type="button" data-go="'+cite(t)+'" style="color:'+tint(k,t)+'">'+esc(cite(t))+'</button>').join('');
+  p.after(d);
+};
+f.onsubmit=e=>{e.preventDefault();go(q.value,true)};
+document.getElementById('home').onclick=()=>go(HOME,true);
+const use=()=>Promise.all([load(v.value),xrefs]).then(([d,x])=>{bible=d;X=x;let s=[],n=0;for(const bk of d){s.push(n);n+=bk.chapters.length}ST=[s,n];show(q.value);history.replaceState({q:q.value},'',location.search)}).catch(()=>{r.innerHTML='<p>Could not load the text. Reload to try again.</p>'});
 v.onchange=use;
 const qs=new URLSearchParams(location.search);
 if(VERSIONS.some(([c])=>c===qs.get('v')))v.value=qs.get('v');

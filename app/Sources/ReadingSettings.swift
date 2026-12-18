@@ -5,6 +5,7 @@ struct ReadingSettings: View {
     @AppStorage("textSize") private var textSize = 19.0
     @AppStorage("serif") private var serif = false
     @AppStorage("spacing") private var spacing = 0.35
+    @AppStorage("links") private var links = true
 
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
@@ -30,6 +31,7 @@ struct ReadingSettings: View {
                 Text("Loose").tag(0.6)
             }
             .pickerStyle(.segmented)
+            Toggle("Linked verses", isOn: $links)
         }
         .padding(24)
         .frame(minWidth: 320)
