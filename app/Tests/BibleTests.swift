@@ -184,3 +184,19 @@ final class LinkedVerseRenderTests: XCTestCase {
         }
     }
 }
+
+final class OnboardingRenderTests: XCTestCase {
+    /// Welcome and What's New both lay out; with QA_RENDER set, prints each as base64 PNG for a look.
+    @MainActor func testWelcomeScreensRender() throws {
+        for new in [false, true] {
+            let r = ImageRenderer(content: Onboarding(whatsNew: new) {}.frame(width: 520, height: 760)); r.scale = 1
+            #if os(macOS)
+            let img = try XCTUnwrap(r.nsImage), png = NSBitmapImageRep(data: try XCTUnwrap(img.tiffRepresentation))!.representation(using: .png, properties: [:])!
+            #else
+            let png = try XCTUnwrap(r.uiImage?.pngData())
+            #endif
+            XCTAssertGreaterThan(png.count, 1000)
+            if ProcessInfo.processInfo.environment["QA_RENDER"] != nil { print("PNG\(new ? "new" : "welcome") \(png.base64EncodedString())") }
+        }
+    }
+}

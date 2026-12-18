@@ -1,22 +1,29 @@
 import SwiftUI
 
-/// First launch only: what Elah is and how to use it, then out of the way. Apple Stocks style welcome.
+/// First launch: what Elah is and how to use it. After an update: what changed. Apple Stocks style, then out of the way.
 struct Onboarding: View {
+    var whatsNew = false
     let done: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Spacer(minLength: 32)
             VStack(alignment: .leading, spacing: 0) {
-                Text("Welcome to").foregroundStyle(Theme.secondary)
+                Text(whatsNew ? "What's New in" : "Welcome to").foregroundStyle(Theme.secondary)
                 Text("Elah").foregroundStyle(Theme.accent)
             }
             .font(Theme.sans(40, .bold, relativeTo: .largeTitle))
             .padding(.bottom, 40)
             VStack(alignment: .leading, spacing: 28) {
+                if whatsNew {
+                    row("link", "Every verse is a link", "Each verse takes the colour of its strongest cross reference. Tap it to jump there, then walk back along the chain.")
+                    row("building.columns", "Witnesses", "Roman and Jewish writers, inscriptions and the Dead Sea Scrolls, shown beside the verses they speak to.")
+                    row("book", "Opens on 1 Timothy 2:12", "And on the Mac, the new icon.")
+                } else {
                 row("link", "Every verse is a link", "Its colour shows how far its strongest cross reference reaches: gold nearby, blue across the Bible. Tap a verse to jump, then walk back.")
                 row("rainbow", "The Map", "Every cross reference in the Bible as one picture of arcs. Drag along the chapters to light one up.")
                 row("headphones", "Read, listen, keep", "Nine Bibles offline. Hear any chapter aloud. Press and hold a verse to highlight, bookmark, note or share it.")
+                }
             }
             Spacer(minLength: 32)
             Text("No account, no ads, no tracking. Everything stays on your device.")
