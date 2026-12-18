@@ -57,3 +57,9 @@ New screenshots lead with the Map tab and a chapter with its engraving (iPhone, 
 ```
 /loop Take Elah to 3.0 per docs/LOOP-HANDOFF.md and docs/roadmap.md: one minor per tick (2.3, 2.4, 2.5) to 3.0.0, each type-checked, QA'd with screenshot renders to A+, tagged, released and the landing deployed. Then README, CLAUDE.md, architecture.svg and the commercial.
 ```
+
+## Next (2026-12-17, paused at 99% weekly usage)
+
+- 2.3.0 shipped from `.asc/artifacts/ship-2.3.0.log`: coloured verse links (arc palette, brand-checked light and dark), 1 Timothy 2:12 home, Mac icon catch-up, Witnesses round 1. Check the log: the iOS step uploads twice (upload-ios, then publish), so publish may need `asc review submit` on the existing build instead.
+- Map zoom: let the Map go from chapter arcs (arcs.json, 7,000 pairs) down to verse arcs inside a chapter range, from xrefs.json (top 8 per verse). Pinch or drag to zoom; past a threshold draw verse ticks and verse arcs, coloured by `arcReach`.
+- Witness loop, one source per round, in `app/Sources/Resources/witnesses.json`: next are Mara bar Serapion, Lucian (Peregrinus 11 to 13), Talmud Sanhedrin 43a (disputed), 1 Clement, Ignatius, Polycarp, Justin Martyr (First Apology 34, 35, 48), Thallus via Julius Africanus, Tel Dan stele, Erastus inscription, Nazareth inscription (disputed). Grade honestly: Independent, Disputed, Christian, Object. Verify every ref against kjv.json. Then show Witnesses in the web reader's chip row.
