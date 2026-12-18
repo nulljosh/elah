@@ -189,7 +189,8 @@ final class OnboardingRenderTests: XCTestCase {
     /// Welcome and What's New both lay out; with QA_RENDER set, prints each as base64 PNG for a look.
     @MainActor func testWelcomeScreensRender() throws {
         for new in [false, true] {
-            let r = ImageRenderer(content: Onboarding(whatsNew: new) {}.frame(width: 520, height: 760)); r.scale = 1
+            let screen: AnyView = new ? AnyView(WhatsNew(version: "2.3.0") {}.background(Color.gray.opacity(0.3))) : AnyView(Walkthrough {}.padding(32).background(Color.white))
+            let r = ImageRenderer(content: screen.frame(width: 520, height: new ? 520 : 340)); r.scale = 1
             #if os(macOS)
             let img = try XCTUnwrap(r.nsImage), png = NSBitmapImageRep(data: try XCTUnwrap(img.tiffRepresentation))!.representation(using: .png, properties: [:])!
             #else

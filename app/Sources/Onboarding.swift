@@ -1,46 +1,63 @@
 import SwiftUI
 
-/// First launch: what Elah is and how to use it. After an update: what changed. Apple Stocks style, then out of the way.
-struct Onboarding: View {
-    var whatsNew = false
+/// First launch: a three-step walkthrough card at the top of the reader, over the real chapter. Skip or step through.
+struct Walkthrough: View {
+    let done: () -> Void
+    @State private var step = 0
+    private let steps: [(icon: String, title: String, body: String)] = [
+        ("link", "Tap a coloured verse", "Its colour shows how far its strongest cross reference reaches: gold nearby, blue across the Bible. Tap one to see where it points and jump there."),
+        ("hand.tap", "Press and hold a verse", "Highlight it, bookmark it, add a note or share it as an image."),
+        ("rainbow", "Listen, or open the Map", "The headphones read the chapter aloud. The Map tab draws every cross reference in the Bible as arcs."),
+    ]
+
+    var body: some View {
+        let s = steps[step]
+        VStack(alignment: .leading, spacing: 14) {
+            HStack {
+                Text("\(step + 1) of \(steps.count)").font(.caption.weight(.semibold)).foregroundStyle(Theme.secondary)
+                Spacer()
+                Button("Skip", action: done).font(.subheadline).foregroundStyle(Theme.secondary).buttonStyle(.plain)
+            }
+            featureRow(s.icon, s.title, s.body)
+            Button {
+                if step + 1 < steps.count { withAnimation(.easeInOut(duration: 0.2)) { step += 1 } } else { done() }
+            } label: {
+                Text(step + 1 < steps.count ? "Next" : "Start Reading").font(.headline).frame(maxWidth: .infinity).frame(height: Theme.control)
+            }
+            .buttonStyle(.plain).foregroundStyle(.white).background(Theme.button, in: Capsule())
+        }
+        .padding(20)
+        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("Welcome to Elah, step \(step + 1) of \(steps.count)")
+    }
+}
+
+/// After an update: a small card at the bottom of the screen, not a full page.
+struct WhatsNew: View {
+    let version: String
     let done: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Spacer(minLength: 32)
-            VStack(alignment: .leading, spacing: 0) {
-                Text(whatsNew ? "What's New in" : "Welcome to").foregroundStyle(Theme.secondary)
-                Text("Elah").foregroundStyle(Theme.accent)
-            }
-            .font(Theme.sans(40, .bold, relativeTo: .largeTitle))
-            .padding(.bottom, 40)
-            VStack(alignment: .leading, spacing: 28) {
-                if whatsNew {
-                    row("link", "Every verse is a link", "Each verse takes the colour of its strongest cross reference. Tap it to jump there, then walk back along the chain.")
-                    row("building.columns", "Witnesses", "Roman and Jewish writers, inscriptions and the Dead Sea Scrolls, shown beside the verses they speak to.")
-                    row("book", "Opens on 1 Timothy 2:12", "And on the Mac, the new icon.")
-                } else {
-                row("link", "Every verse is a link", "Its colour shows how far its strongest cross reference reaches: gold nearby, blue across the Bible. Tap a verse to jump, then walk back.")
-                row("rainbow", "The Map", "Every cross reference in the Bible as one picture of arcs. Drag along the chapters to light one up.")
-                row("headphones", "Read, listen, keep", "Nine Bibles offline. Hear any chapter aloud. Press and hold a verse to highlight, bookmark, note or share it.")
-                }
-            }
-            Spacer(minLength: 32)
-            Text("No account, no ads, no tracking. Everything stays on your device.")
-                .font(.footnote).foregroundStyle(Theme.secondary).padding(.bottom, 16)
+        VStack(alignment: .leading, spacing: 16) {
+            Text("What's New in \(version)").font(.headline)
+            featureRow("link", "Every verse is a link", "Coloured by its strongest cross reference. Tap to jump, then walk back.")
+            featureRow("building.columns", "Witnesses", "Sources outside the Bible beside the verses they speak to.")
             Button(action: done) {
                 Text("Continue").font(.headline).frame(maxWidth: .infinity).frame(height: Theme.control)
             }
             .buttonStyle(.plain).foregroundStyle(.white).background(Theme.button, in: Capsule())
             .keyboardShortcut(.defaultAction)
         }
-        .padding(.horizontal, 32).padding(.bottom, 24)
-        .frame(maxWidth: 520)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(.background)
+        .padding(20)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+        .frame(maxWidth: 440)
+        .padding(.horizontal, 16).padding(.bottom, 24)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
     }
+}
 
-    private func row(_ icon: String, _ title: String, _ body: String) -> some View {
+func featureRow(_ icon: String, _ title: String, _ body: String) -> some View {
         HStack(alignment: .top, spacing: 16) {
             Image(systemName: icon).font(.title2).foregroundStyle(Theme.accent).frame(width: 36).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 4) {
@@ -49,5 +66,4 @@ struct Onboarding: View {
             }
         }
         .accessibilityElement(children: .combine)
-    }
 }

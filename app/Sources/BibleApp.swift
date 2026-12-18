@@ -32,15 +32,16 @@ struct RootView: View {
         .font(Theme.sans(17))
         .tint(Theme.accent)
         .overlay {
-            if !splashing && seen != Self.version {
-                Onboarding(whatsNew: welcomed) { withAnimation(.easeOut(duration: 0.25)) { welcomed = true; seen = Self.version } }.transition(.opacity)
+            if !splashing && welcomed && seen != Self.version {
+                WhatsNew(version: Self.version) { withAnimation(.easeOut(duration: 0.25)) { seen = Self.version } }
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
         .overlay { if splashing { Splash { splashing = false } } }
     }
     @State private var splashing = true
     @AppStorage("welcomed") private var welcomed = false
-    /// The version whose welcome or What's New was last shown. QA: launch with -seenVersion 2.3.0 to skip.
+    /// The version whose What's New was last shown; first-run users finish the walkthrough instead. QA: -welcomed YES -seenVersion 2.3.0 skips both.
     @AppStorage("seenVersion") private var seen = ""
     static let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
 
@@ -94,6 +95,8 @@ struct ReaderView: View {
     @AppStorage("serif") private var serif = false
     @AppStorage("spacing") private var spacing = 0.35
     @AppStorage("links") private var links = true
+    @AppStorage("welcomed") private var welcomed = false
+    @AppStorage("seenVersion") private var seen = ""
     @AppStorage("jumpVerse") private var jump = 0
     @AppStorage("trail") private var trail = ""
     @State private var flash: Int?
@@ -127,6 +130,7 @@ struct ReaderView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 Text(bible.title(place)).font(serif ? .system(.largeTitle, design: .serif).bold() : Theme.sans(34, .bold, relativeTo: .largeTitle)).padding(.bottom, 8)
+                if !welcomed { Walkthrough { withAnimation(.easeOut(duration: 0.25)) { welcomed = true; seen = RootView.version } }.padding(.bottom, 8) }
                 if let plate = Plate.at(place) { ChapterPlate(plate: plate).padding(.bottom, 12) }
                 ForEach(Array(text.enumerated()), id: \.offset) { i, v in
                     if !v.isEmpty {
