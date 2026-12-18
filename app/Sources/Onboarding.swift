@@ -5,7 +5,7 @@ struct Walkthrough: View {
     let done: () -> Void
     @State private var step = 0
     private let steps: [(icon: String, title: String, body: String)] = [
-        ("link", "Tap a coloured verse", "Its colour shows how far its strongest cross reference reaches: gold nearby, blue across the Bible. Tap one to see where it points and jump there."),
+        ("link", "Tap a coloured verse", "Gold links nearby, blue links across the Bible. Tap one to jump there."),
         ("hand.tap", "Press and hold a verse", "Highlight it, bookmark it, add a note or share it as an image."),
         ("rainbow", "Listen, or open the Map", "The headphones read the chapter aloud. The Map tab draws every cross reference in the Bible as arcs."),
     ]
@@ -14,11 +14,19 @@ struct Walkthrough: View {
         let s = steps[step]
         VStack(alignment: .leading, spacing: 14) {
             HStack {
-                Text("\(step + 1) of \(steps.count)").font(.caption.weight(.semibold)).foregroundStyle(Theme.secondary)
+                HStack(spacing: 6) {
+                    ForEach(steps.indices, id: \.self) { i in
+                        Capsule().fill(i == step ? Theme.accent : Theme.secondary.opacity(0.3)).frame(width: i == step ? 18 : 6, height: 6)
+                    }
+                }
+                .accessibilityHidden(true)
                 Spacer()
-                Button("Skip", action: done).font(.subheadline).foregroundStyle(Theme.secondary).buttonStyle(.plain)
+                Button("Skip", action: done).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.accent)
+                    .frame(minWidth: 44, minHeight: 44).contentShape(Rectangle()).buttonStyle(.plain)
             }
+            .padding(.top, -10)
             featureRow(s.icon, s.title, s.body)
+            if step == 0 { ArcKey().padding(.leading, 52) }
             Button {
                 if step + 1 < steps.count { withAnimation(.easeInOut(duration: 0.2)) { step += 1 } } else { done() }
             } label: {
@@ -40,8 +48,16 @@ struct WhatsNew: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("What's New in \(version)").font(.headline)
+            HStack(alignment: .firstTextBaseline) {
+                Text("What's New").font(Theme.sans(22, .bold, relativeTo: .title2))
+                Text(version).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.secondary)
+                Spacer()
+                Button(action: done) { Image(systemName: "xmark").font(.subheadline.weight(.semibold)).frame(width: 44, height: 44) }
+                    .buttonStyle(.plain).foregroundStyle(Theme.secondary).accessibilityLabel("Close")
+            }
+            .padding(.top, -10)
             featureRow("link", "Every verse is a link", "Coloured by its strongest cross reference. Tap to jump, then walk back.")
+            ArcKey().padding(.leading, 52)
             featureRow("building.columns", "Witnesses", "Sources outside the Bible beside the verses they speak to.")
             Button(action: done) {
                 Text("Continue").font(.headline).frame(maxWidth: .infinity).frame(height: Theme.control)
@@ -66,4 +82,18 @@ func featureRow(_ icon: String, _ title: String, _ body: String) -> some View {
             }
         }
         .accessibilityElement(children: .combine)
+}
+
+/// The link colours as a key: the five arc stops, nearby to across the Bible. Discrete dots, since only the icon tile gets a gradient.
+struct ArcKey: View {
+    @Environment(\.colorScheme) private var scheme
+    var body: some View {
+        HStack(spacing: 8) {
+            Text("Nearby").font(.caption).foregroundStyle(Theme.secondary)
+            ForEach(0..<5) { i in Circle().fill(Theme.arc(Double(i) / 4, dark: scheme == .dark)).frame(width: 10, height: 10) }
+            Text("Across the Bible").font(.caption).foregroundStyle(Theme.secondary)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Colours run from gold for nearby links to blue for links across the Bible")
+    }
 }
