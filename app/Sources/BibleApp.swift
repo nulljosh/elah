@@ -31,9 +31,11 @@ struct RootView: View {
         .environmentObject(marks)
         .font(Theme.sans(17))
         .tint(Theme.accent)
+        .overlay { if !welcomed && !splashing { Onboarding { withAnimation(.easeOut(duration: 0.25)) { welcomed = true } }.transition(.opacity) } }
         .overlay { if splashing { Splash { splashing = false } } }
     }
     @State private var splashing = true
+    @AppStorage("welcomed") private var welcomed = false   // QA: launch with -welcomed YES to skip
 
     /// Map, Search and Saved open a chapter the same way: set it, then show the Bible tab. The reader stops listening on the change.
     private func open(_ p: Place) {
