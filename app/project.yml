@@ -8,7 +8,7 @@ options:
 settings:
   # One version for iPhone, iPad and Mac. Bump both every release.
   MARKETING_VERSION: "2.3.0"
-  CURRENT_PROJECT_VERSION: 202612172000
+  CURRENT_PROJECT_VERSION: 202612172030
   SWIFT_VERSION: "5.9"
 targets:
   Bible:
