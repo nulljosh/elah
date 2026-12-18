@@ -116,6 +116,12 @@ final class Bible {
     private lazy var xrefs: [String: [String]] = Bundle.main.url(forResource: "xrefs", withExtension: "json")
         .flatMap { try? Data(contentsOf: $0) }.flatMap { try? JSONDecoder().decode([String: [String]].self, from: $0) } ?? [:]
 
+    /// Sources outside the Bible that bear on a verse: Roman and Jewish writers, inscriptions, manuscripts.
+    struct Witness: Decodable, Hashable { let source, date, kind, note: String; let refs: [String] }
+    private lazy var witnessList: [Witness] = Bundle.main.url(forResource: "witnesses", withExtension: "json")
+        .flatMap { try? Data(contentsOf: $0) }.flatMap { try? JSONDecoder().decode([Witness].self, from: $0) } ?? []
+    func witnesses(_ r: VerseRef) -> [Witness] { witnessList.filter { $0.refs.contains(r.key) } }
+
     func crossRefs(_ r: VerseRef) -> [VerseRef] {
         (xrefs[r.key] ?? []).compactMap(Marks.ref).filter { verses($0.place).indices.contains($0.verse - 1) }
     }

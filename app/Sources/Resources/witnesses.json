@@ -1,0 +1,13 @@
+[
+ {"source":"Tacitus, Annals 15.44","date":"c. AD 116","kind":"Independent","note":"Roman historian: Christus was executed by Pontius Pilate under Tiberius, and his followers were in Rome by Nero's time.","refs":["41.3.1","39.27.26","42.19.16"]},
+ {"source":"Josephus, Antiquities 20.9.1","date":"c. AD 93","kind":"Independent","note":"Jewish historian: the high priest Ananus had James, the brother of Jesus called Christ, stoned.","refs":["47.1.19","39.13.55"]},
+ {"source":"Josephus, Antiquities 18.3.3","date":"c. AD 93","kind":"Disputed","note":"Mentions Jesus and his crucifixion under Pilate. Most scholars hold a core is genuine and later Christian copyists added to it.","refs":["40.15.15","41.23.24"]},
+ {"source":"Josephus, Antiquities 18.5.2","date":"c. AD 93","kind":"Independent","note":"Herod Antipas imprisoned and killed John the Baptist at Machaerus.","refs":["40.6.17","39.14.10"]},
+ {"source":"Pliny the Younger, Letters 10.96","date":"c. AD 112","kind":"Independent","note":"Roman governor: Christians met before dawn and sang a hymn to Christ as to a god.","refs":["50.3.16","43.11.26"]},
+ {"source":"Suetonius, Claudius 25","date":"c. AD 121","kind":"Independent","note":"Claudius expelled the Jews from Rome over disturbances at the instigation of Chrestus.","refs":["43.18.2"]},
+ {"source":"Pilate Stone, Caesarea","date":"AD 26 to 36","kind":"Object","note":"A dedication stone naming Pontius Pilate, prefect of Judaea. Found in 1961.","refs":["41.3.1","39.27.2"]},
+ {"source":"Caiaphas ossuary, Jerusalem","date":"1st century","kind":"Object","note":"A bone box inscribed Joseph son of Caiaphas, widely taken as the high priest. Found in 1990.","refs":["39.26.57","42.18.13"]},
+ {"source":"Pool of Siloam, Jerusalem","date":"1st century","kind":"Object","note":"The Second Temple pool's steps were uncovered in 2004.","refs":["42.9.7"]},
+ {"source":"Gallio inscription, Delphi","date":"c. AD 52","kind":"Object","note":"A letter of Claudius naming Gallio as proconsul of Achaia, which dates Paul's time in Corinth.","refs":["43.18.12"]},
+ {"source":"Great Isaiah Scroll, Qumran","date":"c. 125 BC","kind":"Object","note":"A complete Isaiah copied before Jesus was born, so the suffering servant passage predates him.","refs":["22.53.5"]}
+]

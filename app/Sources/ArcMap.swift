@@ -51,18 +51,14 @@ extension Theme {
     static let arcDark: [UInt32] = [0xf2c14e, 0xf28a52, 0xef6b86, 0xa98af2, 0x6ea8ff]
 
     /// A colour along the palette, t from 0 (ochre) to 1 (blue).
-    /// A verse link's colour: the arc colour, darkened in light mode so text keeps 4.5:1 on white.
-    static func link(_ t: Double, dark: Bool) -> Color { arc(t, dark: dark, shade: dark ? 0 : 0.32) }
-
-    static func arc(_ t: Double, dark: Bool, shade: Double = 0) -> Color {
+    static func arc(_ t: Double, dark: Bool) -> Color {
         let stops = dark ? arcDark : arcLight
         let f = min(Double(stops.count - 1) - 0.0001, max(0, t) * Double(stops.count - 1))
         let i = Int(f), u = f - Double(i)
         func c(_ hex: UInt32, _ shift: UInt32) -> Double { Double(hex >> shift & 0xff) / 255 }
         let a: UInt32 = stops[i], b: UInt32 = stops[i + 1]
         func mix(_ shift: UInt32) -> Double { let x: Double = c(a, shift), y: Double = c(b, shift); return x + (y - x) * u }
-        let k = 1 - shade
-        return Color(red: mix(16) * k, green: mix(8) * k, blue: mix(0) * k)
+        return Color(red: mix(16), green: mix(8), blue: mix(0))
     }
 }
 

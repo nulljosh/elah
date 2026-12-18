@@ -65,8 +65,11 @@ struct VerseRow: View {
     @ObservedObject var marks: Marks
     let ref: VerseRef
     let cite: String
-    /// The verse's link colour, by how far its strongest cross reference reaches; nil draws plain text.
+    /// The verse's link colour from the arc palette, by how far its strongest cross reference reaches; nil draws plain text.
+    /// Dark mode colours the text; light mode keeps text black and colours the number and a 2 pt underline, because
+    /// the warm end of the light palette is under 4.5:1 on white and the brand bans darkening it toward brown.
     var link: Color? = nil
+    @Environment(\.colorScheme) private var scheme
     @State private var editing = false
     @State private var sharingImage = false
     @State private var showingRefs = false
@@ -75,9 +78,10 @@ struct VerseRow: View {
     var body: some View {
         let mark = marks.highlight(ref)
         HStack(alignment: .firstTextBaseline, spacing: 0) {
-            (Text("\(number) ").font(.system(size: size * 0.6, weight: .semibold)).foregroundColor(Theme.secondary)
+            (Text("\(number) ").font(.system(size: size * 0.6, weight: .semibold)).foregroundColor(link ?? Theme.secondary)
              + Text(text).font(serif ? .system(size: size, design: .serif) : Theme.sans(size))
-                .foregroundColor(link ?? .primary).underline(link != nil, color: (link ?? .clear).opacity(0.35)))
+                .foregroundColor(scheme == .dark ? link ?? .primary : .primary)
+                .underline(link != nil, color: (link ?? .clear).opacity(scheme == .dark ? 0.35 : 1)))
                 .lineSpacing(size * spacing)
             if marks.note(ref) != nil {
                 Image(systemName: "note.text").font(.caption).foregroundStyle(Theme.accent).padding(.leading, 6)
@@ -160,7 +164,7 @@ struct CrossRefSheet: View {
                 let refs = bible.crossRefs(ref)
                 if refs.isEmpty { Text("No cross references for this verse.").foregroundStyle(.secondary) }
                 ForEach(refs, id: \.key) { r in
-                    let colour = Theme.link(bible.reach(ref, to: r) ?? 0, dark: scheme == .dark)
+                    let colour = Theme.arc(bible.reach(ref, to: r) ?? 0, dark: scheme == .dark)
                     Button {
                         trail = (trail.split(separator: ",").map(String.init) + [ref.key]).suffix(20).joined(separator: ",")
                         book = r.place.book; chapter = r.place.chapter; jump = r.verse; dismiss()
@@ -168,13 +172,31 @@ struct CrossRefSheet: View {
                         VStack(alignment: .leading, spacing: 6) {
                             HStack(spacing: 8) {
                                 Circle().fill(colour).frame(width: 10, height: 10).accessibilityHidden(true)
-                                Text("\(bible.title(r.place)):\(r.verse)").font(.subheadline.weight(.semibold)).foregroundStyle(colour)
+                                Text("\(bible.title(r.place)):\(r.verse)").font(.subheadline.weight(.semibold))
+                                    .foregroundStyle(scheme == .dark ? colour : .primary)
                             }
                             Text(bible.verses(r.place)[r.verse - 1]).foregroundStyle(.primary).lineLimit(3)
                         }
                         .padding(.vertical, 4)
                     }
                     .buttonStyle(.plain)
+                }
+                let w = bible.witnesses(ref)
+                if !w.isEmpty {
+                    Section("Witnesses outside the Bible") {
+                        ForEach(w, id: \.self) { x in
+                            VStack(alignment: .leading, spacing: 6) {
+                                HStack {
+                                    Text(x.source).font(.subheadline.weight(.semibold))
+                                    Spacer()
+                                    Text(x.kind).font(.caption.weight(.semibold)).foregroundStyle(Theme.secondary)
+                                }
+                                Text(x.note).foregroundStyle(.primary)
+                                Text(x.date).font(.caption).foregroundStyle(Theme.secondary)
+                            }
+                            .padding(.vertical, 4)
+                        }
+                    }
                 }
                 Text("Cross references from OpenBible.info, CC BY.").font(.caption).foregroundStyle(.secondary).listRowBackground(Color.clear)
             }

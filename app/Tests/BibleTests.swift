@@ -23,6 +23,10 @@ final class BibleTests: XCTestCase {
         XCTAssertEqual(bible.reach(r, to: VerseRef(place: .home, verse: 1)), 0, "same chapter is the nearest colour")
     }
 
+    func testWitnessesLinkToRealVerses() {
+        XCTAssertEqual(bible.witnesses(VerseRef(place: Place(book: 41, chapter: 3), verse: 1)).count, 2, "Luke 3:1: Tacitus, Pilate Stone")
+    }
+
     func testHomeIsFirstTimothy2() {
         XCTAssertEqual(bible.title(.home), "1 Timothy 2")
         XCTAssertEqual(bible.ref("1 Timothy 2:12")?.place, .home)
@@ -163,7 +167,7 @@ final class LinkedVerseRenderTests: XCTestCase {
                 ForEach(Array(bible.verses(.home).prefix(15).enumerated()), id: \.offset) { i, v in
                     let ref = VerseRef(place: .home, verse: i + 1)
                     VerseRow(number: i + 1, text: v, size: 19, marks: marks, ref: ref, cite: "",
-                             link: bible.reach(ref).map { Theme.link($0, dark: dark) })
+                             link: bible.reach(ref).map { Theme.arc($0, dark: dark) })
                 }
             }
             .padding(32).frame(width: 720).background(dark ? Color.black : Color.white)

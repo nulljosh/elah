@@ -123,7 +123,7 @@ struct ReaderView: View {
                     if !v.isEmpty {
                         let ref = VerseRef(place: place, verse: i + 1)
                         VerseRow(number: i + 1, text: v, size: textSize, serif: serif, spacing: spacing, speaking: speaker.verse == i + 1 || flash == i + 1, marks: marks, ref: ref, cite: "\(bible.title(place)):\(i + 1) \(current.rawValue)",
-                                 link: links ? bible.reach(ref).map { Theme.link($0, dark: scheme == .dark) } : nil)
+                                 link: links ? bible.reach(ref).map { Theme.arc($0, dark: scheme == .dark) } : nil)
                             .id(i + 1)
                     }
                 }
