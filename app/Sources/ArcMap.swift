@@ -128,7 +128,7 @@ private struct ArcField: View, Equatable {
 
 struct ArcMapView: View {
     let open: (Place) -> Void
-    @AppStorage("mapChapter") private var selected = -1   // -1 until chosen: start on David and Goliath
+    @AppStorage("mapChapter") private var selected = -1   // -1 until chosen: start on the home chapter
     @Environment(\.colorScheme) private var scheme
     private var map: ArcMap { ArcMap.shared }   // decoded the first time the Map is shown, not at launch
     private let bible = Bible.shared

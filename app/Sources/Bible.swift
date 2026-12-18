@@ -4,8 +4,9 @@ import Foundation
 struct Place: Codable, Hashable {
     var book: Int
     var chapter: Int
-    /// The home passage: David and Goliath.
-    static let home = Place(book: 8, chapter: 17)
+    /// The home passage: 1 Timothy 2, for 2:12.
+    static let home = Place(book: 53, chapter: 2)
+    static let goliath = Place(book: 8, chapter: 17)
 }
 
 /// Every version Elah carries, all public domain and bundled as text. The KJV is the canon the rest follow:

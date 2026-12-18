@@ -8,16 +8,17 @@ final class BibleTests: XCTestCase {
 
     func testEveryVersionCarriesTheWholeCanon() {
         for v in Version.allCases {
-            let first = bible.verses(Place(book: 0, chapter: 1), v), goliath = bible.verses(.home, v)
+            let first = bible.verses(Place(book: 0, chapter: 1), v), goliath = bible.verses(.goliath, v)
             XCTAssertFalse(first.first?.isEmpty ?? true, "\(v.rawValue) Genesis 1")
             XCTAssertEqual(goliath.count, 58, "\(v.rawValue) 1 Samuel 17")
             XCTAssertFalse(bible.verses(Place(book: 65, chapter: 22), v).isEmpty, "\(v.rawValue) Revelation 22")
         }
     }
 
-    func testHomeIsDavidAndGoliath() {
-        XCTAssertEqual(bible.title(.home), "1 Samuel 17")
-        XCTAssertTrue(bible.verses(.home)[48].contains("smote the Philistine in his forehead"))
+    func testHomeIsFirstTimothy2() {
+        XCTAssertEqual(bible.title(.home), "1 Timothy 2")
+        XCTAssertEqual(bible.ref("1 Timothy 2:12")?.place, .home)
+        XCTAssertTrue(bible.verses(.goliath)[48].contains("smote the Philistine in his forehead"))
     }
 
     func testCrossRefs() {
@@ -61,7 +62,7 @@ final class MarksTests: XCTestCase {
     func testHighlightAndBookmarkPersist() {
         let d = UserDefaults(suiteName: "marks-test")!
         d.removePersistentDomain(forName: "marks-test")
-        let r = VerseRef(place: .home, verse: 49)
+        let r = VerseRef(place: .goliath, verse: 49)
         let m = Marks(defaults: d)
         m.setHighlight(r, 2); m.toggleBookmark(r)
         let again = Marks(defaults: d)
@@ -76,7 +77,7 @@ final class MarksTests: XCTestCase {
 final class SearchTests: XCTestCase {
     func testFindsGoliathsForehead() {
         let hits = Bible.shared.search("stone forehead")
-        XCTAssertTrue(hits.contains { $0.ref == VerseRef(place: .home, verse: 49) })
+        XCTAssertTrue(hits.contains { $0.ref == VerseRef(place: .goliath, verse: 49) })
         XCTAssertTrue(Bible.shared.search("   ").isEmpty)
         XCTAssertEqual(Bible.shared.search("the", limit: 10).count, 10)
     }
@@ -94,7 +95,7 @@ final class NotesTests: XCTestCase {
     func testNotesPersistAndBlankDeletes() {
         let d = UserDefaults(suiteName: "notes-test")!
         d.removePersistentDomain(forName: "notes-test")
-        let r = VerseRef(place: .home, verse: 45)
+        let r = VerseRef(place: .goliath, verse: 45)
         Marks(defaults: d).setNote(r, "  In the name of the LORD  ")
         XCTAssertEqual(Marks(defaults: d).note(r), "In the name of the LORD")
         Marks(defaults: d).setNote(r, "   ")
@@ -105,7 +106,7 @@ final class NotesTests: XCTestCase {
 
 final class VerseCardTests: XCTestCase {
     @MainActor func testCardRendersSquare() throws {
-        let r = ImageRenderer(content: VerseCard(text: Bible.shared.verses(.home)[44], cite: "1 Samuel 17:45 KJV"))
+        let r = ImageRenderer(content: VerseCard(text: Bible.shared.verses(.goliath)[44], cite: "1 Samuel 17:45 KJV"))
         let cg = try XCTUnwrap(r.cgImage)
         XCTAssertEqual(cg.width, 1080); XCTAssertEqual(cg.height, 1080)
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("verse-card.png")
@@ -122,7 +123,7 @@ final class ScopeTests: XCTestCase {
         XCTAssertFalse(b.search("Goliath", scope: .old).isEmpty)
         let phrase = b.search("\u{201C}five smooth stones\u{201D}")
         XCTAssertEqual(phrase.count, 1)
-        XCTAssertEqual(phrase.first?.ref, VerseRef(place: .home, verse: 40))
+        XCTAssertEqual(phrase.first?.ref, VerseRef(place: .goliath, verse: 40))
         XCTAssertGreaterThan(b.search("smooth stones").count, b.search("\"five smooth stones\"").count - 1)
     }
 
@@ -131,12 +132,12 @@ final class ScopeTests: XCTestCase {
         XCTAssertEqual(map.count, 1189, "one bar per chapter, Genesis 1 to Revelation 22")
         XCTAssertEqual(map.arcs.count, 7000)
         for p in [Place(book: 0, chapter: 1), .home, Place(book: 65, chapter: 22)] { XCTAssertEqual(map.place(map.index(p)), p) }
-        XCTAssertFalse(map.links(map.index(.home)).isEmpty, "1 Samuel 17 reaches other chapters")
+        XCTAssertFalse(map.links(map.index(.goliath)).isEmpty, "1 Samuel 17 reaches other chapters")
         XCTAssertTrue(map.arcs.allSatisfy { $0.a < $0.b && $0.b < map.count })
     }
 
     func testEveryPlateHasItsImageAndChapter() {
-        XCTAssertEqual(Plate.at(.home)?.id, "goliath", "David and Goliath opens on its engraving")
+        XCTAssertEqual(Plate.at(.goliath)?.id, "goliath", "David and Goliath opens on its engraving")
         for plate in Plate.all {
             XCTAssertNotNil(plate.image, plate.id)
             XCTAssertFalse(Bible.shared.verses(plate.place).isEmpty, plate.id)

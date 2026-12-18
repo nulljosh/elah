@@ -1,6 +1,6 @@
 # Elah (repo and folder were bible)
 
-One page that opens on David and Goliath (1 Samuel 17) and reads any passage in the King James. A search box drives it. There is no build step and no dependency.
+One page that opens on 1 Timothy 2:12 and reads any passage in the King James. A search box drives it. There is no build step and no dependency.
 
 - The web reader is `landing/read.html`. It loads `kjv.json` (copied from `app/Sources/Resources/` by `deploy.sh`, gitignored in `landing/`) and renders the passage as text. References: `Book`, `Book 3`, `Book 3:16`, `Book 3:16-18`, book names match by prefix.
 - Native app: `app/` (xcodegen `project.yml`, one SwiftUI target for iPhone, iPad and Mac, bundle id `com.nulljosh.bible`). KJV is bundled as `app/Sources/Resources/kjv.json` (public domain text, cleaned from thiagobodruk/bible, MIT). KJV only. The NIV and its BibleGateway sheet were cut 2026-10-31 so nothing in the app is web (Joshua's call, after the 1.3.0 rejection). Build: `cd app && xcodegen generate && xcodebuild -scheme Bible -destination 'platform=macOS' test`. QA launch flag: `-showBooks YES` opens the book picker.
