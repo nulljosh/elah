@@ -153,7 +153,7 @@ function show(ref){
   const next=c<book.chapters.length?book.name+' '+(c+1):b<bible.length-1?bible[b+1].name+' 1':null;
   h+='<nav>'+(prev?'<button type="button" data-go="'+prev+'">&larr; '+esc(prev)+'</button>':'<span></span>')+(next?'<button type="button" data-go="'+next+'">'+esc(next)+' &rarr;</button>':'')+'</nav>';
   r.innerHTML=h;document.title=title+' '+v.value+' · Elah';q.value=jump?book.name+' '+c+':'+jump:title;
-  if(jump){const el=document.getElementById('v'+jump);if(el){el.scrollIntoView({block:'center'});el.classList.add('flash')}}
+  if(jump){const el=document.getElementById('v'+jump);if(el){/* never scrollIntoView: inside the landing page's frame it drags that page down too */const r=el.getBoundingClientRect();scrollTo(0,scrollY+r.top-(innerHeight-r.height)/2);el.classList.add('flash')}}
 }
 // Words instead of a reference: every verse with all of them, matched from the start of a word. Quotes keep a phrase together.
 const terms=t=>{const x=t.toLowerCase().replace(/[\u2018\u2019]/g,"'").trim(),m=x.match(/^["\u201c](.+)["\u201d]$/);return m?[m[1]]:x.split(/\s+/).map(w=>w.replace(/^[^a-z0-9]+|[^a-z0-9]+$/g,'')).filter(Boolean)};
