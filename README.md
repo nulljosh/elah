@@ -2,7 +2,7 @@
 
 ![version](https://img.shields.io/badge/version-1.3.0-1745a8) ![license](https://img.shields.io/badge/license-Apache_2.0-1745a8)
 
-Read the King James Bible on your iPhone, iPad and Mac. It opens on David and Goliath, in the valley of Elah.
+Read the King James Bible on your iPhone, iPad and Mac. The app opens on the Map, every cross reference drawn as arcs, and any verse with cross references can show its chapter there.
 
 No account, no ads, no tracking. One page and a search box. Type any passage and read it in the King James, the same public domain text the app carries. One button takes you back to 1 Samuel 17.
 
