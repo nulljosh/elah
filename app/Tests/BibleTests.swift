@@ -102,6 +102,22 @@ final class SearchTests: XCTestCase {
         XCTAssertTrue(Bible.shared.search("   ").isEmpty)
         XCTAssertEqual(Bible.shared.search("the", limit: 10).count, 10)
     }
+
+    func testSearchMatchesWordsFromTheirStart() {
+        let ark = Bible.shared.search("ark")
+        XCTAssertTrue(ark.contains { $0.text.contains("ark of") })
+        XCTAssertFalse(ark.contains { $0.ref == VerseRef(place: Place(book: 0, chapter: 1), verse: 2) }, "darkness is not ark")
+        XCTAssertEqual(Bible.terms("Jesus, wept."), ["jesus", "wept"])
+        XCTAssertEqual(Bible.terms("\u{201C}smooth stones\u{201D}"), ["smooth stones"])
+        XCTAssertNil(Bible.wordStart(of: "ark", in: "dark mark"))
+    }
+
+    func testLinkColoursReadOnADarkPage() {
+        for set in LinkColours.allCases {
+            for c in set.stops(dark: true, near: 0x000000, far: 0x1745a8) { XCTAssertGreaterThanOrEqual(LinkColours.contrast(c, 0x0f1012), 4.5, "\(set)") }
+        }
+        XCTAssertEqual(LinkColours.own.stops(dark: false, near: 1, far: 2), [1, 2])
+    }
 }
 
 final class TodayTests: XCTestCase {

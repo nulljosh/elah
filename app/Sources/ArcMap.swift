@@ -51,8 +51,10 @@ extension Theme {
     static let arcDark: [UInt32] = [0xf2c14e, 0xf28a52, 0xef6b86, 0xa98af2, 0x6ea8ff]
 
     /// A colour along the palette, t from 0 (ochre) to 1 (blue).
-    static func arc(_ t: Double, dark: Bool) -> Color {
-        let stops = dark ? arcDark : arcLight
+    static func arc(_ t: Double, dark: Bool) -> Color { blend(dark ? arcDark : arcLight, t) }
+
+    /// A colour along any list of stops, t from 0 to 1.
+    static func blend(_ stops: [UInt32], _ t: Double) -> Color {
         let f = min(Double(stops.count - 1) - 0.0001, max(0, t) * Double(stops.count - 1))
         let i = Int(f), u = f - Double(i)
         func c(_ hex: UInt32, _ shift: UInt32) -> Double { Double(hex >> shift & 0xff) / 255 }

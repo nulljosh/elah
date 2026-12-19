@@ -34,6 +34,7 @@ struct ReadingSettings: View {
             }
             .pickerStyle(.segmented)
             Toggle("Linked verses", isOn: $links)
+            if links { LinkColourPicker() }
             Divider()
             Toggle("Send me the verse of the day", isOn: $reminder)
             if reminder {
