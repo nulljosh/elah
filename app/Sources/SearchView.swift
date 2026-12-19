@@ -20,9 +20,18 @@ struct SearchView: View {
                 Picker("Scope", selection: $scope) { ForEach(Bible.Scope.allCases, id: \.self) { Text($0.rawValue).tag($0) } }
                     .pickerStyle(.segmented).listRowBackground(Color.clear).listRowInsets(EdgeInsets())
                 if query.isEmpty {
-                    Text("Put words in quotes to find an exact phrase, like \u{201C}smooth stones\u{201D}.").font(.callout).foregroundStyle(.secondary).listRowBackground(Color.clear)
+                    Text("Type a reference, like John 3:16, or any words. Put words in quotes to find an exact phrase, like \u{201C}smooth stones\u{201D}.").font(.callout).foregroundStyle(.secondary).listRowBackground(Color.clear)
                 }
-                if !query.isEmpty && hits.isEmpty {
+                if let t = bible.typed(query) {
+                    Button { open(t.place); dismiss() } label: {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Go to \(bible.title(t.place))\(t.verse.map { ":\($0)" } ?? "")").font(.headline).foregroundStyle(Theme.accent)
+                            Text(bible.verses(t.place)[(t.verse ?? 1) - 1]).foregroundStyle(.primary).lineLimit(3)
+                        }
+                        .padding(.vertical, 4)
+                    }
+                    .buttonStyle(.plain)
+                } else if !query.isEmpty && hits.isEmpty {
                     Text("No verses with \u{201C}\(query)\u{201D}").foregroundStyle(.secondary)
                 } else if !hits.isEmpty {
                     Text(hits.count == 500 ? "First 500 verses" : hits.count == 1 ? "1 verse" : "\(hits.count) verses").font(.footnote).foregroundStyle(.secondary)

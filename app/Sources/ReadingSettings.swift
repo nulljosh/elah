@@ -1,11 +1,13 @@
 import SwiftUI
 
-/// Text size, typeface and line spacing. Everything is stored on the device and applies at once.
+/// Text size, typeface, line spacing and the daily verse. Everything is stored on the device and applies at once.
 struct ReadingSettings: View {
     @AppStorage("textSize") private var textSize = 19.0
     @AppStorage("serif") private var serif = false
     @AppStorage("spacing") private var spacing = 0.35
     @AppStorage("links") private var links = true
+    @AppStorage("verseReminder") private var reminder = false
+    @AppStorage("verseMinute") private var minute = 8 * 60
 
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
@@ -32,9 +34,18 @@ struct ReadingSettings: View {
             }
             .pickerStyle(.segmented)
             Toggle("Linked verses", isOn: $links)
+            Divider()
+            Toggle("Send me the verse of the day", isOn: $reminder)
+            if reminder {
+                DatePicker("At", selection: Binding(
+                    get: { Calendar.current.startOfDay(for: .now).addingTimeInterval(Double(minute) * 60) },
+                    set: { minute = Calendar.current.component(.hour, from: $0) * 60 + Calendar.current.component(.minute, from: $0) }
+                ), displayedComponents: .hourAndMinute)
+            }
         }
         .padding(24)
         .frame(minWidth: 320)
         .tint(Theme.accent)
+        .task(id: "\(reminder)\(minute)") { await DailyVerse.schedule(on: reminder, minute: minute) { reminder = $0 } }
     }
 }
