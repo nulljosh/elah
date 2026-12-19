@@ -85,7 +85,7 @@ Each version closes rows above and refreshes both matrices. Every release ships 
 - 1.2 listening bar above the tabs: pause, previous and next verse, four speeds, stop (done)
 - 1.3 search scope and exact phrase in quotes; Bible Sans, the app's own font, in the app and on a rebuilt landing (done)
 - 1.4 cross references on any verse (top 8 by votes, OpenBible.info CC BY), animated launch splash; Mac build on the store record (done)
-- 1.5 daily verse notification: a toggle and time on Today, the next 30 verses queued as local notifications (done)
+- 1.5 daily verse notification: a toggle and time in Reading Settings (moved from Today), the next 30 verses queued as local notifications (done)
 - 2.0 reading plans (done): four plans (Gospels and Psalms in 30 days, New Testament in 90, the whole Bible in a year), the next day's chapters on Today, check a day off, progress bar. Still owed for the major: a Mobbin pass and the opus-ad film
 - 2.1 nine public domain Bibles as real text, picked from the top bar: KJV, BSB, ASV, New Heart, Young's, Darby, Webster, Basic English, Geneva (done)
 - 2.2 the Map and the Doré engravings, listing rebuilt around them, the answer to 4.3 (done in code; App Store build pending)

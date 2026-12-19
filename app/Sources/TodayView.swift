@@ -68,18 +68,9 @@ struct TodayView: View {
                     card("Reading plan") {
                         PlanCard { p in book = p.book; chapter = p.chapter; read() }
                     }
-                    card("Daily verse") {
-                        Toggle("Send me the verse of the day", isOn: $reminder).tint(Theme.button)
-                        if reminder {
-                            DatePicker("At", selection: Binding(
-                                get: { Calendar.current.startOfDay(for: .now).addingTimeInterval(Double(minute) * 60) },
-                                set: { minute = Calendar.current.component(.hour, from: $0) * 60 + Calendar.current.component(.minute, from: $0) }
-                            ), displayedComponents: .hourAndMinute)
-                        }
-                    }
                 }
                 .frame(maxWidth: Theme.measure, alignment: .leading)
-                .task(id: "\(reminder)\(minute)") { await DailyVerse.schedule(on: reminder, minute: minute) { reminder = $0 } }
+                .task { await DailyVerse.schedule(on: reminder, minute: minute) { reminder = $0 } }
                 .sheet(isPresented: Binding(get: { shareCard != nil }, set: { if !$0 { shareCard = nil } })) {
                     if let c = shareCard { ShareImageSheet(text: c.text, cite: c.cite) }
                 }

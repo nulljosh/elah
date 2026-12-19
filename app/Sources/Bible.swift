@@ -88,6 +88,19 @@ final class Bible {
         return verses(p).indices.contains(v - 1) ? VerseRef(place: p, verse: v) : nil
     }
 
+    /// A typed reference: "John 3:16", "1 cor 13", "ps 23:1-3". Needs a chapter number, so plain words still search the text.
+    /// A full book name wins over a shorter match, so "John 3" is John and "jo 3" is the first book starting with "jo".
+    func typed(_ query: String) -> (place: Place, verse: Int?)? {
+        guard let m = query.lowercased().trimmingCharacters(in: .whitespaces).wholeMatch(of: #/(.*[a-z])\.?\s*(\d+)(?:\s*:\s*(\d+)(?:\s*-\s*\d+)?)?/#),
+              let c = Int(m.2) else { return nil }
+        let name = m.1.split(separator: " ").joined(separator: " ")
+        guard let b = books.firstIndex(where: { $0.name.lowercased() == name }) ?? books.firstIndex(where: { $0.name.lowercased().hasPrefix(name) }),
+              books[b].chapters.indices.contains(c - 1) else { return nil }
+        let p = Place(book: b, chapter: c)
+        guard let v = m.3.flatMap({ Int($0) }) else { return (p, nil) }
+        return verses(p).indices.contains(v - 1) ? (p, v) : nil
+    }
+
     enum Scope: String, CaseIterable { case all = "All", old = "Old Testament", new = "New Testament" }
 
     /// Every verse containing all the words of the query, in canon order. A query in double quotes matches as one phrase.

@@ -27,6 +27,15 @@ final class BibleTests: XCTestCase {
         XCTAssertEqual(bible.witnesses(VerseRef(place: Place(book: 41, chapter: 3), verse: 1)).count, 2, "Luke 3:1: Tacitus, Pilate Stone")
     }
 
+    func testTypedReferences() {
+        func at(_ q: String) -> String? { bible.typed(q).map { bible.title($0.place) + ($0.verse.map { ":\($0)" } ?? "") } }
+        XCTAssertEqual(at("John 3:16"), "John 3:16")
+        XCTAssertEqual(at("1 cor 13"), "1 Corinthians 13")
+        XCTAssertEqual(at("psalm 23:1-3"), "Psalms 23:1")
+        XCTAssertEqual(at(" Gen. 1 "), "Genesis 1")
+        for q in ["", "smooth stones", "john", "John 99", "John 3:999", "forty 2", "John 99999999999999999999"] { XCTAssertNil(at(q), q) }
+    }
+
     func testHomeIsFirstTimothy2() {
         XCTAssertEqual(bible.title(.home), "1 Timothy 2")
         XCTAssertEqual(bible.ref("1 Timothy 2:12")?.place, .home)
