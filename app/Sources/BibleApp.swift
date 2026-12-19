@@ -104,6 +104,7 @@ struct ReaderView: View {
     @EnvironmentObject private var marks: Marks
     @StateObject private var speaker = Speaker()
     private let bible = Bible.shared
+    @LinkPalette private var linkColour
 
     private var place: Place { Place(book: book, chapter: chapter) }
     private var current: Version { Version(rawValue: version) ?? .kjv }
@@ -129,14 +130,25 @@ struct ReaderView: View {
         ScrollViewReader { proxy in
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
-                Text(bible.title(place)).font(serif ? .system(.largeTitle, design: .serif).bold() : Theme.sans(34, .bold, relativeTo: .largeTitle)).padding(.bottom, 8)
+                Button { picking = true } label: {
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        Text(bible.title(place)).font(serif ? .system(.largeTitle, design: .serif).bold() : Theme.sans(34, .bold, relativeTo: .largeTitle))
+                            .multilineTextAlignment(.leading)
+                        Image(systemName: "chevron.down").font(.headline).foregroundStyle(Theme.secondary).accessibilityHidden(true)
+                    }
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityHint("Choose another book or chapter")
+                .padding(.bottom, 8)
                 if !welcomed { Walkthrough { withAnimation(.easeOut(duration: 0.25)) { welcomed = true; seen = RootView.version } }.padding(.bottom, 8) }
                 if let plate = Plate.at(place) { ChapterPlate(plate: plate).padding(.bottom, 12) }
                 ForEach(Array(text.enumerated()), id: \.offset) { i, v in
                     if !v.isEmpty {
                         let ref = VerseRef(place: place, verse: i + 1)
                         VerseRow(number: i + 1, text: v, size: textSize, serif: serif, spacing: spacing, speaking: speaker.verse == i + 1 || flash == i + 1, marks: marks, ref: ref, cite: "\(bible.title(place)):\(i + 1) \(current.rawValue)",
-                                 link: links ? bible.reach(ref).map { Theme.arc($0, dark: scheme == .dark) } : nil)
+                                 link: links ? bible.reach(ref).map { linkColour($0, scheme == .dark) } : nil)
                             .id(i + 1)
                     }
                 }
@@ -247,7 +259,7 @@ struct ReaderView: View {
                 Label(speaker.playing ? "Pause" : "Listen", systemImage: speaker.playing ? "pause.fill" : "headphones")
             }
             Button { reading = true } label: { Label("Reading Settings", systemImage: "textformat.size") }
-                .popover(isPresented: $reading) { ReadingSettings().presentationCompactAdaptation(.sheet).presentationDetents([.height(520)]) }
+                .popover(isPresented: $reading) { ReadingSettings().presentationCompactAdaptation(.sheet).presentationDetents([.height(620), .large]) }
         }
     }
 

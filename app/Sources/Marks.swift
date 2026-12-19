@@ -157,6 +157,7 @@ struct CrossRefSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.colorScheme) private var scheme
     private let bible = Bible.shared
+    @LinkPalette private var linkColour
 
     var body: some View {
         NavigationStack {
@@ -164,7 +165,7 @@ struct CrossRefSheet: View {
                 let refs = bible.crossRefs(ref)
                 if refs.isEmpty { Text("No cross references for this verse.").foregroundStyle(.secondary) }
                 ForEach(refs, id: \.key) { r in
-                    let colour = Theme.arc(bible.reach(ref, to: r) ?? 0, dark: scheme == .dark)
+                    let colour = linkColour(bible.reach(ref, to: r) ?? 0, scheme == .dark)
                     Button {
                         trail = (trail.split(separator: ",").map(String.init) + [ref.key]).suffix(20).joined(separator: ",")
                         book = r.place.book; chapter = r.place.chapter; jump = r.verse; dismiss()

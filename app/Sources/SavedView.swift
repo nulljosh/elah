@@ -35,7 +35,7 @@ struct SavedView: View {
                         .foregroundStyle(.secondary).listRowBackground(Color.clear)
                 }
                 ForEach(refs, id: \.key) { r in
-                    Button { open(r.place) } label: {
+                    Button { UserDefaults.standard.set(r.verse, forKey: "jumpVerse"); open(r.place) } label: {
                         VStack(alignment: .leading, spacing: 6) {
                             HStack(spacing: 8) {
                                 if let c = marks.highlight(r) { Circle().fill(Marks.colors[c].color).frame(width: 10, height: 10) }

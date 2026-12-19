@@ -103,11 +103,10 @@ final class Bible {
 
     enum Scope: String, CaseIterable { case all = "All", old = "Old Testament", new = "New Testament" }
 
-    /// Every verse containing all the words of the query, in canon order. A query in double quotes matches as one phrase.
-    func search(_ query: String, scope: Scope = .all, limit: Int = 500) -> [(ref: VerseRef, text: String)] {
-        let q = query.lowercased().trimmingCharacters(in: .whitespaces)
-        let quoted = q.count > 2 && (q.hasPrefix("\"") || q.hasPrefix("\u{201C}")) && (q.hasSuffix("\"") || q.hasSuffix("\u{201D}"))
-        let words = quoted ? [String(q.dropFirst().dropLast())] : q.split(separator: " ").map(String.init).filter { !$0.isEmpty }
+    /// Every verse containing all the words of the query, in canon order. Words match from their start, so "ark" finds
+    /// "ark" and "arks" but not "dark". A query in double quotes matches as one phrase.
+    func search(_ query: String, scope: Scope = .all, limit: Int = 2000) -> [(ref: VerseRef, text: String)] {
+        let words = Self.terms(query)
         guard !words.isEmpty else { return [] }
         let range = scope == .old ? 0..<39 : scope == .new ? 39..<books.count : 0..<books.count
         var hits: [(VerseRef, String)] = []
@@ -115,7 +114,7 @@ final class Bible {
             for (c, chapter) in book.chapters.enumerated() {
                 for (v, text) in chapter.enumerated() {
                     let t = text.lowercased()
-                    if words.allSatisfy(t.contains) {
+                    if words.allSatisfy({ t.contains($0) && Self.wordStart(of: $0, in: t) != nil }) {
                         hits.append((VerseRef(place: Place(book: b, chapter: c + 1), verse: v + 1), text))
                         if hits.count == limit { return hits }
                     }
@@ -123,6 +122,25 @@ final class Bible {
             }
         }
         return hits
+    }
+
+    /// The words to look for: one phrase when the query is in double quotes, otherwise each word on its own.
+    /// Commas and full stops typed around a word are dropped, and a typed apostrophe becomes the curly one the King James text uses.
+    static func terms(_ query: String) -> [String] {
+        let q = query.lowercased().replacingOccurrences(of: "'", with: "\u{2019}").trimmingCharacters(in: .whitespaces)
+        if q.count > 2, let f = q.first, let l = q.last, "\"\u{201C}".contains(f), "\"\u{201D}".contains(l) { return [String(q.dropFirst().dropLast())] }
+        let edge = CharacterSet.punctuationCharacters.union(.whitespaces)
+        return q.split(separator: " ").map { $0.trimmingCharacters(in: edge) }.filter { !$0.isEmpty }
+    }
+
+    /// Where a word starts in a text, only where no letter comes right before it.
+    static func wordStart(of word: String, in text: String, from start: String.Index? = nil) -> Range<String.Index>? {
+        var at = start ?? text.startIndex
+        while let r = text.range(of: word, options: .caseInsensitive, range: at..<text.endIndex) {
+            if r.lowerBound == text.startIndex || !text[text.index(before: r.lowerBound)].isLetter { return r }
+            at = text.index(after: r.lowerBound)
+        }
+        return nil
     }
 
     /// Cross references from OpenBible.info (CC BY), top 8 per verse by votes. Loaded on first use.
