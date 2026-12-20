@@ -10,3 +10,9 @@
 - [ ] (Note "Elah") The map feature is awesome. Make it the main focus of the app and integrate it into the actual Bible scriptures. Research more of the source map (the original).
 - [ ] (Note "Elah") Add language support, more icons(?), accessibility etcetera.
 - [ ] (Note "Elah") Train an LLM on the Bible? See what it spits out.
+
+## Ingested 2026-12-19
+- [ ] (Note "Elah") Apple approved it on the store. "Get the app" should link to it.
+- [ ] (Note "Elah") Remove the demo from the landing page. You should have to enter the actual web app, or download the app itself. (Note said "You spouse have to".)
+- [ ] (Note "Elah") Landing page screenshots need a refresh, and they should be GIFs.
+- [ ] (Note "Elah") Every page needs an auto generated image like this one, with themes (Studio Ghibli etc), "retaining either etc effects" (question: either what? probably the etching effect). The screenshot is 1 Samuel 17 with Gustave Dore's David and Goliath, 1866, tinted blue above the text. (notes/attachments/2026-12-19/24317-1.png)
