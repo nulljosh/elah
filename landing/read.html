@@ -16,6 +16,7 @@
 /* Verse links on the arc palette (brand/tokens.css --arc-1..5). Dark: coloured text. Light: black text, coloured number and
    2px underline, since the warm light arcs are under 4.5:1 on white and the brand bans darkening them toward brown. */
 #r p a.vl{color:var(--c);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--c) 35%,transparent);text-underline-offset:3px;cursor:pointer}
+#r p a.vl:focus-visible{outline:none;border-radius:var(--r-sq);box-shadow:0 0 0 4px var(--accent-ring)}
 #r p[style] sup{color:var(--c)}
 #r p.flash{border-radius:var(--r-sq);animation:flash 1.4s ease}
 @keyframes flash{0%,60%{box-shadow:0 0 0 4px var(--accent-ring)}100%{box-shadow:0 0 0 4px transparent}}
@@ -148,7 +149,7 @@ function show(ref){
   let h='<h1><button type="button" id="title" aria-haspopup="dialog" title="Choose a book and chapter">'+esc(title)+'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h1>';now=[b,c];
   const one=m=>/:\d+\s*$/.test(ref.trim()),jump=one()?from:0,lo=jump?1:from,hi=jump?verses.length:to;
   for(let i=lo;i<=hi;i++)if(verses[i-1]){const k=b+'.'+c+'.'+i,x=(X[k]||[]).filter(t=>{const[bb,cc,vv]=key(t);return bible[bb]&&bible[bb].chapters[cc-1]&&bible[bb].chapters[cc-1][vv-1]});
-    h+='<p id="v'+i+'"'+(x.length?' style="--c:'+tint([b,c],key(x[0]))+'"':'')+'><sup>'+i+'</sup>'+(x.length?'<a class="vl" data-k="'+k+'">'+esc(verses[i-1])+'</a>':esc(verses[i-1]))+'</p>';}
+    h+='<p id="v'+i+'"'+(x.length?' style="--c:'+tint([b,c],key(x[0]))+'"':'')+'><sup>'+i+'</sup>'+(x.length?'<a class="vl" role="button" tabindex="0" data-k="'+k+'">'+esc(verses[i-1])+'</a>':esc(verses[i-1]))+'</p>';}
   const prev=c>1?book.name+' '+(c-1):b>0?bible[b-1].name+' '+bible[b-1].chapters.length:null;
   const next=c<book.chapters.length?book.name+' '+(c+1):b<bible.length-1?bible[b+1].name+' 1':null;
   h+='<nav>'+(prev?'<button type="button" data-go="'+prev+'">&larr; '+esc(prev)+'</button>':'<span></span>')+(next?'<button type="button" data-go="'+next+'">'+esc(next)+' &rarr;</button>':'')+'</nav>';
@@ -208,6 +209,7 @@ r.onclick=e=>{
   d.innerHTML=(X[a.dataset.k]||[]).map(key).filter(t=>bible[t[0]]&&bible[t[0]].chapters[t[1]-1]&&bible[t[0]].chapters[t[1]-1][t[2]-1]).map(t=>'<button type="button" data-go="'+cite(t)+'" style="--c:'+tint(k,t)+'">'+esc(cite(t))+'</button>').join('');
   p.after(d);
 };
+r.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('a.vl')){e.preventDefault();e.target.click()}};
 f.onsubmit=e=>{e.preventDefault();go(q.value,true)};
 document.getElementById('home').onclick=()=>go(HOME,true);
 const use=()=>Promise.all([load(v.value),xrefs]).then(([d,x])=>{bible=d;X=x;let s=[],n=0;for(const bk of d){s.push(n);n+=bk.chapters.length}ST=[s,n];show(q.value);history.replaceState({q:q.value},'',location.search)}).catch(()=>{r.innerHTML='<p>Could not load the text. Reload to try again.</p>'});
