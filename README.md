@@ -25,6 +25,7 @@ There's a native app too, for iPhone, iPad and Mac. The King James is built in a
 open landing/index.html
 cd app && xcodegen generate && open Bible.xcodeproj
 ./deploy.sh   # copies the brand files into landing/ and deploys the Worker
+python3 scripts/train_llm.py "1 Samuel 17"   # experiment, needs torch: trains a tiny language model on the KJV and prints what it writes
 ```
 
 [Roadmap](docs/roadmap.md) · [Whitepaper](WHITEPAPER.md) · [Brand kit](brand/BRAND.md)
