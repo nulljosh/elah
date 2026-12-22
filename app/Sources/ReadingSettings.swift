@@ -19,7 +19,7 @@ struct ReadingSettings: View {
                 .lineLimit(3)
             HStack(spacing: 12) {
                 Image(systemName: "textformat.size.smaller").accessibilityHidden(true)
-                Slider(value: $textSize, in: 13...34, step: 1).accessibilityLabel("Text size")
+                Slider(value: $textSize, in: 13...34, step: 1).accessibilityLabel("Text size").accessibilityValue("\(Int(textSize)) points")
                 Image(systemName: "textformat.size.larger").accessibilityHidden(true)
             }
             Picker("Typeface", selection: $serif) {

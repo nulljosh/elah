@@ -13,16 +13,16 @@ struct BibleApp: App {
 }
 
 struct RootView: View {
-    @AppStorage("tab") private var tab = "bible"
+    @AppStorage("tab") private var tab = "map"
     @StateObject private var marks = Marks()
     var body: some View {
         TabView(selection: $tab) {
+            ArcMapView(open: open)
+                .tabItem { Label("Map", systemImage: "rainbow") }.tag("map")
             TodayView { tab = "bible" }
                 .tabItem { Label("Today", systemImage: "sun.max") }.tag("today")
             ReaderView()
                 .tabItem { Label("Bible", systemImage: "book") }.tag("bible")
-            ArcMapView(open: open)
-                .tabItem { Label("Map", systemImage: "rainbow") }.tag("map")
             SearchView(inTab: true, open: open)
                 .tabItem { Label("Search", systemImage: "magnifyingglass") }.tag("search")
             SavedView(open: open)

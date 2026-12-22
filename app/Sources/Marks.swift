@@ -154,6 +154,8 @@ struct CrossRefSheet: View {
     @AppStorage("chapter") private var chapter = Place.home.chapter
     @AppStorage("jumpVerse") private var jump = 0
     @AppStorage("trail") private var trail = ""
+    @AppStorage("tab") private var tab = "map"
+    @AppStorage("mapChapter") private var mapChapter = -1
     @Environment(\.dismiss) private var dismiss
     @Environment(\.colorScheme) private var scheme
     private let bible = Bible.shared
@@ -164,6 +166,9 @@ struct CrossRefSheet: View {
             List {
                 let refs = bible.crossRefs(ref)
                 if refs.isEmpty { Text("No cross references for this verse.").foregroundStyle(.secondary) }
+                Button("See \(bible.title(ref.place)) on the Map", systemImage: "rainbow") {
+                    mapChapter = ArcMap.shared.index(ref.place); tab = "map"; dismiss()
+                }
                 ForEach(refs, id: \.key) { r in
                     let colour = linkColour(bible.reach(ref, to: r) ?? 0, scheme == .dark)
                     Button {
