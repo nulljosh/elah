@@ -206,6 +206,5 @@ h3 { font-size: 28px; line-height: 32px; font-weight: 600; letter-spacing: -.02e
 .xref figcaption { max-width: 620px; margin: var(--sp-4) auto 0; font-size: var(--size-footnote); line-height: 18px; color: var(--sub); }
 .xref figcaption a { color: inherit; }
 .prods { grid-template-columns: repeat(4, 1fr); }
-.prod .soon { font-size: var(--size-footnote); color: var(--sub); }
 @media (max-width: 900px) { .prods { grid-template-columns: repeat(2, 1fr); } }
 .hero h1 a { color: inherit; text-decoration: none; }
