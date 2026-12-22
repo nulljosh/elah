@@ -8,10 +8,10 @@ struct Plan: Identifiable {
     let days: Int
 
     static let all = [
-        Plan(id: "gospels", name: "The Gospels in 30 days", books: 39..<43, days: 30),
-        Plan(id: "psalms", name: "Psalms in 30 days", books: 18..<19, days: 30),
-        Plan(id: "nt", name: "New Testament in 90 days", books: 39..<66, days: 90),
-        Plan(id: "year", name: "The whole Bible in a year", books: 0..<66, days: 365),
+        Plan(id: "gospels", name: String(localized: "The Gospels in 30 days"), books: 39..<43, days: 30),
+        Plan(id: "psalms", name: String(localized: "Psalms in 30 days"), books: 18..<19, days: 30),
+        Plan(id: "nt", name: String(localized: "New Testament in 90 days"), books: 39..<66, days: 90),
+        Plan(id: "year", name: String(localized: "The whole Bible in a year"), books: 0..<66, days: 365),
     ]
 
     static func find(_ id: String) -> Plan? { all.first { $0.id == id } }

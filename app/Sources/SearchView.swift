@@ -25,7 +25,7 @@ struct SearchView: View {
     var body: some View {
         NavigationStack {
             List {
-                Picker("Scope", selection: $scope) { ForEach(Bible.Scope.allCases, id: \.self) { Text($0.rawValue).tag($0) } }
+                Picker("Scope", selection: $scope) { ForEach(Bible.Scope.allCases, id: \.self) { Text(LocalizedStringKey($0.rawValue)).tag($0) } }
                     .pickerStyle(.segmented).listRowBackground(Color.clear).listRowInsets(EdgeInsets())
                 if query.isEmpty {
                     Text("Type a reference, like John 3:16, or any words. Put words in quotes to find an exact phrase, like \u{201C}smooth stones\u{201D}.").font(.callout).foregroundStyle(.secondary).listRowBackground(Color.clear)

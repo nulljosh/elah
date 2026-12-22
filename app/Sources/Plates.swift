@@ -13,14 +13,14 @@ struct Plate: Identifiable, Hashable {
     let place: Place
 
     static let all: [Plate] = [
-        Plate(id: "goliath", subject: "David and Goliath", place: Place(book: 8, chapter: 17)),
-        Plate(id: "saul", subject: "Saul and David", place: Place(book: 8, chapter: 18)),
-        Plate(id: "spared", subject: "David spares Saul", place: Place(book: 8, chapter: 24)),
-        Plate(id: "mourns", subject: "David mourns Absalom", place: Place(book: 9, chapter: 18)),
-        Plate(id: "noah", subject: "Noah", place: Place(book: 0, chapter: 8)),
+        Plate(id: "goliath", subject: String(localized: "David and Goliath"), place: Place(book: 8, chapter: 17)),
+        Plate(id: "saul", subject: String(localized: "Saul and David"), place: Place(book: 8, chapter: 18)),
+        Plate(id: "spared", subject: String(localized: "David spares Saul"), place: Place(book: 8, chapter: 24)),
+        Plate(id: "mourns", subject: String(localized: "David mourns Absalom"), place: Place(book: 9, chapter: 18)),
+        Plate(id: "noah", subject: String(localized: "Noah"), place: Place(book: 0, chapter: 8)),
         Plate(id: "abraham", subject: "Abraham", place: Place(book: 0, chapter: 12)),
-        Plate(id: "moses", subject: "Moses", place: Place(book: 1, chapter: 32)),
-        Plate(id: "samson", subject: "Samson", place: Place(book: 6, chapter: 16)),
+        Plate(id: "moses", subject: String(localized: "Moses"), place: Place(book: 1, chapter: 32)),
+        Plate(id: "samson", subject: String(localized: "Samson"), place: Place(book: 6, chapter: 16)),
         Plate(id: "daniel", subject: "Daniel", place: Place(book: 26, chapter: 6)),
     ]
 

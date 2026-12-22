@@ -291,7 +291,7 @@ struct BookPicker: View {
         #endif
     }
 
-    private func section(_ title: String, _ range: Range<Int>) -> some View {
+    private func section(_ title: LocalizedStringKey, _ range: Range<Int>) -> some View {
         Section(title) {
             ForEach(range, id: \.self) { i in
                 let b = bible.books[i]
@@ -299,11 +299,12 @@ struct BookPicker: View {
                     HStack {
                         Text(b.name).foregroundStyle(i == place.book ? Theme.accent : .primary)
                         Spacer()
-                        Image(systemName: open == i ? "chevron.up" : "chevron.down").foregroundStyle(.secondary).font(.footnote)
+                        Image(systemName: open == i ? "chevron.up" : "chevron.down").foregroundStyle(.secondary).font(.footnote).accessibilityHidden(true)
                     }
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .accessibilityValue(open == i ? "Expanded" : "Collapsed")
                 .id(i)
                 if open == i {
                     LazyVGrid(columns: columns, spacing: 8) {
@@ -311,6 +312,7 @@ struct BookPicker: View {
                             Button("\(c)") { pick(Place(book: i, chapter: c)); dismiss() }
                                 .buttonStyle(.plain).frame(maxWidth: .infinity, minHeight: 44)
                                 .background(place == Place(book: i, chapter: c) ? Theme.accent.opacity(0.2) : Theme.surface, in: RoundedRectangle(cornerRadius: 10))
+                                .accessibilityAddTraits(place == Place(book: i, chapter: c) ? .isSelected : [])
                         }
                     }
                     .padding(.vertical, 4)

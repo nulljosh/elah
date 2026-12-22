@@ -1,0 +1,163 @@
+/* The interface in Spanish. Keys are the English text in the code. Bible text, book names and version names stay in English. */
+
+/* Tabs and shared buttons */
+"Map" = "Mapa";
+"Today" = "Hoy";
+"Bible" = "Biblia";
+"Search" = "Buscar";
+"Saved" = "Guardado";
+"Done" = "Listo";
+"Cancel" = "Cancelar";
+"Save" = "Guardar";
+"Close" = "Cerrar";
+"Read" = "Leer";
+"Read %@" = "Leer %@";
+"Open %@" = "Abrir %@";
+
+/* Reader */
+"Home" = "Inicio";
+"Choose another book or chapter" = "Elige otro libro o capítulo";
+"Choose book and chapter, now %@" = "Elegir libro y capítulo, ahora %@";
+"Version" = "Versión";
+"Version, now %@" = "Versión, ahora %@";
+"Back to %@:%lld" = "Volver a %@:%lld";
+"Books" = "Libros";
+"Old Testament" = "Antiguo Testamento";
+"New Testament" = "Nuevo Testamento";
+"Expanded" = "Desplegado";
+"Collapsed" = "Contraído";
+
+/* Listening */
+"Listen" = "Escuchar";
+"Listening" = "Escuchando";
+"Play" = "Reproducir";
+"Pause" = "Pausa";
+"Previous verse" = "Versículo anterior";
+"Next verse" = "Versículo siguiente";
+"Speed %@" = "Velocidad %@";
+"Stop listening" = "Dejar de escuchar";
+
+/* Verse actions */
+"Highlight" = "Resaltar";
+"Remove Highlight" = "Quitar resaltado";
+"Yellow" = "Amarillo";
+"Green" = "Verde";
+"Blue" = "Azul";
+"Pink" = "Rosa";
+"Bookmark" = "Añadir marcador";
+"Remove Bookmark" = "Quitar marcador";
+"Bookmarked" = "Con marcador";
+"Add Note" = "Añadir nota";
+"Edit Note" = "Editar nota";
+"Has a note" = "Tiene una nota";
+"Copy" = "Copiar";
+"Share" = "Compartir";
+"Share Image" = "Compartir imagen";
+"Share as Image" = "Compartir como imagen";
+
+/* Cross references */
+"Cross References" = "Referencias cruzadas";
+"Shows cross references" = "Muestra las referencias cruzadas";
+"No cross references for this verse." = "Este versículo no tiene referencias cruzadas.";
+"See %@ on the Map" = "Ver %@ en el mapa";
+"Witnesses outside the Bible" = "Testimonios fuera de la Biblia";
+"Cross references from OpenBible.info, CC BY." = "Referencias cruzadas de OpenBible.info, CC BY.";
+
+/* Map */
+"Every arc joins two chapters that quote or echo each other. Drag along the bottom to light one up." = "Cada arco une dos capítulos que se citan o se hacen eco. Arrastra por la parte inferior para iluminar uno.";
+"Cross reference map" = "Mapa de referencias cruzadas";
+"%@, linked to %lld chapters" = "%@, capítulos enlazados: %lld";
+"No strong links" = "Sin enlaces fuertes";
+"Linked to %lld chapter%@" = "Enlazado con %lld capítulo%@";
+
+/* Today */
+"Continue reading" = "Seguir leyendo";
+"Verse of the day" = "Versículo del día";
+"Engravings" = "Grabados";
+"Reading plan" = "Plan de lectura";
+
+/* Reading plans */
+"The Gospels in 30 days" = "Los Evangelios en 30 días";
+"Psalms in 30 days" = "Salmos en 30 días";
+"New Testament in 90 days" = "El Nuevo Testamento en 90 días";
+"The whole Bible in a year" = "Toda la Biblia en un año";
+"Read a little each day and keep your place." = "Lee un poco cada día sin perder tu lugar.";
+"Start a Plan" = "Empezar un plan";
+"End Plan" = "Terminar plan";
+"Plan options" = "Opciones del plan";
+"Day %lld of %lld" = "Día %lld de %lld";
+"Mark Day %lld Read" = "Marcar el día %lld como leído";
+"Finished. Every chapter read." = "Terminado. Todos los capítulos leídos.";
+
+/* Engravings */
+"David and Goliath" = "David y Goliat";
+"Saul and David" = "Saúl y David";
+"David spares Saul" = "David perdona a Saúl";
+"David mourns Absalom" = "David llora a Absalón";
+"Noah" = "Noé";
+"Moses" = "Moisés";
+"Samson" = "Sansón";
+"Engraving by Gustave Doré: %@" = "Grabado de Gustave Doré: %@";
+"%@, open %@" = "%@, abrir %@";
+
+/* Search */
+"Scope" = "Ámbito";
+"All" = "Todo";
+"Words in any verse" = "Palabras de cualquier versículo";
+"Type a reference, like John 3:16, or any words. Put words in quotes to find an exact phrase, like “smooth stones”." = "Escribe una referencia en inglés, como John 3:16, o cualquier palabra en inglés. Pon las palabras entre comillas para buscar una frase exacta, como “smooth stones”.";
+"Go to %@%@" = "Ir a %@%@";
+"No verses with “%@”" = "Ningún versículo con “%@”";
+"First 2,000 verses" = "Primeros 2000 versículos";
+"1 verse" = "1 versículo";
+"%lld verses" = "%lld versículos";
+"Those words together" = "Esas palabras juntas";
+
+/* Saved */
+"Kind" = "Tipo";
+"Bookmarks" = "Marcadores";
+"Highlights" = "Resaltados";
+"Notes" = "Notas";
+"Press and hold a verse to bookmark it, highlight it or add a note." = "Mantén pulsado un versículo para marcarlo, resaltarlo o añadir una nota.";
+
+/* Reading settings */
+"Reading Settings" = "Ajustes de lectura";
+"Reading" = "Lectura";
+"Text size" = "Tamaño del texto";
+"%lld points" = "%lld puntos";
+"Typeface" = "Tipo de letra";
+"Sans" = "Sin serifa";
+"Serif" = "Con serifa";
+"Line spacing" = "Interlineado";
+"Tight" = "Estrecho";
+"Normal" = "Normal";
+"Loose" = "Amplio";
+"Linked verses" = "Versículos enlazados";
+"Send me the verse of the day" = "Enviarme el versículo del día";
+"At" = "A las";
+"Link colours" = "Colores de los enlaces";
+"Forest" = "Bosque";
+"Berry" = "Frutos rojos";
+"My own" = "Personalizado";
+"Nearby" = "Cerca";
+"Across the Bible" = "Por toda la Biblia";
+"Nearby links" = "Enlaces cercanos";
+"Far links" = "Enlaces lejanos";
+
+/* Walkthrough and What's New */
+"Tap a coloured verse" = "Toca un versículo de color";
+"Gold links nearby, blue links across the Bible. Tap one to jump there." = "El dorado enlaza cerca; el azul, por toda la Biblia. Toca uno para ir allí.";
+"Press and hold a verse" = "Mantén pulsado un versículo";
+"Highlight it, bookmark it, add a note or share it as an image." = "Resáltalo, márcalo, añade una nota o compártelo como imagen.";
+"Listen, or open the Map" = "Escucha o abre el mapa";
+"The headphones read the chapter aloud. The Map tab draws every cross reference in the Bible as arcs." = "Los auriculares leen el capítulo en voz alta. La pestaña Mapa dibuja como arcos todas las referencias cruzadas de la Biblia.";
+"Skip" = "Omitir";
+"Next" = "Siguiente";
+"Start Reading" = "Empezar a leer";
+"Welcome to Elah, step %lld of %lld" = "Te damos la bienvenida a Elah, paso %lld de %lld";
+"What's New" = "Novedades";
+"Every verse is a link" = "Cada versículo es un enlace";
+"Coloured by its strongest cross reference. Tap to jump, then walk back." = "Con el color de su referencia cruzada más fuerte. Toca para ir y luego vuelve atrás.";
+"Witnesses" = "Testimonios";
+"Sources outside the Bible beside the verses they speak to." = "Fuentes fuera de la Biblia junto a los versículos a los que se refieren.";
+"Continue" = "Continuar";
+"Colours run from gold for nearby links to blue for links across the Bible" = "Los colores van del dorado, para enlaces cercanos, al azul, para enlaces por toda la Biblia";

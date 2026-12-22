@@ -6,7 +6,7 @@ enum LinkColours: String, CaseIterable, Identifiable {
     case arc, blue, forest, berry, own
     var id: String { rawValue }
 
-    var name: String {
+    var name: LocalizedStringKey {
         switch self {
         case .arc: "Elah"
         case .blue: "Blue"

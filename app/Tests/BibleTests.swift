@@ -182,6 +182,15 @@ final class ScopeTests: XCTestCase {
     }
 }
 
+final class LanguageTests: XCTestCase {
+    func testInterfaceSpeaksEnglishAndSpanish() throws {
+        XCTAssertTrue(Set(Bundle.main.localizations).isSuperset(of: ["en", "es"]))
+        let es = try XCTUnwrap(Bundle.main.path(forResource: "es", ofType: "lproj").flatMap(Bundle.init(path:)))
+        XCTAssertEqual(es.localizedString(forKey: "Today", value: nil, table: nil), "Hoy")
+        for scope in Bible.Scope.allCases { XCTAssertNotEqual(es.localizedString(forKey: scope.rawValue, value: nil, table: nil), scope.rawValue) }
+    }
+}
+
 final class LinkedVerseRenderTests: XCTestCase {
     /// Renders 1 Timothy 2 as the reader draws it, light and dark, so the link colours can be checked by eye.
     @MainActor func testLinkedChapterRenders() throws {

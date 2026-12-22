@@ -9,7 +9,7 @@ struct VerseRef: Hashable {
 
 /// Highlights and bookmarks, kept on the device in UserDefaults. No account, no sync yet.
 final class Marks: ObservableObject {
-    static let colors: [(name: String, color: Color)] = [
+    static let colors: [(name: LocalizedStringKey, color: Color)] = [
         ("Yellow", Color(hex: 0xffd84d)), ("Green", Color(hex: 0x7ed98a)),
         ("Blue", Color(hex: 0x7fb2ff)), ("Pink", Color(hex: 0xff9fc4)),
     ]
@@ -98,6 +98,7 @@ struct VerseRow: View {
         .animation(.easeInOut(duration: 0.2), value: speaking)
         .contentShape(Rectangle())
         .onTapGesture { if link != nil { showingRefs = true } }
+        .accessibilityElement(children: .combine)
         .accessibilityAddTraits(link != nil ? .isLink : [])
         .accessibilityHint(link != nil ? "Shows cross references" : "")
         .contextMenu {

@@ -80,9 +80,9 @@ struct TodayView: View {
         }
     }
 
-    private func card<C: View>(_ title: String, @ViewBuilder _ content: () -> C) -> some View {
+    private func card<C: View>(_ title: LocalizedStringKey, @ViewBuilder _ content: () -> C) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(title.uppercased()).font(.footnote.weight(.semibold)).foregroundStyle(Theme.secondary)
+            Text(title).textCase(.uppercase).font(.footnote.weight(.semibold)).foregroundStyle(Theme.secondary)
             content()
         }
         .padding(20)
