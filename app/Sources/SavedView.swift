@@ -38,7 +38,7 @@ struct SavedView: View {
                     Button { UserDefaults.standard.set(r.verse, forKey: "jumpVerse"); open(r.place) } label: {
                         VStack(alignment: .leading, spacing: 6) {
                             HStack(spacing: 8) {
-                                if let c = marks.highlight(r) { Circle().fill(Marks.colors[c].color).frame(width: 10, height: 10) }
+                                if let c = marks.highlight(r) { Circle().fill(Marks.colors[c].color).frame(width: 10, height: 10).accessibilityElement().accessibilityLabel(Marks.colors[c].name) }
                                 Text("\(bible.title(r.place)):\(r.verse)").font(.subheadline.weight(.semibold)).foregroundStyle(Theme.accent)
                             }
                             Text(bible.verses(r.place)[r.verse - 1]).foregroundStyle(.primary).lineLimit(3)

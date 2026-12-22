@@ -4,7 +4,7 @@ import SwiftUI
 struct Walkthrough: View {
     let done: () -> Void
     @State private var step = 0
-    private let steps: [(icon: String, title: String, body: String)] = [
+    private let steps: [(icon: String, title: LocalizedStringKey, body: LocalizedStringKey)] = [
         ("link", "Tap a coloured verse", "Gold links nearby, blue links across the Bible. Tap one to jump there."),
         ("hand.tap", "Press and hold a verse", "Highlight it, bookmark it, add a note or share it as an image."),
         ("rainbow", "Listen, or open the Map", "The headphones read the chapter aloud. The Map tab draws every cross reference in the Bible as arcs."),
@@ -73,7 +73,7 @@ struct WhatsNew: View {
     }
 }
 
-func featureRow(_ icon: String, _ title: String, _ body: String) -> some View {
+func featureRow(_ icon: String, _ title: LocalizedStringKey, _ body: LocalizedStringKey) -> some View {
         HStack(alignment: .top, spacing: 16) {
             Image(systemName: icon).font(.title2).foregroundStyle(Theme.accent).frame(width: 36).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 4) {
