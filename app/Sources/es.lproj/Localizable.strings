@@ -98,6 +98,8 @@
 "Moses" = "Moisés";
 "Samson" = "Sansón";
 "Engraving by Gustave Doré: %@" = "Grabado de Gustave Doré: %@";
+"Etching drawn from the words of %@" = "Grabado dibujado a partir de las palabras de %@";
+"Drawn from the words of %@." = "Dibujado a partir de las palabras de %@.";
 "%@, open %@" = "%@, abrir %@";
 
 /* Search */
