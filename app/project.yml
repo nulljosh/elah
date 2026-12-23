@@ -59,3 +59,6 @@ schemes:
       targets: {Bible: all, BibleTests: [test]}
     test:
       targets: [BibleTests]
+      # The tests run inside the app, which opens on the Map. The Map is drawn with Metal, and GitHub's Intel Macs have no
+      # graphics chip to draw it: the app crashed there before a single test ran. So under test it opens on Today.
+      commandLineArguments: {"-tab today": true}
