@@ -1,0 +1,4 @@
+01-map||-tab map -welcomed YES -seenVersion 2.3.0|16
+02-engraving||-tab bible -welcomed YES -seenVersion 2.3.0 -book 8 -chapter 17|10
+03-verses||-tab bible -welcomed YES -seenVersion 2.3.0 -book 53 -chapter 2|8
+04-today||-tab today -welcomed YES -seenVersion 2.3.0|8
