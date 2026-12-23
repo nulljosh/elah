@@ -18,10 +18,10 @@ struct Plate: Identifiable, Hashable {
         Plate(id: "spared", subject: String(localized: "David spares Saul"), place: Place(book: 8, chapter: 24)),
         Plate(id: "mourns", subject: String(localized: "David mourns Absalom"), place: Place(book: 9, chapter: 18)),
         Plate(id: "noah", subject: String(localized: "Noah"), place: Place(book: 0, chapter: 8)),
-        Plate(id: "abraham", subject: "Abraham", place: Place(book: 0, chapter: 12)),
+        Plate(id: "abraham", subject: String(localized: "Abraham"), place: Place(book: 0, chapter: 12)),
         Plate(id: "moses", subject: String(localized: "Moses"), place: Place(book: 1, chapter: 32)),
         Plate(id: "samson", subject: String(localized: "Samson"), place: Place(book: 6, chapter: 16)),
-        Plate(id: "daniel", subject: "Daniel", place: Place(book: 26, chapter: 6)),
+        Plate(id: "daniel", subject: String(localized: "Daniel"), place: Place(book: 26, chapter: 6)),
     ]
 
     static func at(_ p: Place) -> Plate? { all.first { $0.place == p } }
