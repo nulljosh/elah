@@ -141,8 +141,18 @@ final class NotesTests: XCTestCase {
     }
 }
 
+/// An Intel Mac in a virtual machine, like GitHub's, has no graphics chip, and drawing these pictures there crashes the app.
+private func skipWithoutGraphics() throws {
+    #if arch(x86_64) && os(macOS)
+    var virtual: Int32 = 0, size = MemoryLayout<Int32>.size
+    sysctlbyname("kern.hv_vmm_present", &virtual, &size, nil, 0)
+    try XCTSkipIf(virtual == 1, "No graphics chip in this virtual Mac")
+    #endif
+}
+
 final class VerseCardTests: XCTestCase {
     @MainActor func testCardRendersSquare() throws {
+        try skipWithoutGraphics()
         let r = ImageRenderer(content: VerseCard(text: Bible.shared.verses(.goliath)[44], cite: "1 Samuel 17:45 KJV"))
         let cg = try XCTUnwrap(r.cgImage)
         XCTAssertEqual(cg.width, 1080); XCTAssertEqual(cg.height, 1080)
@@ -194,6 +204,7 @@ final class LanguageTests: XCTestCase {
 final class LinkedVerseRenderTests: XCTestCase {
     /// Renders 1 Timothy 2 as the reader draws it, light and dark, so the link colours can be checked by eye.
     @MainActor func testLinkedChapterRenders() throws {
+        try skipWithoutGraphics()
         let bible = Bible.shared, marks = Marks(defaults: UserDefaults(suiteName: "render-test")!)
         for dark in [false, true] {
             let page = VStack(alignment: .leading, spacing: 12) {
@@ -222,6 +233,7 @@ final class LinkedVerseRenderTests: XCTestCase {
 final class OnboardingRenderTests: XCTestCase {
     /// Welcome and What's New both lay out; with QA_RENDER set, prints each as base64 PNG for a look.
     @MainActor func testWelcomeScreensRender() throws {
+        try skipWithoutGraphics()
         for new in [false, true] {
             let screen: AnyView = new ? AnyView(WhatsNew(version: "2.3.0") {}.background(Color.gray.opacity(0.3))) : AnyView(Walkthrough {}.padding(32).background(Color.white))
             let r = ImageRenderer(content: screen.frame(width: 520, height: new ? 520 : 340)); r.scale = 1
