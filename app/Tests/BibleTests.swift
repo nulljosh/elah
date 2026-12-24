@@ -143,6 +143,11 @@ final class NotesTests: XCTestCase {
 
 final class VerseCardTests: XCTestCase {
     @MainActor func testCardRendersSquare() throws {
+        #if arch(x86_64) && os(macOS)
+        var virtual: Int32 = 0, size = MemoryLayout<Int32>.size
+        sysctlbyname("kern.hv_vmm_present", &virtual, &size, nil, 0)
+        try XCTSkipIf(virtual == 1, "An Intel Mac in a virtual machine has no graphics chip, and drawing the card there crashes the app")
+        #endif
         let r = ImageRenderer(content: VerseCard(text: Bible.shared.verses(.goliath)[44], cite: "1 Samuel 17:45 KJV"))
         let cg = try XCTUnwrap(r.cgImage)
         XCTAssertEqual(cg.width, 1080); XCTAssertEqual(cg.height, 1080)
