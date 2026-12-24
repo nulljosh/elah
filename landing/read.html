@@ -17,11 +17,11 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="tokens.css?v=3">
 <style>
-/* Verse links on the arc palette (brand/tokens.css --arc-1..5). Dark: coloured text. Light: black text, coloured number and
-   2px underline, since the warm light arcs are under 4.5:1 on white and the brand bans darkening them toward brown. */
+/* Verse links on the arc palette (brand/tokens.css --arc-1..5). Dark: coloured text. Light: black text, plain number
+   and a coloured 2px underline, since the warm light arcs are under 4.5:1 on white and the brand bans darkening them toward brown. */
 #r p a.vl{color:var(--c);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--c) 35%,transparent);text-underline-offset:3px;cursor:pointer}
 #r p a.vl:focus-visible{outline:none;border-radius:var(--r-sq);box-shadow:0 0 0 4px var(--accent-ring)}
-#r p[style] sup{color:var(--c)}
+@media (prefers-color-scheme:dark){#r p[style] sup{color:var(--c)}}
 #r p.flash{border-radius:var(--r-sq);animation:flash 1.4s ease}
 @keyframes flash{0%,60%{box-shadow:0 0 0 4px var(--accent-ring)}100%{box-shadow:0 0 0 4px transparent}}
 #r .xr{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 16px}
