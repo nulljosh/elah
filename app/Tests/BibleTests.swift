@@ -204,6 +204,7 @@ final class LanguageTests: XCTestCase {
 final class LinkedVerseRenderTests: XCTestCase {
     /// Renders 1 Timothy 2 as the reader draws it, light and dark, so the link colours can be checked by eye.
     @MainActor func testLinkedChapterRenders() throws {
+        try skipWithoutGraphics()
         let bible = Bible.shared, marks = Marks(defaults: UserDefaults(suiteName: "render-test")!)
         for dark in [false, true] {
             let page = VStack(alignment: .leading, spacing: 12) {

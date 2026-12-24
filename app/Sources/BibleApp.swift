@@ -5,10 +5,7 @@ import SwiftUI
 @main
 struct BibleApp: App {
     var body: some Scene {
-        WindowGroup {
-            // Unit tests open this app too. They need none of its screens, and drawing one crashes a Mac with no graphics chip.
-            if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil { RootView() }
-        }
+        WindowGroup { RootView() }
         #if os(macOS)
         .defaultSize(width: 760, height: 900)
         #endif
