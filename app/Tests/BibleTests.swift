@@ -190,6 +190,19 @@ final class ScopeTests: XCTestCase {
             XCTAssertFalse(Bible.shared.verses(plate.place).isEmpty, plate.id)
         }
     }
+
+    func testEveryChapterDrawsItsOwnEtching() {
+        var seen = Set<[[Double]]>()
+        for (b, book) in Bible.shared.books.enumerated() {
+            for c in 1...book.chapters.count {
+                let ridges = Etching.ridges(Place(book: b, chapter: c))
+                XCTAssertEqual(ridges.map(\.count), [7, 7, 7], "\(book.name) \(c)")
+                XCTAssertTrue(ridges.joined().allSatisfy { (0...1).contains($0) }, "\(book.name) \(c)")
+                seen.insert(ridges)
+            }
+        }
+        XCTAssertEqual(seen.count, 1189, "no two chapters share a picture")
+    }
 }
 
 final class LanguageTests: XCTestCase {
