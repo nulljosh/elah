@@ -58,6 +58,13 @@ New screenshots lead with the Map tab and a chapter with its engraving (iPhone, 
 /loop Take Elah to 3.0 per docs/LOOP-HANDOFF.md and docs/roadmap.md: one minor per tick (2.3, 2.4, 2.5) to 3.0.0, each type-checked, QA'd with screenshot renders to A+, tagged, released and the landing deployed. Then README, CLAUDE.md, architecture.svg and the commercial.
 ```
 
+## 2.4.0 (2026-12-27)
+
+- 180 Doré engravings in 154 chapters, each at the verse it shows, in the app and the web reader. The list is `scripts/plates.txt`; the prints come from `scripts/gen_plates.py`. Joshua turned down generated hills because they all looked the same.
+- 2.4.0 replaces the 2.3.0 drafts on App Store Connect (2.3.0 never went to Apple). The listing is `metadata/version/2.4.0/`.
+- `Shots` on GitHub takes the store pictures and runs the tests on an iPhone.
+- Open: the age rating says no nudity or violence, and the engravings show both. Joshua decides before 2.4.0 is sent.
+
 ## Next (2026-12-17, paused at 99% weekly usage)
 
 - Ship 2.3.0 again, one build per platform (build 202612172100, includes the first-launch welcome). Its archive succeeded, then the export was cancelled, so nothing is uploaded yet. Earlier build 202612171200 is in App Store Connect; a duplicate iOS upload was bounced (ITMS-90189). Read `.asc/artifacts/ship-2.3.0b.log` first, then export and upload, and submit only on Joshua's yes.
