@@ -1,5 +1,5 @@
 name: Shots
-# Takes the store pictures on Mac, iPhone and iPad, and runs the tests on the iPhone. By hand, or when this file changes.
+# Takes the store pictures on Mac, iPhone and iPad (nothing violent or undressed: Apple wants them fit for all ages), and runs the tests on the iPhone. By hand, or when this file changes.
 on:
   workflow_dispatch:
   pull_request:
@@ -40,18 +40,19 @@ jobs:
           shoot warm -tab today
           shoot 01-map -tab map
           shoot 02-creation -tab bible -book 0 -chapter 1
-          shoot 03-goliath -tab bible -book 8 -chapter 17
+          shoot 03-lions -tab bible -book 26 -chapter 6
           shoot 04-today -tab today
-          shoot 05-inline -tab bible -book 0 -chapter 4 -jumpVerse 8
+          shoot 05-sea -tab bible -book 39 -chapter 14 -jumpVerse 25
           shoot 06-new -tab bible -book 65 -chapter 6 -seenVersion ""
-          shoot 07-dark -tab bible -book 0 -chapter 11 -AppleInterfaceStyle Dark
+          defaults write -g AppleInterfaceStyle Dark; killall cfprefsd || true
+          shoot 07-dark -tab bible -book 0 -chapter 11
           exit ${bad:-0}
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: mac, path: shots, if-no-files-found: ignore }
 
   phone:
-    runs-on: macos-26
+    runs-on: macos-26-intel   # on 2026-12-27 no Apple chip Mac came for an hour
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -79,9 +80,9 @@ jobs:
             shoot warm -tab today
             shoot 01-map -tab map
             shoot 02-creation -tab bible -book 0 -chapter 1
-            shoot 03-goliath -tab bible -book 8 -chapter 17
+            shoot 03-lions -tab bible -book 26 -chapter 6
             shoot 04-today -tab today
-            shoot 05-inline -tab bible -book 0 -chapter 4 -jumpVerse 8
+            shoot 05-sea -tab bible -book 39 -chapter 14 -jumpVerse 25
             shoot 06-new -tab bible -book 65 -chapter 6 -seenVersion ""
             xcrun simctl ui "$id" appearance dark
             shoot 07-dark -tab bible -book 0 -chapter 11
