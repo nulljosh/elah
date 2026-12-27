@@ -47,6 +47,11 @@ button:hover:not(.go){background:var(--line)}
 @media(max-width:640px){.brand{margin-right:auto}form{order:3;flex-basis:100%;max-width:none;margin-left:0}}
 main{width:100%;max-width:var(--measure);margin:0 auto;padding:var(--s6) var(--page) var(--s7)}
 main h1{font-size:var(--size-title);line-height:32px;margin:0 0 var(--s4)}
+/* The picture at the head of a chapter, as in the app (app/Sources/Plates.swift): a Doré plate or an etching. */
+main figure{margin:0 0 var(--s6)}
+.art{position:relative;display:block;width:100%;aspect-ratio:3/2;border-radius:16px;overflow:hidden;background:var(--band)}
+div.art::before{content:"";position:absolute;inset:0;background:var(--band-art);-webkit-mask:var(--img) center/cover no-repeat;mask:var(--img) center/cover no-repeat}
+figcaption{margin-top:8px;font-size:13px;line-height:18px;color:var(--text2,#888)}
 main p{margin:0 0 var(--s3);font-size:19px;line-height:30px}
 main sup{color:var(--text2,#888);font-size:12px;font-weight:600;margin-right:4px}
 nav{display:flex;justify-content:space-between;gap:var(--s3);margin-top:var(--s6)}
@@ -110,7 +115,7 @@ v.innerHTML=VERSIONS.map(([c,t])=>'<option value="'+c+'" title="'+t+'">'+c+'</op
 const cache={};
 const load=c=>cache[c]||(cache[c]=fetch('v/'+c.toLowerCase()+'.json').then(x=>{if(!x.ok)throw 0;return x.json()}));
 const norm=t=>t.toLowerCase().replace(/[^a-z0-9]/g,'');
-let bible=[],X={},ST=[[],1],now=[0,1];
+let bible=[],kjv=[],X={},ST=[[],1],now=[0,1];
 const xrefs=fetch('v/xrefs.json').then(x=>x.ok?x.json():{}).catch(()=>({}));
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 // Link colours: the same sets as the app (app/Sources/LinkColours.swift), [light, dark]. "own" is two picked colours.
@@ -145,12 +150,44 @@ function find(ref){
   const from=+(m[3]||1),to=+(m[4]||m[3]||ch.length);
   return {b,c,from:Math.max(1,from),to:Math.min(ch.length,to)};
 }
+// The Doré plates, by "book.chapter", the same nine as the app.
+const PLATES={'8.17':['goliath','David and Goliath'],'8.18':['saul','Saul and David'],'8.24':['spared','David spares Saul'],'9.18':['mourns','David mourns Absalom'],'0.8':['c-noah','Noah'],'0.12':['c-abraham','Abraham'],'1.32':['c-moses','Moses'],'6.16':['c-samson','Samson'],'26.6':['c-daniel','Daniel']};
+function picture(b,c){
+  const p=PLATES[b+'.'+c],name=esc(bible[b].name+' '+c);
+  if(p)return '<figure><div class="art" style="--img:url(art/'+p[0]+'.png)" role="img" aria-label="Engraving by Gustave Doré: '+p[1]+'"></div><figcaption>'+p[1]+'. Gustave Doré, 1866.</figcaption></figure>';
+  return '<figure><canvas class="art" role="img" aria-label="Etching drawn from the words of '+name+'"></canvas><figcaption>Drawn from the words of '+name+'.</figcaption></figure>';
+}
+// The app's Etching: the lengths of the King James words shape three hills, and the sun crosses as the book goes on.
+function etch(el,b,c){
+  const w=el.clientWidth,h=w*2/3,s=devicePixelRatio||1,g=el.getContext('2d'),css=getComputedStyle(el),band=css.getPropertyValue('--band').trim(),ink=css.getPropertyValue('--band-art').trim();
+  el.width=w*s;el.height=h*s;g.scale(s,s);
+  g.fillStyle=band;g.fillRect(0,0,w,h);
+  g.strokeStyle=ink;g.lineWidth=.7;g.beginPath();
+  for(let y=3;y<h;y+=5){g.moveTo(0,y);g.lineTo(w,y)}
+  g.stroke();
+  const day=(c-.5)/kjv[b].chapters.length;
+  g.fillStyle=ink;g.beginPath();g.arc(w*(.1+.8*day),h*(.36-.18*Math.sin(day*Math.PI)),h*.09,0,2*Math.PI);g.fill();
+  const words=kjv[b].chapters[c-1].flatMap(t=>t.split(' ').filter(Boolean)).map(x=>x.length);
+  if(!words.length)return;
+  const part=(a,i,n)=>{const from=Math.floor(i*a.length/n);return a.slice(from,Math.max(from+1,Math.floor((i+1)*a.length/n)))};
+  for(let layer=0;layer<3;layer++){
+    const third=part(words,layer,3),means=[0,1,2,3,4,5,6].map(i=>{const some=part(third,i,7);return some.reduce((x,y)=>x+y,0)/some.length});
+    const low=Math.min(...means),high=Math.max(...means),ridge=means.map(m=>high>low?(m-low)/(high-low):.5);
+    const foot=h*(.62+.16*layer),rise=h*.2,top=[];
+    for(let i=0;i<=80;i++){const u=i/80,at=u*6,j=Math.min(5,Math.floor(at)),t=at-j;top.push([u*w,foot-rise*(ridge[j]+(ridge[j+1]-ridge[j])*(1-Math.cos(t*Math.PI))/2)])}
+    const line=drop=>top.forEach(([x,y],i)=>g[i?'lineTo':'moveTo'](x,y+drop));
+    g.fillStyle=band;g.beginPath();line(0);g.lineTo(w,h);g.lineTo(0,h);g.closePath();g.fill();
+    g.lineWidth=1+.5*layer;g.beginPath();
+    for(let drop=0;drop<h-foot+rise;drop+=4+layer)line(drop);
+    g.stroke();
+  }
+}
 function show(ref){
   const p=find(ref);
   if(!p)return search(ref);
   const {b,c,from,to}=p,book=bible[b],verses=book.chapters[c-1];
   const title=book.name+' '+c+(from>1||to<verses.length?':'+from+(to>from?'-'+to:''):'');
-  let h='<h1><button type="button" id="title" aria-haspopup="dialog" title="Choose a book and chapter">'+esc(title)+'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h1>';now=[b,c];
+  let h='<h1><button type="button" id="title" aria-haspopup="dialog" title="Choose a book and chapter">'+esc(title)+'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h1>'+picture(b,c);now=[b,c];
   const one=m=>/:\d+\s*$/.test(ref.trim()),jump=one()?from:0,lo=jump?1:from,hi=jump?verses.length:to;
   for(let i=lo;i<=hi;i++)if(verses[i-1]){const k=b+'.'+c+'.'+i,x=(X[k]||[]).filter(t=>{const[bb,cc,vv]=key(t);return bible[bb]&&bible[bb].chapters[cc-1]&&bible[bb].chapters[cc-1][vv-1]});
     h+='<p id="v'+i+'"'+(x.length?' style="--c:'+tint([b,c],key(x[0]))+'"':'')+'><sup>'+i+'</sup>'+(x.length?'<a class="vl" role="button" tabindex="0" data-k="'+k+'">'+esc(verses[i-1])+'</a>':esc(verses[i-1]))+'</p>';}
@@ -158,6 +195,7 @@ function show(ref){
   const next=c<book.chapters.length?book.name+' '+(c+1):b<bible.length-1?bible[b+1].name+' 1':null;
   h+='<nav>'+(prev?'<button type="button" data-go="'+prev+'">&larr; '+esc(prev)+'</button>':'<span></span>')+(next?'<button type="button" data-go="'+next+'">'+esc(next)+' &rarr;</button>':'')+'</nav>';
   r.innerHTML=h;document.title=title+' '+v.value+' · Elah';q.value=jump?book.name+' '+c+':'+jump:title;
+  const el=r.querySelector('canvas');if(el)etch(el,b,c);
   if(jump){const el=document.getElementById('v'+jump);if(el){/* never scrollIntoView: inside the landing page's frame it drags that page down too */const r=el.getBoundingClientRect();scrollTo(0,scrollY+r.top-(innerHeight-r.height)/2);el.classList.add('flash')}}
 }
 // Words instead of a reference: every verse with all of them, matched from the start of a word. Quotes keep a phrase together.
@@ -216,7 +254,7 @@ r.onclick=e=>{
 r.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('a.vl')){e.preventDefault();e.target.click()}};
 f.onsubmit=e=>{e.preventDefault();go(q.value,true)};
 document.getElementById('home').onclick=()=>go(HOME,true);
-const use=()=>Promise.all([load(v.value),xrefs]).then(([d,x])=>{bible=d;X=x;let s=[],n=0;for(const bk of d){s.push(n);n+=bk.chapters.length}ST=[s,n];show(q.value);history.replaceState({q:q.value},'',location.search)}).catch(()=>{r.innerHTML='<p>Could not load the text. Reload to try again.</p>'});
+const use=()=>Promise.all([load(v.value),xrefs,load('KJV')]).then(([d,x,k])=>{bible=d;X=x;kjv=k;let s=[],n=0;for(const bk of d){s.push(n);n+=bk.chapters.length}ST=[s,n];show(q.value);history.replaceState({q:q.value},'',location.search)}).catch(()=>{r.innerHTML='<p>Could not load the text. Reload to try again.</p>'});
 v.onchange=use;
 const qs=new URLSearchParams(location.search);
 if(VERSIONS.some(([c])=>c===qs.get('v')))v.value=qs.get('v');
