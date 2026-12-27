@@ -1,0 +1,5 @@
+/* The engravings in read.html. */
+figure{margin:0 0 var(--s4)}
+figure i{display:block;max-width:min(100%,460px);border-radius:16px;background:var(--band-art);-webkit-mask:var(--p) center/cover;mask:var(--p) center/cover}
+figure span{display:block;max-width:min(100%,460px);border-radius:16px;overflow:hidden;background:var(--band)}
+figcaption{margin-top:var(--s2,8px);font-size:14px;line-height:20px;color:var(--text2,#888)}

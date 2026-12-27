@@ -56,6 +56,7 @@ struct WhatsNew: View {
                     .buttonStyle(.plain).foregroundStyle(Theme.secondary).accessibilityLabel("Close")
             }
             .padding(.top, -10)
+            featureRow("photo", "Pictures of the story", "Doré's engravings, each at the verse it shows. See them all on Today.")
             featureRow("link", "Every verse is a link", "Coloured by its strongest cross reference. Tap to jump, then walk back.")
             ArcKey().padding(.leading, 52)
             featureRow("building.columns", "Witnesses", "Sources outside the Bible beside the verses they speak to.")

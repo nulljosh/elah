@@ -102,16 +102,16 @@ struct VerseRow: View {
         .accessibilityAddTraits(link != nil ? .isLink : [])
         .accessibilityHint(link != nil ? "Shows cross references" : "")
         .contextMenu {
-            Menu("Highlight") {
+            Menu("Highlight", systemImage: "highlighter") {
                 ForEach(Marks.colors.indices, id: \.self) { i in
                     Button(Marks.colors[i].name) { marks.setHighlight(ref, i) }
                 }
-                if mark != nil { Button("Remove Highlight", role: .destructive) { marks.setHighlight(ref, nil) } }
+                if mark != nil { Button("Remove Highlight", systemImage: "eraser", role: .destructive) { marks.setHighlight(ref, nil) } }
             }
-            Button(marks.isBookmarked(ref) ? "Remove Bookmark" : "Bookmark") { marks.toggleBookmark(ref) }
-            Button(marks.note(ref) == nil ? "Add Note" : "Edit Note") { draft = marks.note(ref) ?? ""; editing = true }
+            Button(marks.isBookmarked(ref) ? "Remove Bookmark" : "Bookmark", systemImage: marks.isBookmarked(ref) ? "bookmark.slash" : "bookmark") { marks.toggleBookmark(ref) }
+            Button(marks.note(ref) == nil ? "Add Note" : "Edit Note", systemImage: marks.note(ref) == nil ? "note.text.badge.plus" : "square.and.pencil") { draft = marks.note(ref) ?? ""; editing = true }
             Button("Cross References", systemImage: "arrow.triangle.branch") { showingRefs = true }
-            Button("Copy") { copy("\(text)\n\(cite)") }
+            Button("Copy", systemImage: "doc.on.doc") { copy("\(text)\n\(cite)") }
             ShareLink(item: "\(text)\n\(cite)")
             Button("Share as Image", systemImage: "photo") { sharingImage = true }
         }

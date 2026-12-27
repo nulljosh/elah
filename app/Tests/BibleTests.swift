@@ -183,25 +183,18 @@ final class ScopeTests: XCTestCase {
         XCTAssertTrue(map.arcs.allSatisfy { $0.a < $0.b && $0.b < map.count })
     }
 
-    func testEveryPlateHasItsImageAndChapter() {
-        XCTAssertEqual(Plate.at(.goliath)?.id, "goliath", "David and Goliath opens on its engraving")
+    func testEveryPlateHasItsImageAndVerse() {
+        XCTAssertEqual(Plate.at(.goliath).first?.title, "David Slays Goliath", "David and Goliath opens on its engraving")
+        XCTAssertGreaterThan(Plate.all.count, 150)
+        XCTAssertEqual(Set(Plate.all.map(\.id)).count, Plate.all.count)
+        var pictures = Set<Data>()
         for plate in Plate.all {
-            XCTAssertNotNil(plate.image, plate.id)
-            XCTAssertFalse(Bible.shared.verses(plate.place).isEmpty, plate.id)
+            let verses = Bible.shared.verses(plate.place)
+            XCTAssertTrue(verses.indices.contains(plate.verse - 1) && !verses[plate.verse - 1].isEmpty, plate.cite)
+            XCTAssertNotNil(plate.image(64), plate.id)
+            if let url = Bundle.main.url(forResource: "plate-\(plate.id)", withExtension: "png"), let d = try? Data(contentsOf: url) { pictures.insert(d) }
         }
-    }
-
-    func testEveryChapterDrawsItsOwnEtching() {
-        var seen = Set<[[Double]]>()
-        for (b, book) in Bible.shared.books.enumerated() {
-            for c in 1...book.chapters.count {
-                let ridges = Etching.ridges(Place(book: b, chapter: c))
-                XCTAssertEqual(ridges.map(\.count), [7, 7, 7], "\(book.name) \(c)")
-                XCTAssertTrue(ridges.joined().allSatisfy { (0...1).contains($0) }, "\(book.name) \(c)")
-                seen.insert(ridges)
-            }
-        }
-        XCTAssertEqual(seen.count, 1189, "no two chapters share a picture")
+        XCTAssertEqual(pictures.count, Plate.all.count, "no two plates share a picture")
     }
 }
 

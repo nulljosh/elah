@@ -1,0 +1,98 @@
+name: Shots
+# Takes the store pictures on Mac, iPhone and iPad, and runs the tests on the iPhone. By hand, or when this file changes.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: [".github/workflows/shots.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: shots-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  mac:
+    runs-on: macos-26   # the Map needs a graphics chip, so not the Intel Macs
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: which xcodegen || brew install xcodegen
+      - name: Build
+        run: |
+          cd app && xcodegen generate
+          xcodebuild build -project Bible.xcodeproj -scheme Bible -destination 'platform=macOS' -derivedDataPath dd CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= > build.log 2>&1 \
+            || { grep -E "error:" build.log | sort -u | head -30; tail -20 build.log; exit 1; }
+      - name: Take the pictures
+        run: |
+          mkdir -p shots
+          cat > window.swift <<'S'
+          import CoreGraphics
+          let all = CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as! [[String: Any]]
+          for w in all where w[kCGWindowOwnerPID as String] as? Int == Int(CommandLine.arguments[1]) && w[kCGWindowLayer as String] as? Int == 0 { print(w[kCGWindowNumber as String]!); break }
+          S
+          swiftc window.swift -o window
+          app=$(ls -d app/dd/Build/Products/Debug/*.app | head -1); exe="$app/Contents/MacOS/$(defaults read "$PWD/$app/Contents/Info" CFBundleExecutable)"
+          shoot() {  # name, then launch flags
+            name=$1; shift
+            "$exe" -ApplePersistenceIgnoreState YES -welcomed YES -seenVersion 2.4.0 "$@" & pid=$!
+            sleep 9; id=$(./window $pid); [ -n "$id" ] || echo "::error::$name has no window"
+            screencapture -x -o -l "$id" "shots/mac-$name.png" || bad=1; kill $pid; wait $pid 2>/dev/null || true
+          }
+          shoot warm -tab today
+          shoot 01-map -tab map
+          shoot 02-creation -tab bible -book 0 -chapter 1
+          shoot 03-goliath -tab bible -book 8 -chapter 17
+          shoot 04-today -tab today
+          shoot 05-inline -tab bible -book 0 -chapter 4 -jumpVerse 8
+          shoot 06-new -tab bible -book 65 -chapter 6 -seenVersion ""
+          shoot 07-dark -tab bible -book 0 -chapter 11 -AppleInterfaceStyle Dark
+          exit ${bad:-0}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: mac, path: shots, if-no-files-found: ignore }
+
+  phone:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: which xcodegen || brew install xcodegen
+      - name: Build for iPhone and iPad
+        run: |
+          cd app && xcodegen generate
+          xcodebuild build-for-testing -project Bible.xcodeproj -scheme Bible -destination 'generic/platform=iOS Simulator' -derivedDataPath dd CODE_SIGNING_ALLOWED=NO > build.log 2>&1 \
+            || { grep -E "error:" build.log | sort -u | head -30; tail -20 build.log; exit 1; }
+      - name: Take the pictures
+        run: |
+          mkdir -p shots
+          shoot() {  # name, then launch flags
+            name=$1; shift
+            xcrun simctl launch --terminate-running-process "$id" com.nulljosh.bible -welcomed YES -seenVersion 2.4.0 "$@" > /dev/null
+            sleep 9; xcrun simctl io "$id" screenshot "shots/$device-$name.png" > /dev/null
+          }
+          for pair in "iphone:^iPhone 1[67] Pro Max$" "ipad:^iPad Pro 13"; do   # the sizes the App Store asks for
+            device=${pair%%:*}
+            id=$(xcrun simctl list devices available -j | jq -r --arg p "${pair#*:}" '[.devices[][] | select(.name | test($p))] | last | .udid')
+            [ $device = iphone ] && echo "IPHONE=$id" >> "$GITHUB_ENV"
+            xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b > /dev/null
+            xcrun simctl status_bar "$id" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+            xcrun simctl install "$id" app/dd/Build/Products/Debug-iphonesimulator/*.app
+            shoot warm -tab today
+            shoot 01-map -tab map
+            shoot 02-creation -tab bible -book 0 -chapter 1
+            shoot 03-goliath -tab bible -book 8 -chapter 17
+            shoot 04-today -tab today
+            shoot 05-inline -tab bible -book 0 -chapter 4 -jumpVerse 8
+            shoot 06-new -tab bible -book 65 -chapter 6 -seenVersion ""
+            xcrun simctl ui "$id" appearance dark
+            shoot 07-dark -tab bible -book 0 -chapter 11
+            xcrun simctl shutdown "$id"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: phone, path: shots, if-no-files-found: ignore }
+      - name: Tests on the iPhone
+        run: |
+          cd app
+          xcodebuild test-without-building -project Bible.xcodeproj -scheme Bible -destination "id=$IPHONE" -derivedDataPath dd CODE_SIGNING_ALLOWED=NO > test.log 2>&1 \
+            || { grep -E "error:|failed" test.log | sort -u | head -30; tail -20 test.log; exit 1; }
+          grep -E "Executed [0-9]+ test" test.log | tail -1
