@@ -146,3 +146,35 @@ n06|John 2:9|The Marriage at Cana|Las bodas de Caná
 n07|John 4:7|The Woman of Samaria|La mujer samaritana
 n08|Matthew 5:2|The Sermon on the Mount|El sermón del monte
 n09|Mark 4:39|Jesus Stills the Storm|Jesús calma la tempestad
+n10|Mark 5:41|The Daughter of Jairus|La hija de Jairo
+n11|Matthew 14:19|Jesus Feeds the Multitude|Jesús alimenta a la multitud
+n12|Matthew 14:25|Jesus Walks on the Sea|Jesús camina sobre el mar
+n13|Mark 9:3|The Transfiguration|La transfiguración
+n14|Matthew 17:18|Jesus Heals the Lunatic|Jesús sana al lunático
+n15|Luke 10:39|Jesus with Mary and Martha|Jesús con María y Marta
+n16|John 8:7|Jesus and the Woman Accused|Jesús y la mujer acusada
+n17|Luke 15:20|The Prodigal Son Returns|El regreso del hijo pródigo
+n18|Luke 16:20|Lazarus and the Rich Man|Lázaro y el hombre rico
+n19|Luke 18:13|The Pharisee and the Publican|El fariseo y el publicano
+n20|Matthew 21:8|The Entry into Jerusalem|La entrada en Jerusalén
+n21|Matthew 22:21|The Tribute Money|La moneda del tributo
+n22|Mark 14:22|The Last Supper|La última cena
+n23|Luke 22:43|The Agony in the Garden|La agonía en el huerto
+n24|Matthew 26:49|The Judas Kiss|El beso de Judas
+n25|John 18:27|Peter Denies Christ|Pedro niega a Cristo
+n26|John 19:1|Jesus Is Scourged|La flagelación de Jesús
+n27|Matthew 27:29|The Crown of Thorns|La corona de espinas
+n28|John 19:5|Christ Presented to the People|Cristo presentado al pueblo
+n29|Luke 23:33|The Arrival at Calvary|La llegada al Calvario
+n30|Mark 15:25|Jesus Nailed to the Cross|Jesús clavado en la cruz
+n31|Luke 23:44|The Darkness at the Crucifixion|Las tinieblas en la crucifixión
+n32|Luke 23:53|The Dead Christ|El Cristo muerto
+n33|Acts 1:9|The Ascension|La Ascensión
+n34|Acts 5:5|The Death of Ananias|La muerte de Ananías
+n35|Acts 7:59|The Death of Stephen|La muerte de Esteban
+n36|Acts 10:25|Peter in the House of Cornelius|Pedro en casa de Cornelio
+n37|Acts 12:7|Peter Freed from Prison|Pedro liberado de la cárcel
+n38|Acts 17:2|Paul Preaches to the Thessalonians|Pablo predica a los tesalonicenses
+n39|Acts 21:40|Paul Addresses the Crowd|Pablo habla a la multitud
+n40|Luke 5:6|The Great Catch of Fish|La pesca milagrosa
+n41|Revelation 6:8|The Vision of Death|La visión de la muerte
