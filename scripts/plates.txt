@@ -1,0 +1,148 @@
+001|Genesis 1:3|The Creation of Light|La creación de la luz
+002|Genesis 2:22|The Creation of Eve|La creación de Eva
+003|Genesis 3:24|Adam and Eve Driven out of Eden|Adán y Eva expulsados del Edén
+004|Genesis 4:4|Cain and Abel Offer Their Sacrifices|Caín y Abel ofrecen sus sacrificios
+005|Genesis 4:8|Cain Slays Abel|Caín mata a Abel
+006|Genesis 7:21|The World Destroyed by Water|El mundo destruido por las aguas
+007|Genesis 7:23|The Great Flood|El gran diluvio
+008|Genesis 8:11|The Dove Sent Forth from the Ark|La paloma enviada desde el arca
+009|Genesis 9:25|Noah Curses Canaan|Noé maldice a Canaán
+010|Genesis 11:4|The Tower of Babel|La torre de Babel
+011|Genesis 12:5|Abraham Goes to Canaan|Abraham va a Canaán
+012|Genesis 18:2|Abraham and the Three Angels|Abraham y los tres ángeles
+013|Genesis 19:24|Lot Flees Sodom|Lot huye de Sodoma
+014|Genesis 21:14|Abraham Sends Hagar Away|Abraham despide a Agar
+015|Genesis 21:16|Hagar and Ishmael in the Wilderness|Agar e Ismael en el desierto
+016|Genesis 22:6|The Testing of Abraham|La prueba de Abraham
+017|Genesis 23:19|The Burial of Sarah|El entierro de Sara
+018|Genesis 24:18|Rebekah at the Well|Rebeca junto al pozo
+019|Genesis 24:64|Isaac Meets Rebekah|Isaac conoce a Rebeca
+020|Genesis 27:27|Isaac Blesses Jacob|Isaac bendice a Jacob
+021|Genesis 28:12|Jacob's Dream|El sueño de Jacob
+022|Genesis 29:10|Jacob Meets Rachel|Jacob conoce a Raquel
+023|Genesis 32:11|Jacob Prays for Protection|Jacob pide protección
+024|Genesis 32:24|Jacob Wrestles with the Angel|Jacob lucha con el ángel
+025|Genesis 33:4|Jacob and Esau Meet|El encuentro de Jacob y Esaú
+026|Genesis 37:28|Joseph Sold by His Brothers|José vendido por sus hermanos
+027|Genesis 41:25|Joseph Interprets Pharaoh's Dream|José interpreta el sueño del faraón
+028|Genesis 45:3|Joseph Reveals Himself|José se da a conocer
+029|Genesis 46:5|Jacob Goes to Egypt|Jacob va a Egipto
+030|Exodus 2:3|The Child Moses on the Nile|El niño Moisés en el Nilo
+031|Exodus 2:5|The Finding of Moses|El hallazgo de Moisés
+032|Exodus 7:10|Moses and Aaron before Pharaoh|Moisés y Aarón ante el faraón
+033|Exodus 9:6|The Plague on the Livestock|La plaga del ganado
+034|Exodus 10:22|The Plague of Darkness|La plaga de las tinieblas
+035|Exodus 12:29|The Firstborn Slain|La muerte de los primogénitos
+036|Exodus 12:31|Moses Told to Depart|El faraón deja partir a Moisés
+037|Exodus 14:28|The Egyptians Drown in the Sea|Los egipcios se ahogan en el mar
+038|Exodus 19:18|The Law Given on Mount Sinai|La ley dada en el monte Sinaí
+039|Exodus 34:29|Moses Comes Down from Sinai|Moisés baja del Sinaí
+040|Numbers 16:32|The Death of Korah, Dathan and Abiram|La muerte de Coré, Datán y Abiram
+041|Exodus 17:6|Moses Strikes the Rock|Moisés golpea la roca
+041A|Exodus 32:19|Moses Breaks the Tables of the Law|Moisés rompe las tablas de la ley
+041B|Numbers 13:23|The Spies Return|El regreso de los espías
+042|Numbers 21:9|The Bronze Serpent|La serpiente de bronce
+043|Numbers 22:31|An Angel Appears to Balaam|Un ángel se aparece a Balaam
+044|Joshua 3:17|Crossing the Jordan|El cruce del Jordán
+045|Judges 2:1|An Angel Appears to the Israelites|Un ángel se aparece a los israelitas
+046|Joshua 6:20|The Walls of Jericho Fall|Caen los muros de Jericó
+047|Joshua 6:25|Joshua Spares Rahab|Josué perdona a Rahab
+048|Joshua 7:25|The Stoning of Achan|La lapidación de Acán
+049|Joshua 8:19|Joshua Burns Ai|Josué incendia Hai
+050|Joshua 10:11|The Army of the Amorites Destroyed|El ejército amorreo destruido
+051|Joshua 10:12|The Sun Stands Still|El sol se detiene
+052|Judges 4:21|Jael and Sisera|Jael y Sísara
+053|Judges 5:24|Deborah Praises Jael|Débora alaba a Jael
+054|Judges 7:6|Gideon Chooses His Soldiers|Gedeón elige a sus soldados
+055|Judges 7:21|The Midianites Routed|La derrota de los madianitas
+056|Judges 9:5|The Death of Gideon's Sons|La muerte de los hijos de Gedeón
+057|Judges 9:53|The Death of Abimelech|La muerte de Abimelec
+058|Judges 11:34|Jephthah's Daughter Meets Her Father|La hija de Jefté sale a su encuentro
+059|Judges 11:38|The Mourning of Jephthah's Daughter|El llanto por la hija de Jefté
+060|Judges 14:6|Samson Slays a Lion|Sansón mata a un león
+061|Judges 15:15|Samson and the Jawbone|Sansón y la quijada
+062|Judges 16:3|Samson Carries the Gates of Gaza|Sansón carga las puertas de Gaza
+063|Judges 16:18|Samson and Delilah|Sansón y Dalila
+064|Judges 16:30|The Death of Samson|La muerte de Sansón
+065|Judges 19:27|The Levite Finds the Woman|El levita encuentra a la mujer
+066|Judges 19:28|The Levite Carries the Woman Away|El levita se lleva a la mujer
+067|Judges 21:12|The Women of Jabesh-gilead|Las mujeres de Jabes de Galaad
+068|Ruth 1:16|Naomi and Her Daughters-in-Law|Noemí y sus nueras
+069|Ruth 2:8|Ruth and Boaz|Rut y Booz
+070|1 Samuel 6:13|The Ark Returned to Beth-shemesh|El arca vuelve a Bet-semes
+070A|1 Samuel 10:1|Samuel Blesses Saul|Samuel bendice a Saúl
+071|1 Samuel 15:33|The Death of Agag|La muerte de Agag
+071A|1 Samuel 17:51|David Slays Goliath|David mata a Goliat
+072|1 Samuel 18:11|Saul Tries to Kill David|Saúl intenta matar a David
+073|1 Samuel 19:12|David Escapes through a Window|David escapa por una ventana
+073A|1 Samuel 20:41|David and Jonathan|David y Jonatán
+074|1 Samuel 24:11|David Shows Saul He Spared Him|David muestra a Saúl que le perdonó
+075|1 Samuel 28:14|Saul and the Witch of Endor|Saúl y la adivina de Endor
+076|1 Samuel 31:4|The Death of Saul|La muerte de Saúl
+077|1 Samuel 31:12|The Bodies of Saul and His Sons|Los cuerpos de Saúl y sus hijos
+078|2 Samuel 2:16|The Combat at Gibeon|El combate de Gabaón
+079|2 Samuel 12:29|David Attacks the Ammonites|David ataca a los amonitas
+080|2 Samuel 18:14|The Death of Absalom|La muerte de Absalón
+081|2 Samuel 18:33|David Mourns Absalom|David llora a Absalón
+082|2 Samuel 21:10|Rizpah Guards the Dead|Rizpa vela a los muertos
+083|2 Samuel 21:17|Abishai Saves David|Abisai salva a David
+084|1 Kings 3:27|The Judgment of Solomon|El juicio de Salomón
+085|1 Kings 5:6|Cedars Cut for the Temple|Cedros para el templo
+086|1 Kings 10:2|Solomon and the Queen of Sheba|Salomón y la reina de Saba
+087|Ecclesiastes 1:1|King Solomon in Old Age|El rey Salomón en su vejez
+088|1 Kings 13:24|The Disobedient Prophet|El profeta desobediente
+089|1 Kings 17:23|Elijah Raises the Widow's Son|Elías resucita al hijo de la viuda
+090|1 Kings 18:40|The Prophets of Baal|Los profetas de Baal
+091|1 Kings 19:5|Elijah Fed by an Angel|Un ángel alimenta a Elías
+092|1 Kings 20:29|The Syrians Defeated|La derrota de los sirios
+093|1 Kings 22:35|The Death of Ahab|La muerte de Acab
+094|2 Kings 1:10|Elijah and the Messengers of Ahaziah|Elías y los mensajeros de Ocozías
+095a|2 Kings 2:11|Elijah and the Chariot of Fire|Elías y el carro de fuego
+095b|2 Kings 2:24|The Children and the Bears|Los niños y los osos
+096|2 Kings 6:26|The Famine in Samaria|El hambre en Samaria
+097|2 Kings 9:33|The Death of Jezebel|La muerte de Jezabel
+098|2 Kings 9:35|The Remains of Jezebel|Los restos de Jezabel
+099|2 Kings 11:16|The Death of Athaliah|La muerte de Atalía
+100|2 Kings 17:25|The Lions in Samaria|Los leones en Samaria
+101|2 Kings 19:35|Sennacherib's Army Destroyed|El ejército de Senaquerib destruido
+102|2 Kings 25:7|Zedekiah's Sons Slain|La muerte de los hijos de Sedequías
+102A|2 Samuel 24:15|The Plague of Jerusalem|La peste de Jerusalén
+103|2 Chronicles 20:23|The Armies of Ammon and Moab|Los ejércitos de Amón y Moab
+104|Ezra 1:7|Cyrus Restores the Temple Vessels|Ciro devuelve los utensilios del templo
+105|Ezra 3:10|The Rebuilding of the Temple|La reconstrucción del templo
+106|Ezra 7:13|Artaxerxes Frees the Jews|Artajerjes libera a los judíos
+107|Ezra 9:5|Ezra in Prayer|Esdras en oración
+108|Nehemiah 2:13|Nehemiah Views the Ruined Walls|Nehemías ante los muros en ruinas
+109|Nehemiah 8:3|Ezra Reads the Law|Esdras lee la ley
+114|Esther 1:12|Queen Vashti Refuses|La reina Vasti se niega
+115|Esther 5:2|Esther before the King|Ester ante el rey
+116|Esther 6:11|The Triumph of Mordecai|El triunfo de Mardoqueo
+117|Esther 7:6|Esther Accuses Haman|Ester acusa a Amán
+118|Job 1:20|Job Hears of His Ruin|Job recibe la noticia de su ruina
+119|Job 2:13|Job and His Friends|Job y sus amigos
+120|Isaiah 1:1|The Prophet Isaiah|El profeta Isaías
+121|Isaiah 13:21|Isaiah's Vision of Babylon|La visión de Isaías sobre Babilonia
+122|Isaiah 27:1|The Destruction of Leviathan|La destrucción de Leviatán
+123a|Jeremiah 36:4|Baruch Writes Jeremiah's Prophecies|Baruc escribe las profecías de Jeremías
+123b|Jeremiah 1:1|The Prophet Jeremiah|El profeta Jeremías
+124|Lamentations 1:1|Mourning over Jerusalem|El llanto por Jerusalén
+126|Ezekiel 2:1|The Prophet Ezekiel|El profeta Ezequiel
+128|Daniel 1:6|Daniel among the Exiles|Daniel entre los exiliados
+129|Daniel 3:25|The Fiery Furnace|El horno de fuego
+130|Daniel 5:25|The Writing on the Wall|La escritura en la pared
+131|Daniel 6:22|Daniel in the Lions' Den|Daniel en el foso de los leones
+132|Daniel 7:3|Daniel's Vision of the Four Beasts|La visión de las cuatro bestias
+136|Amos 1:1|The Prophet Amos|El profeta Amós
+137|Jonah 2:10|Jonah Cast Forth by the Whale|El pez devuelve a Jonás
+138|Jonah 3:4|Jonah Preaches in Nineveh|Jonás predica en Nínive
+139|Micah 1:2|Micah Exhorts the Israelites|Miqueas exhorta a los israelitas
+140|Zechariah 6:1|Zechariah's Vision of Four Chariots|La visión de los cuatro carros
+n01|Luke 1:28|The Annunciation|La Anunciación
+n02|Luke 2:7|The Birth of Jesus|El nacimiento de Jesús
+n03|Luke 2:46|Jesus with the Teachers|Jesús entre los maestros
+n04|Matthew 3:1|John the Baptist Preaching|Juan el Bautista predica
+n05|Matthew 3:16|The Baptism of Jesus|El bautismo de Jesús
+n06|John 2:9|The Marriage at Cana|Las bodas de Caná
+n07|John 4:7|The Woman of Samaria|La mujer samaritana
+n08|Matthew 5:2|The Sermon on the Mount|El sermón del monte
+n09|Mark 4:39|Jesus Stills the Storm|Jesús calma la tempestad

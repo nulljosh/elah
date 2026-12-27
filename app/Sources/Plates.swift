@@ -1,48 +1,39 @@
+import ImageIO
 import SwiftUI
-#if os(iOS)
-import UIKit
-#else
-import AppKit
-#endif
 
-/// Gustave Doré's Bible engravings (1866, public domain), each set as a halftone plate at the chapter it illustrates.
-/// The files in Plates/ are dot masks, dithered by hand from the Wikimedia Commons scans, tinted with the band colours.
-struct Plate: Identifiable, Hashable {
+/// One of Gustave Doré's Bible engravings (1866, public domain), set at the verse it shows.
+/// The files in Plates/ are halftone dot masks made from the Wikimedia Commons scans by scripts/gen_plates.py, tinted with the band colours.
+struct Plate: Identifiable, Hashable, Decodable {
     let id: String          // file name, plate-<id>.png
-    let subject: String
-    let place: Place
+    let title: String
+    let book: Int
+    let chapter: Int
+    let verse: Int
+    let ratio: Double       // width over height
+    var place: Place { Place(book: book, chapter: chapter) }
+    var subject: String { Bundle.main.localizedString(forKey: title, value: title, table: nil) }
+    /// "David Slays Goliath, 1 Samuel 17:51"
+    var cite: String { "\(subject), \(Bible.shared.title(place)):\(verse)" }
 
-    static let all: [Plate] = [
-        Plate(id: "goliath", subject: String(localized: "David and Goliath"), place: Place(book: 8, chapter: 17)),
-        Plate(id: "saul", subject: String(localized: "Saul and David"), place: Place(book: 8, chapter: 18)),
-        Plate(id: "spared", subject: String(localized: "David spares Saul"), place: Place(book: 8, chapter: 24)),
-        Plate(id: "mourns", subject: String(localized: "David mourns Absalom"), place: Place(book: 9, chapter: 18)),
-        Plate(id: "noah", subject: String(localized: "Noah"), place: Place(book: 0, chapter: 8)),
-        Plate(id: "abraham", subject: String(localized: "Abraham"), place: Place(book: 0, chapter: 12)),
-        Plate(id: "moses", subject: String(localized: "Moses"), place: Place(book: 1, chapter: 32)),
-        Plate(id: "samson", subject: String(localized: "Samson"), place: Place(book: 6, chapter: 16)),
-        Plate(id: "daniel", subject: String(localized: "Daniel"), place: Place(book: 26, chapter: 6)),
-    ]
+    /// Every plate in canon order.
+    static let all: [Plate] = Bundle.main.url(forResource: "plates", withExtension: "json")
+        .flatMap { try? Data(contentsOf: $0) }.flatMap { try? JSONDecoder().decode([Plate].self, from: $0) } ?? []
+    private static let byPlace = Dictionary(grouping: all, by: \.place)
 
-    static func at(_ p: Place) -> Plate? { all.first { $0.place == p } }
+    /// A chapter's plates by verse: the first heads the chapter, the others sit above their verses.
+    static func at(_ p: Place) -> [Plate] { byPlace[p] ?? [] }
 
-    private static var cache: [String: Image] = [:]
+    private static let cache = NSCache<NSString, CGImage>()
 
-    /// Decoded once, then kept: the reader and Today ask for the same plates again and again.
-    var image: Image? {
-        if let hit = Self.cache[id] { return hit }
-        let made = load()
-        Self.cache[id] = made
+    /// Decoded at the size it is drawn, so the strip on Today never holds every plate at full size.
+    func image(_ pixels: Int) -> CGImage? {
+        let key = "\(id)-\(pixels)" as NSString
+        if let hit = Self.cache.object(forKey: key) { return hit }
+        guard let url = Bundle.main.url(forResource: "plate-\(id)", withExtension: "png"), let file = CGImageSourceCreateWithURL(url as CFURL, nil),
+              let made = CGImageSourceCreateThumbnailAtIndex(file, 0, [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceThumbnailMaxPixelSize: pixels,
+                                                                       kCGImageSourceShouldCacheImmediately: true] as CFDictionary) else { return nil }
+        Self.cache.setObject(made, forKey: key, cost: made.bytesPerRow * made.height)
         return made
-    }
-
-    private func load() -> Image? {
-        guard let url = Bundle.main.url(forResource: "plate-\(id)", withExtension: "png") else { return nil }
-        #if os(iOS)
-        return UIImage(contentsOfFile: url.path).map { Image(uiImage: $0) }
-        #else
-        return NSImage(contentsOf: url).map { Image(nsImage: $0) }
-        #endif
     }
 }
 
@@ -55,11 +46,12 @@ extension Theme {
 /// One engraving: the dot mask filled with the light band tint on the deep band blue.
 struct PlateView: View {
     let plate: Plate
+    var pixels = 1200
     var body: some View {
         Rectangle().fill(Theme.band)
             .overlay {
-                if let image = plate.image {
-                    Rectangle().fill(Theme.bandArt).mask { image.resizable().scaledToFill() }
+                if let image = plate.image(pixels) {
+                    Rectangle().fill(Theme.bandArt).mask { Image(decorative: image, scale: 1).resizable().interpolation(.high).scaledToFill() }
                 }
             }
             .clipped()
@@ -68,14 +60,15 @@ struct PlateView: View {
     }
 }
 
-/// The plate at the head of a chapter, with its credit.
+/// A plate in the reader, whole, with the verse it shows and its credit.
 struct ChapterPlate: View {
     let plate: Plate
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            PlateView(plate: plate).aspectRatio(3 / 2, contentMode: .fit)
+            PlateView(plate: plate).aspectRatio(plate.ratio, contentMode: .fit)
                 .clipShape(RoundedRectangle(cornerRadius: 16))
-            Text("\(plate.subject). Gustave Doré, 1866.").font(Theme.sans(13, relativeTo: .footnote)).foregroundStyle(Theme.secondary)
+                .frame(maxHeight: 560, alignment: .leading)
+            Text("\(plate.cite). Gustave Doré, 1866.").font(Theme.sans(13, relativeTo: .footnote)).foregroundStyle(Theme.secondary)
         }
     }
 }
@@ -86,13 +79,13 @@ struct PlateStrip: View {
     private let bible = Bible.shared
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 12) {
-                ForEach(Plate.all.sorted { ($0.place.book, $0.place.chapter) < ($1.place.book, $1.place.chapter) }) { plate in
+            LazyHStack(alignment: .top, spacing: 12) {
+                ForEach(Plate.all) { plate in
                     Button { open(plate.place) } label: {
                         VStack(alignment: .leading, spacing: 6) {
-                            PlateView(plate: plate).frame(width: 168, height: 112).clipShape(RoundedRectangle(cornerRadius: 12))
+                            PlateView(plate: plate, pixels: 640).frame(width: 168, height: 112).clipShape(RoundedRectangle(cornerRadius: 12))
                             Text(plate.subject).font(Theme.sans(15, .semibold)).lineLimit(1)
-                            Text(bible.title(plate.place)).font(Theme.sans(13)).foregroundStyle(Theme.secondary)
+                            Text("\(bible.title(plate.place)):\(plate.verse)").font(Theme.sans(13)).foregroundStyle(Theme.secondary)
                         }
                         .frame(width: 168, alignment: .leading)
                     }

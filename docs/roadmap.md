@@ -62,9 +62,8 @@ Apple rejected iOS 2.1.0 and Mac 1.3.0 on 2026-11-03 under 4.3(a): too close to 
 | Feature | Status |
 |---|---|
 | Map tab: every cross reference as arcs (after Harrison and Römhild), drag to light a chapter, open what it reaches | 2.2 |
-| Doré engravings at the head of their chapters, and a strip of them on Today | 2.2 (nine plates; the full 241 to come) |
+| Doré engravings, each at the verse it shows, and a strip of them on Today | 2.4 (all the plates on Commons whose verse is certain, listed in `scripts/plates.txt`) |
 | Listing rebuilt around the Map and the engravings: subtitle, description, keywords, screenshots | 2.2 |
-| All 241 Doré plates, dithered by `scripts/` from the Commons scans | next |
 | Arcs inside the reader: tap a verse's cross references to see them on the map | next |
 
 ## Version plan
@@ -90,8 +89,9 @@ Each version closes rows above and refreshes both matrices. Every release ships 
 - 2.1 nine public domain Bibles as real text, picked from the top bar: KJV, BSB, ASV, New Heart, Young's, Darby, Webster, Basic English, Geneva (done)
 - 2.2 the Map and the Doré engravings, listing rebuilt around them, the answer to 4.3 (done in code; App Store build pending)
 - 2.3 arcs in the reader: a verse's cross references open as a small map of where they land, "See on the Map" jumps to the chapter
-- 2.4 Map filters: one book's arcs only, Old or New Testament, strongest links only; pinch to zoom on iPhone and iPad, scroll to zoom on Mac
-- 2.5 Stories: the great narratives as trails through their chapters (David, Moses, Abraham, Joseph, Elijah, Daniel, Jesus), each led by its engraving
+- 2.4 the full set of Doré engravings, each at its verse, in the app and the web reader
+- 2.5 Map filters: one book's arcs only, Old or New Testament, strongest links only; pinch to zoom on iPhone and iPad, scroll to zoom on Mac
+- 2.6 Stories: the great narratives as trails through their chapters (David, Moses, Abraham, Joseph, Elijah, Daniel, Jesus), each led by its engraving
 - 3.0 the Bible you can see (major): Today opens on the engraving and the arcs of the day's chapter; Map, Engravings and Stories reach every screen; a Mobbin pass and the commercial
 - 4.0 widgets: the verse of the day with its plate, and the day's reading, on iPhone, iPad and the Mac desktop
 - 5.0 Apple Watch: the verse of the day, a complication, the chapter read aloud

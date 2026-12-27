@@ -143,10 +143,11 @@ struct ReaderView: View {
                 .accessibilityHint("Choose another book or chapter")
                 .padding(.bottom, 8)
                 if !welcomed { Walkthrough { withAnimation(.easeOut(duration: 0.25)) { welcomed = true; seen = RootView.version } }.padding(.bottom, 8) }
-                if let plate = Plate.at(place) { ChapterPlate(plate: plate).padding(.bottom, 12) }
+                if let plate = Plate.at(place).first { ChapterPlate(plate: plate).padding(.bottom, 12) }
                 ForEach(Array(text.enumerated()), id: \.offset) { i, v in
                     if !v.isEmpty {
                         let ref = VerseRef(place: place, verse: i + 1)
+                        ForEach(Plate.at(place).dropFirst().filter { $0.verse == i + 1 }) { ChapterPlate(plate: $0).padding(.vertical, 12) }
                         VerseRow(number: i + 1, text: v, size: textSize, serif: serif, spacing: spacing, speaking: speaker.verse == i + 1 || flash == i + 1, marks: marks, ref: ref, cite: "\(bible.title(place)):\(i + 1) \(current.rawValue)",
                                  link: links ? bible.reach(ref).map { linkColour($0, scheme == .dark) } : nil)
                             .id(i + 1)
