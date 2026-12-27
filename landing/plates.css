@@ -1,5 +1,5 @@
-/* The engravings in read.html. */
+/* The engravings in read.html. 450 is half the 900 pixel prints: any other size shows a grid on ordinary screens. */
 figure{margin:0 0 var(--s4)}
-figure i{display:block;max-width:min(100%,460px);border-radius:16px;background:var(--band-art);-webkit-mask:var(--p) center/cover;mask:var(--p) center/cover}
-figure span{display:block;max-width:min(100%,460px);border-radius:16px;overflow:hidden;background:var(--band)}
+figure i{display:block;max-width:min(100%,450px);border-radius:16px;background:var(--band-art);-webkit-mask:var(--p) center/cover;mask:var(--p) center/cover}
+figure span{display:block;max-width:min(100%,450px);border-radius:16px;overflow:hidden;background:var(--band)}
 figcaption{margin-top:var(--s2,8px);font-size:14px;line-height:20px;color:var(--text2,#888)}
