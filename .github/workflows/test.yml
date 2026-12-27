@@ -1,0 +1,31 @@
+name: Tests
+on:
+  push:
+    branches: [main]
+    paths: ["app/**", ".github/workflows/test.yml"]
+  pull_request:
+    paths: ["app/**", ".github/workflows/test.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Builds the Mac app and runs its tests. A change to the pages or the docs does not need a Mac.
+  app:
+    # GitHub is short of Apple chip Macs. Its Intel ones have their own line and the same Xcode.
+    runs-on: macos-15-intel
+    timeout-minutes: 45
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+      - run: which xcodegen || brew install xcodegen
+      - name: Build and test
+        run: |
+          cd app && xcodegen generate
+          xcodebuild test -project Bible.xcodeproj -scheme Bible -destination 'platform=macOS' CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= > build.log 2>&1 \
+            || { grep -E "error:|failed" build.log | sort -u | head -30; tail -20 build.log; exit 1; }
+          grep -E "Executed [0-9]+ test|Test run with" build.log | tail -1
