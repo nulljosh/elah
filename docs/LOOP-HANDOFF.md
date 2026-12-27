@@ -63,7 +63,7 @@ New screenshots lead with the Map tab and a chapter with its engraving (iPhone, 
 - 180 Doré engravings in 154 chapters, each at the verse it shows, in the app and the web reader. The list is `scripts/plates.txt`; the prints come from `scripts/gen_plates.py`. Joshua turned down generated hills because they all looked the same.
 - 2.4.0 replaces the 2.3.0 drafts on App Store Connect (2.3.0 never went to Apple). The listing is `metadata/version/2.4.0/`.
 - `Shots` on GitHub takes the store pictures and runs the tests on an iPhone.
-- Open: the age rating says no nudity or violence, and the engravings show both. Joshua decides before 2.4.0 is sent.
+- The age rating is set for the engravings, and the store pictures are uploaded for iPhone, iPad and Mac. Left: submit, held for a week by the one submission a week rule.
 
 ## Next (2026-12-17, paused at 99% weekly usage)
 
