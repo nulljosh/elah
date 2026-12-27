@@ -143,7 +143,7 @@ struct ReaderView: View {
                 .accessibilityHint("Choose another book or chapter")
                 .padding(.bottom, 8)
                 if !welcomed { Walkthrough { withAnimation(.easeOut(duration: 0.25)) { welcomed = true; seen = RootView.version } }.padding(.bottom, 8) }
-                if let plate = Plate.at(place) { ChapterPlate(plate: plate).padding(.bottom, 12) }
+                if let plate = Plate.at(place) { ChapterPlate(plate: plate).padding(.bottom, 12) } else { ChapterEtching(place: place).padding(.bottom, 12) }
                 ForEach(Array(text.enumerated()), id: \.offset) { i, v in
                     if !v.isEmpty {
                         let ref = VerseRef(place: place, verse: i + 1)
