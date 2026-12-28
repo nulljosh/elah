@@ -6,9 +6,9 @@ import SwiftUI
 struct Plate: Identifiable, Hashable, Decodable {
     let id: String          // file name, plate-<id>.png
     let title: String
-    let book: Int
-    let chapter: Int
-    let verse: Int
+    var book: Int
+    var chapter: Int
+    var verse: Int
     let ratio: Double       // width over height
     var place: Place { Place(book: book, chapter: chapter) }
     var subject: String { Bundle.main.localizedString(forKey: title, value: title, table: nil) }
@@ -18,7 +18,16 @@ struct Plate: Identifiable, Hashable, Decodable {
     /// Every plate in canon order.
     static let all: [Plate] = Bundle.main.url(forResource: "plates", withExtension: "json")
         .flatMap { try? Data(contentsOf: $0) }.flatMap { try? JSONDecoder().decode([Plate].self, from: $0) } ?? []
-    private static let byPlace = Dictionary(grouping: all, by: \.place)
+    /// Other chapters that tell what a plate shows, from retold.json: plate id to [book, chapter, verse]. Only chapters with no plate of their own.
+    static let retold: [String: [[Int]]] = Bundle.main.url(forResource: "retold", withExtension: "json")
+        .flatMap { try? Data(contentsOf: $0) }.flatMap { try? JSONDecoder().decode([String: [[Int]]].self, from: $0) } ?? [:]
+    private static let byPlace = Dictionary(grouping: all + all.flatMap { plate -> [Plate] in
+        (retold[plate.id] ?? []).map { at -> Plate in
+            var copy = plate
+            (copy.book, copy.chapter, copy.verse) = (at[0], at[1], at[2])
+            return copy
+        }
+    }, by: \.place).mapValues { $0.sorted { $0.verse < $1.verse } }
 
     /// A chapter's plates by verse: the first heads the chapter, the others sit above their verses.
     static func at(_ p: Place) -> [Plate] { byPlace[p] ?? [] }

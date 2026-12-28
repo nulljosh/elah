@@ -197,6 +197,20 @@ final class ScopeTests: XCTestCase {
         XCTAssertEqual(pictures.count, Plate.all.count, "no two plates share a picture")
     }
 
+    func testRetoldChaptersShowTheSameEngraving() {
+        XCTAssertEqual(Plate.at(Place(book: 12, chapter: 10)).map(\.id), ["076", "077"], "1 Chronicles 10 retells the death of Saul")
+        let own = Set(Plate.all.map(\.place))
+        for (id, places) in Plate.retold {
+            XCTAssertTrue(Plate.all.contains { $0.id == id }, id)
+            for at in places {
+                let place = Place(book: at[0], chapter: at[1])
+                XCTAssertFalse(own.contains(place), "\(id): \(at) has its own plate")
+                XCTAssertTrue(Bible.shared.verses(place).indices.contains(at[2] - 1), "\(id): \(at)")
+                XCTAssertTrue(Plate.at(place).contains { $0.id == id && $0.verse == at[2] }, "\(id): \(at)")
+            }
+        }
+    }
+
     func testEngravingsShowInEveryColour() {
         for set in PlateColours.allCases {
             for dark in [false, true] {
