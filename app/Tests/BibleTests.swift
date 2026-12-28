@@ -196,6 +196,15 @@ final class ScopeTests: XCTestCase {
         }
         XCTAssertEqual(pictures.count, Plate.all.count, "no two plates share a picture")
     }
+
+    func testEngravingsShowInEveryColour() {
+        for set in PlateColours.allCases {
+            for dark in [false, true] {
+                let inks = set.inks(dark: dark)
+                XCTAssertGreaterThanOrEqual(LinkColours.contrast(inks.art, inks.band), 3, "\(set), dark \(dark)")
+            }
+        }
+    }
 }
 
 final class LanguageTests: XCTestCase {

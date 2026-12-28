@@ -2,4 +2,10 @@
 figure{margin:0 0 var(--s4)}
 figure i{display:block;max-width:min(100%,450px);border-radius:16px;background:var(--band-art);-webkit-mask:var(--p) center/cover;mask:var(--p) center/cover}
 figure span{display:block;max-width:min(100%,450px);border-radius:16px;overflow:hidden;background:var(--band)}
+/* The colours they are printed in, the same as PlateColours in app/Sources/Plates.swift. Blue is the plain --band of tokens.css. */
+[data-ink=forest]{--band:#1f5c38;--band-art:#a5d9b5}
+[data-ink=berry]{--band:#9c2447;--band-art:#f5b3c4}
+[data-ink=ink]{--band:#23262c;--band-art:#c9ced6}
+@media(prefers-color-scheme:dark){[data-ink=forest]{--band:#17472b;--band-art:#7fc095}[data-ink=berry]{--band:#741b36;--band-art:#e58aa3}[data-ink=ink]{--band:#1f2126;--band-art:#a9b0ba}}
+#inks i{background:linear-gradient(90deg,var(--band) 50%,var(--band-art) 50%)}
 figcaption{margin-top:var(--s2,8px);font-size:14px;line-height:20px;color:var(--text2,#888)}
