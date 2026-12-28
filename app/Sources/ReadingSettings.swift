@@ -1,11 +1,12 @@
 import SwiftUI
 
-/// Text size, typeface, line spacing and the daily verse. Everything is stored on the device and applies at once.
+/// Text size, typeface, line spacing, link and engraving colours, and the daily verse. Everything is stored on the device and applies at once.
 struct ReadingSettings: View {
     @AppStorage("textSize") private var textSize = 19.0
     @AppStorage("serif") private var serif = false
     @AppStorage("spacing") private var spacing = 0.35
     @AppStorage("links") private var links = true
+    @AppStorage("plateColours") private var plateColours = PlateColours.blue
     @AppStorage("verseReminder") private var reminder = false
     @AppStorage("verseMinute") private var minute = 8 * 60
 
@@ -35,6 +36,11 @@ struct ReadingSettings: View {
             .pickerStyle(.segmented)
             Toggle("Linked verses", isOn: $links)
             if links { LinkColourPicker() }
+            HStack {
+                Text("Engravings").accessibilityHidden(true)
+                Spacer()
+                Picker("Engravings", selection: $plateColours) { ForEach(PlateColours.allCases) { Text($0.name).tag($0) } }.labelsHidden()
+            }
             Divider()
             Toggle("Send me the verse of the day", isOn: $reminder)
             if reminder {

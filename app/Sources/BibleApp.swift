@@ -260,7 +260,7 @@ struct ReaderView: View {
                 Label(speaker.playing ? "Pause" : "Listen", systemImage: speaker.playing ? "pause.fill" : "headphones")
             }
             Button { reading = true } label: { Label("Reading Settings", systemImage: "textformat.size") }
-                .popover(isPresented: $reading) { ReadingSettings().presentationCompactAdaptation(.sheet).presentationDetents([.height(620), .large]) }
+                .popover(isPresented: $reading) { ReadingSettings().presentationCompactAdaptation(.sheet).presentationDetents([.height(680), .large]) }
         }
     }
 
