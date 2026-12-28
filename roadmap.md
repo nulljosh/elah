@@ -4,7 +4,6 @@
 - [ ] ASC? (Question: check App Store Connect status.)
 
 ## Ingested 2026-11-29
-- [ ] Complete Product Hunt post
 
 ## Ingested 2026-12-17
 - [ ] (Note "Elah") The map feature is awesome. Make it the main focus of the app and integrate it into the actual Bible scriptures. Research more of the source map (the original).
