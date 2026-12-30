@@ -1,0 +1,230 @@
+{
+ "title": "Around the Fire",
+ "duration": 112.96,
+ "cues": [
+  {
+   "start": 0.0,
+   "end": 3.2,
+   "text": "Come and sit. The fire is still good.",
+   "plate": "n08",
+   "ref": null
+  },
+  {
+   "start": 3.2,
+   "end": 5.76,
+   "text": "You asked which words I love best.",
+   "plate": "n08",
+   "ref": null
+  },
+  {
+   "start": 5.76,
+   "end": 9.28,
+   "text": "That is like asking a man which of his friends he would keep.",
+   "plate": "n08",
+   "ref": null
+  },
+  {
+   "start": 9.28,
+   "end": 10.56,
+   "text": "But I will tell you.",
+   "plate": "n08",
+   "ref": null
+  },
+  {
+   "start": 10.56,
+   "end": 13.2,
+   "text": "The first ones I learned before I could read.",
+   "plate": "n03",
+   "ref": null
+  },
+  {
+   "start": 13.2,
+   "end": 15.28,
+   "text": "Every boy in Nazareth did.",
+   "plate": "n03",
+   "ref": null
+  },
+  {
+   "start": 15.28,
+   "end": 18.4,
+   "text": "You say them when you wake and when you lie down.",
+   "plate": "n03",
+   "ref": null
+  },
+  {
+   "start": 18.4,
+   "end": 22.88,
+   "text": "You say them when you are frightened, before you notice you are saying anything.",
+   "plate": "n03",
+   "ref": null
+  },
+  {
+   "start": 22.88,
+   "end": 30.84,
+   "text": "Hear, O Israel: The LORD our God is one LORD: And thou shalt love the LORD thy God with all thine heart,",
+   "plate": "039",
+   "ref": "Deuteronomy 6:4-5"
+  },
+  {
+   "start": 30.84,
+   "end": 34.56,
+   "text": "and with all thy soul, and with all thy might.",
+   "plate": "039",
+   "ref": "Deuteronomy 6:4-5"
+  },
+  {
+   "start": 34.56,
+   "end": 36.48,
+   "text": "Think of who said it first.",
+   "plate": "039",
+   "ref": null
+  },
+  {
+   "start": 36.48,
+   "end": 42.8,
+   "text": "Moses, an old man, looking across a river at a land he had been told he would never enter.",
+   "plate": "039",
+   "ref": null
+  },
+  {
+   "start": 42.8,
+   "end": 45.84,
+   "text": "He could have left them a map, or a list of enemies.",
+   "plate": "039",
+   "ref": null
+  },
+  {
+   "start": 45.84,
+   "end": 48.08,
+   "text": "He told them to love.",
+   "plate": "039",
+   "ref": null
+  },
+  {
+   "start": 48.08,
+   "end": 51.2,
+   "text": "And then there is Jonah. I love Jonah.",
+   "plate": "137",
+   "ref": null
+  },
+  {
+   "start": 51.2,
+   "end": 56.0,
+   "text": "A prophet who is sent east, and pays his fare to the far end of the west.",
+   "plate": "137",
+   "ref": null
+  },
+  {
+   "start": 56.0,
+   "end": 59.44,
+   "text": "He would rather drown than see his enemies forgiven.",
+   "plate": "137",
+   "ref": null
+  },
+  {
+   "start": 59.44,
+   "end": 63.36,
+   "text": "Now the LORD had prepared a great fish to swallow up Jonah.",
+   "plate": "137",
+   "ref": "Jonah 1:17"
+  },
+  {
+   "start": 63.36,
+   "end": 67.76,
+   "text": "And Jonah was in the belly of the fish three days and three nights.",
+   "plate": "137",
+   "ref": "Jonah 1:17"
+  },
+  {
+   "start": 67.76,
+   "end": 72.4,
+   "text": "Three days later the fish gave him back, and this time he went.",
+   "plate": "137",
+   "ref": null
+  },
+  {
+   "start": 72.4,
+   "end": 75.52,
+   "text": "His whole sermon was five words in our tongue.",
+   "plate": "138",
+   "ref": null
+  },
+  {
+   "start": 75.52,
+   "end": 78.32,
+   "text": "It may be the worst sermon ever preached.",
+   "plate": "138",
+   "ref": null
+  },
+  {
+   "start": 78.32,
+   "end": 80.64,
+   "text": "And the entire city repented.",
+   "plate": "138",
+   "ref": null
+  },
+  {
+   "start": 80.64,
+   "end": 84.8,
+   "text": "The king, the servants, even the cattle wore sackcloth.",
+   "plate": "138",
+   "ref": null
+  },
+  {
+   "start": 84.8,
+   "end": 87.92,
+   "text": "Was Jonah pleased? He was furious.",
+   "plate": "138",
+   "ref": null
+  },
+  {
+   "start": 87.92,
+   "end": 90.08,
+   "text": "So God asked him something.",
+   "plate": "138",
+   "ref": null
+  },
+  {
+   "start": 90.08,
+   "end": 93.28,
+   "text": "And should not I spare Nineveh, that great city,",
+   "plate": "138",
+   "ref": "Jonah 4:11"
+  },
+  {
+   "start": 93.28,
+   "end": 99.92,
+   "text": "wherein are more than sixscore thousand persons that cannot discern between their right hand and their left hand;",
+   "plate": "138",
+   "ref": "Jonah 4:11"
+  },
+  {
+   "start": 99.92,
+   "end": 102.16,
+   "text": "and also much cattle?",
+   "plate": "138",
+   "ref": "Jonah 4:11"
+  },
+  {
+   "start": 102.16,
+   "end": 106.56,
+   "text": "That is how the book ends. With a question, and much cattle.",
+   "plate": "n08",
+   "ref": null
+  },
+  {
+   "start": 106.56,
+   "end": 111.2,
+   "text": "Jonah never answers. I think the answer was left for you.",
+   "plate": "n08",
+   "ref": null
+  },
+  {
+   "start": 111.2,
+   "end": 112.96,
+   "text": "Stay a while. There are more.",
+   "plate": "n08",
+   "ref": null
+  }
+ ]
+}

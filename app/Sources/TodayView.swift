@@ -7,6 +7,8 @@ struct TodayView: View {
     @AppStorage("book") private var book = Place.home.book
     @AppStorage("chapter") private var chapter = Place.home.chapter
     @State private var shareCard: (text: String, cite: String)?
+    @State private var telling = false
+    @AppStorage("jumpVerse") private var jump = 0
     @AppStorage("verseReminder") private var reminder = false
     @AppStorage("verseMinute") private var minute = 8 * 60
     private let bible = Bible.shared
@@ -62,6 +64,11 @@ struct TodayView: View {
                             }
                         }
                     }
+                    if let story = Story.aroundTheFire {
+                        card("Around the fire") {
+                            Button { telling = true } label: { StoryCard(story: story) }.buttonStyle(.plain)
+                        }
+                    }
                     card("Engravings") {
                         PlateStrip { p in book = p.book; chapter = p.chapter; read() }
                     }
@@ -73,6 +80,11 @@ struct TodayView: View {
                 .task { await DailyVerse.schedule(on: reminder, minute: minute) { reminder = $0 } }
                 .sheet(isPresented: Binding(get: { shareCard != nil }, set: { if !$0 { shareCard = nil } })) {
                     if let c = shareCard { ShareImageSheet(text: c.text, cite: c.cite) }
+                }
+                .sheet(isPresented: $telling) {
+                    if let story = Story.aroundTheFire {
+                        StoryView(story: story) { r in book = r.place.book; chapter = r.place.chapter; jump = r.verse; read() }
+                    }
                 }
                 .padding(.horizontal, Theme.page).padding(.vertical, 24)
                 .frame(maxWidth: .infinity)

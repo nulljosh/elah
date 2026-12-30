@@ -9,6 +9,7 @@ One page that opens on 1 Timothy 2:12 and reads any passage in the King James. A
 - Icon: `Bible.icon` (Icon Composer), made by `make_brand.py` from the brand skill. Glyph is an open book with a ribbon, accent `#1745a8`. Rebuild through the `brand` skill, never hand-edit `icon-1024.png`.
 - `docs/roadmap.md` holds the parity matrix and version plan. Versions follow honest semver: features are minors, fixes are patches, a major only on Joshua's call.
 - Never add accounts, analytics or ads. Free or $1, nothing else.
+- Around the fire (branch `stories`): Jesus telling the stories behind the verses he quotes, on Today and as a video. The script is `stories/around-the-fire.json`; `python3 stories/make.py` speaks it (ElevenLabs, cached in `stories/out/`, needs `ELEVENLABS_API_KEY`), writes the app's `around-the-fire.m4a` and `.json`, and renders `stories/out/around-the-fire.mp4`. `--sheet` makes stills only. Verses go in by reference, never typed; everything else is dramatized and labelled so. Give each chapter's first segment `"new": true` so an edit re-speaks only that chapter. The key is shared with Kernel's read-aloud: check the balance first.
 
 ## The loop
 

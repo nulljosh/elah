@@ -1,0 +1,25 @@
+{
+"title": "Around the Fire",
+"voice": "JBFqnCBsd6RMkjVDRZzb",
+"model": "eleven_v4",
+"scans": {
+  "n08": "Dore Bible Sermon on the Mount.jpg",
+  "n03": "The Bible panorama, or The Holy Scriptures in picture and story (1891) (14782648704).jpg",
+  "039": "039.Moses Comes Down from Mount Sinai.jpg",
+  "137": "137.Jonah Is Spewed Forth by the Whale.jpg",
+  "138": "138.Jonah Preaches to the Ninevites.jpg"
+},
+"crop": {"n08": [0.03, 0.012, 0.97, 0.945], "n03": [0.012, 0.012, 0.988, 0.988]},
+"segments": [
+  {"plate": "n08", "say": "Come and sit. The fire is still good. You asked which words I love best. That is like asking a man which of his friends he would keep. But I will tell you."},
+  {"plate": "n03", "say": "The first ones I learned before I could read. Every boy in Nazareth did. You say them when you wake and when you lie down. You say them when you are frightened, before you notice you are saying anything."},
+  {"plate": "039", "ref": "Deuteronomy 6:4-5"},
+  {"plate": "039", "say": "Think of who said it first. Moses, an old man, looking across a river at a land he had been told he would never enter. He could have left them a map, or a list of enemies. He told them to love."},
+  {"plate": "137", "say": "And then there is Jonah. I love Jonah. A prophet who is sent east, and pays his fare to the far end of the west. He would rather drown than see his enemies forgiven."},
+  {"plate": "137", "ref": "Jonah 1:17"},
+  {"plate": "137", "say": "Three days later the fish gave him back, and this time he went."},
+  {"plate": "138", "say": "His whole sermon was five words in our tongue. It may be the worst sermon ever preached. And the entire city repented. The king, the servants, even the cattle wore sackcloth. Was Jonah pleased? He was furious. So God asked him something."},
+  {"plate": "138", "ref": "Jonah 4:11"},
+  {"plate": "n08", "say": "That is how the book ends. With a question, and much cattle. Jonah never answers. I think the answer was left for you. Stay a while. There are more."}
+]
+}

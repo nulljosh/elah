@@ -119,6 +119,7 @@ struct ReaderView: View {
             #endif
             .sheet(isPresented: $picking) { BookPicker(place: place) { go($0) } }
             .onChange(of: place) { speaker.stop() }   // Map, Search, Saved and Today change the chapter too
+            .onReceive(NotificationCenter.default.publisher(for: StoryPlayer.started)) { _ in speaker.stop() }
             .onAppear { picking = UserDefaults.standard.bool(forKey: "showBooks")}
             .task { if UserDefaults.standard.bool(forKey: "showPlayer") { speaker.preview(text, at: 12) }
                 if UserDefaults.standard.bool(forKey: "showReading") { try? await Task.sleep(for: .seconds(1)); reading = true } }

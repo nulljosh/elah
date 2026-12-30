@@ -159,6 +159,16 @@
 "Continue" = "Continuar";
 "Colours run from gold for nearby links to blue for links across the Bible" = "Los colores van del dorado, para enlaces cercanos, al azul, para enlaces por toda la Biblia";
 
+/* Around the fire, the narrated story */
+"Around the fire" = "Junto al fuego";
+"Jesus on his favourite verses" = "Jesús y sus versículos favoritos";
+"%lld min, dramatized" = "%lld min, dramatizado";
+"A dramatized story with an AI voice. Verses are word for word from the King James Bible." = "Un relato dramatizado con voz de IA. Los versículos son palabra por palabra de la Biblia King James.";
+"Opens the verse" = "Abre el versículo";
+"Back 15 seconds" = "Retroceder 15 segundos";
+"Forward 15 seconds" = "Avanzar 15 segundos";
+"Position" = "Posición";
+
 /* Plates, written by scripts/gen_plates.py */
 "The Creation of Light" = "La creación de la luz";
 "The Creation of Eve" = "La creación de Eva";

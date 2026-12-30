@@ -8,3 +8,5 @@ build/
 .asc/runs/
 .asc/reports/
 landing/v/
+stories/out/
+stories/scans/
