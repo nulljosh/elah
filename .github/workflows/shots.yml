@@ -15,7 +15,11 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - run: which xcodegen || brew install xcodegen
+      - name: XcodeGen, ready built (Homebrew compiles it on Intel, ten minutes)
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/xcodegen.zip" https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip
+          echo "85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"; echo "$RUNNER_TEMP/xcodegen/bin" >> "$GITHUB_PATH"
       - name: Build
         run: |
           cd app && xcodegen generate
@@ -58,7 +62,11 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - run: which xcodegen || brew install xcodegen
+      - name: XcodeGen, ready built (Homebrew compiles it on Intel, ten minutes)
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/xcodegen.zip" https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip
+          echo "85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"; echo "$RUNNER_TEMP/xcodegen/bin" >> "$GITHUB_PATH"
       - name: Build for iPhone and iPad
         run: |
           cd app && xcodegen generate
@@ -101,3 +109,28 @@ jobs:
           xcodebuild test-without-building -project Bible.xcodeproj -scheme Bible -destination "id=$IPHONE" -derivedDataPath dd CODE_SIGNING_ALLOWED=NO > test.log 2>&1 \
             || { grep -E "error:|failed" test.log | sort -u | head -30; tail -20 test.log; exit 1; }
           grep -E "Executed [0-9]+ test" test.log | tail -1
+
+  watch:   # the App Store wants at least one Watch picture once the iPhone app carries a Watch app
+    runs-on: macos-26-intel
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: XcodeGen, ready built (Homebrew compiles it on Intel, ten minutes)
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/xcodegen.zip" https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip
+          echo "85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"; echo "$RUNNER_TEMP/xcodegen/bin" >> "$GITHUB_PATH"
+      - name: Build and take the picture
+        run: |
+          mkdir -p shots; (cd app && xcodegen generate)
+          id=$(xcrun simctl list devices available | grep -m1 "Apple Watch Ultra" | grep -oE "[0-9A-F-]{36}")
+          xcodebuild build -project app/Bible.xcodeproj -target ElahWatch -sdk watchsimulator CODE_SIGNING_ALLOWED=NO SYMROOT="$RUNNER_TEMP/dd" > build.log 2>&1 \
+            || { grep -E "error:" build.log | sort -u | head -30; tail -20 build.log; exit 1; }
+          xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b > /dev/null
+          xcrun simctl install "$id" "$(find "$RUNNER_TEMP/dd" -name ElahWatch.app | head -1)"
+          xcrun simctl launch "$id" com.nulljosh.bible.watchkitapp > /dev/null; sleep 25   # the first launch is slow
+          xcrun simctl launch --terminate-running-process "$id" com.nulljosh.bible.watchkitapp > /dev/null; sleep 12
+          xcrun simctl io "$id" screenshot shots/watch-01-today.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: watch, path: shots, if-no-files-found: ignore }
