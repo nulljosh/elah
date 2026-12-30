@@ -138,6 +138,25 @@ private struct ArcField: View, Equatable {
     }
 }
 
+/// Where one verse's cross references land, drawn on the whole Bible: the white dot is the verse's chapter.
+struct VerseArcs: View {
+    let from: Place, to: [Place]
+    var body: some View {
+        Canvas { ctx, size in
+            let map = ArcMap.shared, L = Layout(size: size, count: map.count), a = map.index(from)
+            ctx.fill(Path(CGRect(x: L.pad, y: L.base, width: size.width - 2 * L.pad, height: 1)), with: .color(.white.opacity(0.3)))
+            for b in to.map(map.index) where b != a {
+                let colour = Theme.arc(arcReach(abs(b - a), of: map.count), dark: true)
+                ctx.stroke(arcPath(L.x(min(a, b)), L.x(max(a, b)), base: L.base, ratio: L.ratio), with: .color(colour), lineWidth: 1.8)
+            }
+            ctx.fill(Path(ellipseIn: CGRect(x: L.x(a) - 4, y: L.base - 4, width: 8, height: 8)), with: .color(.white))
+        }
+        .frame(height: 120)
+        .background(Theme.iconTile, in: RoundedRectangle(cornerRadius: 20))
+        .accessibilityHidden(true)
+    }
+}
+
 struct ArcMapView: View {
     let open: (Place) -> Void
     @AppStorage("mapChapter") private var selected = -1   // -1 until chosen: start on the home chapter
@@ -236,7 +255,7 @@ struct ArcMapView: View {
                     Text(links.isEmpty ? "No strong links" : "Linked to \(links.count) chapter\(links.count == 1 ? "" : "s")").font(Theme.sans(15)).foregroundStyle(Theme.secondary)
                 }
                 Spacer()
-                Button { open(here) } label: { Text("Read").font(Theme.sans(15, .semibold)).padding(.horizontal, 20).frame(height: 40) }
+                Button { open(here) } label: { Text("Read").font(Theme.sans(15, .semibold)).padding(.horizontal, 20).frame(height: 40).contentShape(Capsule()) }
                     .buttonStyle(.plain).foregroundStyle(.white).background(Theme.button, in: Capsule())
             }
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 8)], spacing: 8) {

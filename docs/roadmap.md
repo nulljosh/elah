@@ -120,5 +120,11 @@ Ideas it does not have, none started: a home you choose and one button back to i
 - [ ] A match-cut trailer for the landing page.
 - [ ] Retake the App Store screenshots with three tabs (the Shots workflow).
 
+## To 3.0 (Joshua, 2026-12-30)
+- [x] 2.6.0: a verse's cross references drawn as arcs over them, app and web; every filled button answers across its whole shape (Next in the walkthrough did not).
+- [ ] 2.7.0: Map filters (one book, Old or New Testament, strongest only); pinch and scroll to zoom.
+- [ ] 2.8.0: Stories, the great narratives as trails through their chapters, each led by its engraving.
+- [ ] 3.0.0: Today opens on the day's engraving and arcs; Map, engravings and Stories reach every screen; a Mobbin pass and the commercial. Rename the store draft to 3.0.0.
+
 ## Ingested 2026-12-30
 - [ ] Every chapter told by its own character, animated (Joshua). The Jesus story in 2.5.0 is the test of it. Our own drawing, lip-synced and rendered by the app, not generated footage, one short telling per chapter rather than per verse (31,102 of them). Pilot on John, 21 chapters, since that character is drawn. All 1,189 would be roughly 800k characters of voice, many months of the current ElevenLabs plan.

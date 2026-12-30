@@ -69,5 +69,5 @@ const MapView = (() => {
     dark.addEventListener('change', () => { if (canvas.isConnected) choose(selected); });
     choose(selected);
   }
-  return { draw };
+  return { draw, at: i => { selected = i; } };
 })();

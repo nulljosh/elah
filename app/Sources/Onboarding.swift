@@ -30,7 +30,7 @@ struct Walkthrough: View {
             Button {
                 if step + 1 < steps.count { withAnimation(.easeInOut(duration: 0.2)) { step += 1 } } else { done() }
             } label: {
-                Text(step + 1 < steps.count ? "Next" : "Start Reading").font(.headline).frame(maxWidth: .infinity).frame(height: Theme.control)
+                Text(step + 1 < steps.count ? "Next" : "Start Reading").font(.headline).frame(maxWidth: .infinity).frame(height: Theme.control).contentShape(Capsule())
             }
             .buttonStyle(.plain).foregroundStyle(.white).background(Theme.button, in: Capsule())
         }
@@ -61,7 +61,7 @@ struct WhatsNew: View {
             ArcKey().padding(.leading, 52)
             featureRow("building.columns", "Witnesses", "Sources outside the Bible beside the verses they speak to.")
             Button(action: done) {
-                Text("Continue").font(.headline).frame(maxWidth: .infinity).frame(height: Theme.control)
+                Text("Continue").font(.headline).frame(maxWidth: .infinity).frame(height: Theme.control).contentShape(Capsule())
             }
             .buttonStyle(.plain).foregroundStyle(.white).background(Theme.button, in: Capsule())
             .keyboardShortcut(.defaultAction)

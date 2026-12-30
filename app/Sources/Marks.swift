@@ -167,9 +167,13 @@ struct CrossRefSheet: View {
             List {
                 let refs = bible.crossRefs(ref)
                 if refs.isEmpty { Text("No cross references for this verse.").foregroundStyle(.secondary) }
-                Button("See \(bible.title(ref.place)) on the Map", systemImage: "rainbow") {
-                    mapChapter = ArcMap.shared.index(ref.place); tab = "map"; dismiss()
+                Button { mapChapter = ArcMap.shared.index(ref.place); tab = "map"; dismiss() } label: {
+                    VStack(alignment: .leading, spacing: 8) {
+                        if !refs.isEmpty { VerseArcs(from: ref.place, to: refs.map(\.place)) }
+                        Label("See \(bible.title(ref.place)) on the Map", systemImage: "rainbow")
+                    }
                 }
+                .buttonStyle(.plain).foregroundStyle(Theme.accent)
                 ForEach(refs, id: \.key) { r in
                     let colour = linkColour(bible.reach(ref, to: r) ?? 0, scheme == .dark)
                     Button {

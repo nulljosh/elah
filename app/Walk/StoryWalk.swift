@@ -76,6 +76,25 @@ final class StoryWalk: XCTestCase {
         sleep(3)
     }
 
+    /// Tapped beside the word, where a finger lands: the whole blue pill has to answer, not only its text.
+    @MainActor func testTheWalkthroughAnswersAnywhereOnItsButton() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-welcomed", "NO", "-seenVersion", "", "-tab", "bible"]
+        app.launch()
+
+        let next = app.buttons["Next"]
+        XCTAssertTrue(next.waitForExistence(timeout: 60), "the walkthrough is up")
+        sleep(1)
+        let side = next.coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: 0.5))
+        #if os(macOS)
+        side.click()
+        #else
+        side.tap()
+        #endif
+        XCTAssertTrue(app.staticTexts["Press and hold a verse"].waitForExistence(timeout: 10), "it moved to step two")
+    }
+
     @MainActor private func press(_ element: XCUIElement) {
         #if os(macOS)
         element.click()

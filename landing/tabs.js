@@ -81,7 +81,7 @@ const Tabs = (() => {
   r.addEventListener('click', e => {
     const b = e.target.closest('[data-tab],[data-plan],[data-done],[data-kind],[data-card]');
     if (!b) return;
-    if (b.dataset.tab) return open(b.dataset.tab, true);
+    if (b.dataset.tab) { if (b.dataset.at) MapView.at(+b.dataset.at); open(b.dataset.tab, true); if (b.dataset.at) scrollTo(0, 0); return; }
     if (b.dataset.card) return Marks.card(Marks.words(b.dataset.card), cite(key(b.dataset.card)) + ' ' + v.value);
     if (b.dataset.kind) { kind = b.dataset.kind; return saved(); }
     if (b.dataset.done !== undefined) keep('planDone', store('planDone', '').split(',').filter(Boolean).concat(b.dataset.done).join(','));

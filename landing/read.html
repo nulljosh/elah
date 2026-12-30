@@ -26,6 +26,8 @@
 @keyframes flash{0%,60%{box-shadow:0 0 0 4px var(--accent-ring)}100%{box-shadow:0 0 0 4px transparent}}
 #r .xr{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 16px}
 #r .xr button{font:inherit;font-size:15px;font-weight:600;height:var(--control);padding:0 20px;border-radius:var(--r-pill);border:2px solid var(--c);color:var(--c);background:transparent;cursor:pointer}
+#r .xr .reach{flex:1 0 100%;height:auto;padding:0 0 10px;border:0;border-radius:20px;background:#0f1d42;color:#fff}
+#r .xr .reach svg{display:block;width:100%;fill:none;stroke-width:1.8}
 #r .xr button:focus-visible{outline:none;box-shadow:0 0 0 4px var(--accent-ring)}
 @media (prefers-color-scheme:light){#r p a.vl{color:inherit;text-decoration-color:var(--c);text-decoration-thickness:2px}#r .xr button{color:var(--text)}}
 @media (prefers-reduced-motion:reduce){#r p.flash{animation:none}}
@@ -139,6 +141,12 @@ function tint(a,b){
   return 'rgb('+[0,1,2].map(j=>Math.round(st[i][j]+(st[i+1][j]-st[i][j])*u)).join(',')+')';
 }
 const key=k=>k.split('.').map(Number);
+// Where one verse's cross references land, on the whole Bible (VerseArcs in the app). Opens that chapter on the Map.
+function reachArcs(k,to){
+  const [s,n]=ST,at=([b,c])=>s[b]+c-1,a=at(k),x=i=>8+i/(n-1)*584;
+  const paths=to.filter(t=>bible[t[0]]&&at(t)!==a).map(t=>{const [l,m]=[x(a),x(at(t))].sort((p,q)=>p-q);return '<path d="M'+l+' 100A'+(m-l)/2+' '+(m-l)/2*.31+' 0 0 1 '+m+' 100" stroke="'+tint(k,t)+'"/>'}).join('');
+  return to.length?'<button type="button" class="reach" data-tab="map" data-at="'+a+'"><svg viewBox="0 0 600 112" aria-hidden="true"><path d="M8 100H592" stroke="#fff4"/>'+paths+'<circle cx="'+x(a)+'" cy="100" r="5" fill="#fff"/></svg>See '+esc(bible[k[0]].name)+' '+k[1]+' on the Map</button>':'';
+}
 const cite=([b,c,v])=>bible[b].name+' '+c+':'+v;
 const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 function find(ref){
@@ -223,7 +231,7 @@ r.onclick=e=>{
   const p=a.parentElement,open=p.nextElementSibling&&p.nextElementSibling.classList.contains('xr');
   r.querySelectorAll('.xr').forEach(n=>n.remove());if(open)return;
   const k=key(a.dataset.k),d=document.createElement('div');d.className='xr';
-  d.innerHTML=(X[a.dataset.k]||[]).map(key).filter(t=>bible[t[0]]&&bible[t[0]].chapters[t[1]-1]&&bible[t[0]].chapters[t[1]-1][t[2]-1]).map(t=>'<button type="button" data-go="'+cite(t)+'" style="--c:'+tint(k,t)+'">'+esc(cite(t))+'</button>').join('');
+  d.innerHTML=reachArcs(k,(X[a.dataset.k]||[]).map(key))+(X[a.dataset.k]||[]).map(key).filter(t=>bible[t[0]]&&bible[t[0]].chapters[t[1]-1]&&bible[t[0]].chapters[t[1]-1][t[2]-1]).map(t=>'<button type="button" data-go="'+cite(t)+'" style="--c:'+tint(k,t)+'">'+esc(cite(t))+'</button>').join('');
   p.after(d);
 };
 r.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('a.vl')){e.preventDefault();e.target.click()}};

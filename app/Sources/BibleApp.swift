@@ -235,7 +235,7 @@ struct ReaderView: View {
     private func rateLabel(_ r: Double) -> String { r == 1 ? "1x" : String(format: "%gx", r) }
 
     private func chapterButton(_ icon: String, _ title: String, action: @escaping () -> Void) -> some View {
-        Button(action: action) { Label(title, systemImage: icon).frame(height: Theme.control).padding(.horizontal, 16) }
+        Button(action: action) { Label(title, systemImage: icon).frame(height: Theme.control).padding(.horizontal, 16).contentShape(Capsule()) }
             .buttonStyle(.plain).background(Theme.surface, in: Capsule())
             .accessibilityLabel(title)
     }
