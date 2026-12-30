@@ -208,3 +208,8 @@ h3 { font-size: 28px; line-height: 32px; font-weight: 600; letter-spacing: -.02e
 .prods { grid-template-columns: repeat(4, 1fr); }
 @media (max-width: 900px) { .prods { grid-template-columns: repeat(2, 1fr); } }
 .hero h1 a { color: inherit; text-decoration: none; }
+
+/* Around the fire: the story, playable on the page. */
+.fire{display:block;width:100%;max-width:960px;height:auto;aspect-ratio:16/9;margin:32px auto 16px;border-radius:20px;background:#070b1c}
+.fire-refs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;line-height:44px}
+.fire-refs span{flex-basis:100%;line-height:24px}

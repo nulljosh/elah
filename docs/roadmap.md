@@ -112,6 +112,8 @@ Ideas it does not have, none started: a home you choose and one button back to i
 ## 2.5.0 (2026-12-30)
 - [x] Around the fire: an animated, lip-synced story on Today, with its own sound and a video builder.
 - [ ] Submit both platforms once `week_gate.py` allows it.
+- [x] Web: the story on the landing page, Listen and witnesses in the reader, every feature listed.
+- [ ] Web reader still lacks the Map, Today and plans, highlights, bookmarks and notes.
 
 ## Ingested 2026-10-31
 - [ ] iOS 1.3.0 was rejected and that submission is cancelled; its reason was never read. iOS 2.1.0 is WAITING_FOR_REVIEW and Mac 1.3.0 is still waiting. Read Apple's notes with `asc web review show --app 6829146794` once Apple sign-in clears the throttle, then answer with the nine answers. Nothing goes to Apple without Joshua's yes.

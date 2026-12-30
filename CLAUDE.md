@@ -3,6 +3,7 @@
 One page that opens on 1 Timothy 2:12 and reads any passage in the King James. A search box drives it. There is no build step and no dependency.
 
 - The web reader is `landing/read.html`. It loads `kjv.json` (copied from `app/Sources/Resources/` by `deploy.sh`, gitignored in `landing/`) and renders the passage as text. References: `Book`, `Book 3`, `Book 3:16`, `Book 3:16-18`, book names match by prefix.
+- `landing/extras.js` adds Listen, the story link and the witnesses to the web reader. The story video is committed at `landing/story/` and shown on the landing page; `worker.js` answers Range requests for it, which Safari needs to play video. After a new render, make the web copy again (720p, crf 28).
 - Native app: `app/` (xcodegen `project.yml`, one SwiftUI target for iPhone, iPad and Mac, bundle id `com.nulljosh.bible`). KJV is bundled as `app/Sources/Resources/kjv.json` (public domain text, cleaned from thiagobodruk/bible, MIT). KJV only. The NIV and its BibleGateway sheet were cut 2026-10-31 so nothing in the app is web (Joshua's call, after the 1.3.0 rejection). Build: `cd app && xcodegen generate && xcodebuild -scheme Bible -destination 'platform=macOS' test`. QA launch flag: `-showBooks YES` opens the book picker.
 - The King James only (Joshua, 2026-10-31). Do not add versions without being asked.
 - Design tokens: `brand/tokens.css`, the single source. `./deploy.sh` copies it, `icon.svg`, `mark.svg` and the favicons into `landing/`, then runs `wrangler deploy` to elah.jaybulb.com (bible.jaybulb.com still serves). A push deploys nothing.
