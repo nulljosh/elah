@@ -1,24 +1,6 @@
 import AVFoundation
 import SwiftUI
 
-/// A story told over the engravings: one audio file and its captions, both built by stories/make.py.
-struct Story: Decodable {
-    struct Cue: Decodable, Hashable {
-        let start, end: Double
-        let text, plate: String
-        /// "Jonah 4:11" when the caption is scripture, word for word; nil for the dramatized telling.
-        let ref: String?
-    }
-    let title: String
-    let duration: Double
-    let cues: [Cue]
-
-    static let aroundTheFire: Story? = Bundle.main.url(forResource: "around-the-fire", withExtension: "json")
-        .flatMap { try? Data(contentsOf: $0) }.flatMap { try? JSONDecoder().decode(Story.self, from: $0) }
-
-    func cue(at time: Double) -> Cue? { cues.last { $0.start <= time } ?? cues.first }
-}
-
 // ponytail: no lock screen controls; add MPRemoteCommandCenter if people listen with the phone locked.
 @MainActor
 final class StoryPlayer: ObservableObject {
@@ -51,7 +33,7 @@ final class StoryPlayer: ObservableObject {
     func stop() { audio?.pause() }
 }
 
-/// The engraving, the words as they are spoken, and the controls. Comes back to where you stopped.
+/// The animation, the words as they are spoken, and the controls. Comes back to where you stopped.
 struct StoryView: View {
     let story: Story
     let read: (VerseRef) -> Void
@@ -61,10 +43,10 @@ struct StoryView: View {
 
     var body: some View {
         NavigationStack {
-            TimelineView(.periodic(from: .now, by: 0.2)) { _ in
+            TimelineView(.animation(minimumInterval: 1 / 30, paused: !player.playing)) { _ in
                 let time = player.time
                 VStack(spacing: 16) {
-                    if let cue = story.cue(at: time) { scene(cue) }
+                    if let cue = story.cue(at: time) { scene(cue, time) }
                     controls(time)
                 }
                 .padding(Theme.page)
@@ -83,13 +65,13 @@ struct StoryView: View {
         #endif
     }
 
-    @ViewBuilder private func scene(_ cue: Story.Cue) -> some View {
-        if let plate = Plate.all.first(where: { $0.id == cue.plate }) {
-            PlateView(plate: plate).aspectRatio(plate.ratio, contentMode: .fit)
-                .clipShape(RoundedRectangle(cornerRadius: 16))
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .animation(.easeInOut(duration: 0.6), value: plate.id)
-        }
+    @ViewBuilder private func scene(_ cue: Story.Cue, _ time: Double) -> some View {
+        Fireside(story: story, time: time)
+            .aspectRatio(1, contentMode: .fit)   // square, so he stays large on a phone; the stage is safe to crop there
+            .clipShape(RoundedRectangle(cornerRadius: 16))
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .accessibilityElement()
+            .accessibilityLabel("Animation of Jesus telling the story")
         ScrollView {
             VStack(spacing: 8) {
                 Text(cue.text).font(.system(.title3, design: .serif)).multilineTextAlignment(.center)
@@ -141,11 +123,8 @@ struct StoryCard: View {
     let story: Story
     var body: some View {
         HStack(spacing: 12) {
-            // the first scripture's engraving: it reads better small than the crowd he opens in
-            if let plate = Plate.all.first(where: { $0.id == story.cues.first(where: { $0.ref != nil })?.plate }) {
-                PlateView(plate: plate, pixels: 640).frame(width: 72, height: 72).clipShape(RoundedRectangle(cornerRadius: 12))
-                    .accessibilityHidden(true)
-            }
+            Fireside(story: story, time: 1).frame(width: 72, height: 72).clipShape(RoundedRectangle(cornerRadius: 12))
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 4) {
                 Text("Jesus on his favourite verses").font(.headline)
                 Text("\(max(1, Int((story.duration / 60).rounded()))) min, dramatized").font(Theme.sans(13)).foregroundStyle(Theme.secondary)

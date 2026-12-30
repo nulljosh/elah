@@ -297,7 +297,7 @@ final class StoryTests: XCTestCase {
         XCTAssertEqual(story.cues.map(\.start), story.cues.map(\.start).sorted())
         var quoted: [String: [String]] = [:]
         for cue in story.cues {
-            XCTAssertTrue(Plate.all.contains { $0.id == cue.plate }, cue.plate)
+            XCTAssertTrue(Fireside.scenes.contains(cue.scene), cue.scene)
             if let ref = cue.ref { quoted[ref, default: []].append(cue.text) }
         }
         XCTAssertFalse(quoted.isEmpty)
@@ -307,6 +307,16 @@ final class StoryTests: XCTestCase {
             let last = parts.count > 1 ? try XCTUnwrap(Int(parts[1])) : first.verse
             let text = Bible.shared.verses(first.place)[(first.verse - 1)..<last].joined(separator: " ")
             XCTAssertEqual(pieces.joined(separator: " "), text, ref)
+        }
+    }
+
+    @MainActor func testEverySceneDraws() throws {
+        let story = try XCTUnwrap(Story.aroundTheFire)
+        XCTAssertFalse(story.mouth.isEmpty)
+        XCTAssertEqual(story.mouth.map { $0[0] }, story.mouth.map { $0[0] }.sorted())
+        for cue in story.cues {
+            let renderer = ImageRenderer(content: Fireside(story: story, time: cue.start + 1, captions: true).frame(width: 320, height: 180))
+            XCTAssertNotNil(renderer.cgImage, cue.scene)
         }
     }
 }
