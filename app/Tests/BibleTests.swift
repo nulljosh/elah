@@ -311,6 +311,7 @@ final class StoryTests: XCTestCase {
     }
 
     @MainActor func testEverySceneDraws() throws {
+        try skipWithoutGraphics()
         let story = try XCTUnwrap(Story.aroundTheFire)
         XCTAssertFalse(story.mouth.isEmpty)
         XCTAssertEqual(story.mouth.map { $0[0] }, story.mouth.map { $0[0] }.sorted())

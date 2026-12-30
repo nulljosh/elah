@@ -100,5 +100,6 @@ schemes:
       targets: {Bible: all, BibleTests: [test]}
     test:
       targets: [BibleTests]
-      # The Map is drawn with the graphics chip and GitHub's Intel Macs have none, so under test the app opens on Today.
-      commandLineArguments: {"-tab today": true}
+      # The Map, Today and the story are drawn with the graphics chip and GitHub's Intel Macs have none, so under test
+      # the app opens on Settings, which has no drawing.
+      commandLineArguments: {"-tab settings": true}

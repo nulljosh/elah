@@ -2,29 +2,35 @@ import XCTest
 
 /// Goes through the story the way a person would. `.github/workflows/walk.yml` records the screen while it runs.
 final class StoryWalk: XCTestCase {
+    /// This bundle carries the app's version, so What's New never covers the screen, whatever the release.
+    private static let version = Bundle(for: StoryWalk.self).infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
+
     @MainActor func testTheStoryPlaysThroughAndItsVerseOpens() {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["-pro.early", "YES", "-welcomed", "YES", "-seenVersion", "2.5.0", "-tab", "today", "-storyTime", "0"]
+        app.launchArguments = ["-pro.early", "YES", "-welcomed", "YES", "-seenVersion", Self.version, "-storyTime", "0"]
         app.launch()
+        // not -tab today: a launch flag outranks what the app saves, so opening the verse could not leave that tab
+        let today = tab("Today", app)
+        XCTAssertTrue(today.waitForExistence(timeout: 60), "the app opened")
+        press(today)
 
         let card = app.buttons.matching(NSPredicate(format: "label CONTAINS 'favourite verses'")).firstMatch
         XCTAssertTrue(card.waitForExistence(timeout: 60), "the story's card is on Today")
-        for _ in 0..<6 where !card.isHittable { app.swipeUp() }
+        for _ in 0..<6 where !card.isHittable { scrollDown(app) }
         press(card)
 
         let play = app.buttons["Play"]
         XCTAssertTrue(play.waitForExistence(timeout: 30), "the player opened")
         press(play)
         XCTAssertTrue(app.buttons["Pause"].waitForExistence(timeout: 30), "it is playing")
-        let verse = app.buttons["Leviticus 19:18 KJV"]
-        XCTAssertTrue(verse.waitForExistence(timeout: 120), "a quoted verse offers to open")
         // the whole two minutes: the button turns back to Play by itself at the end
         XCTAssertTrue(play.waitForExistence(timeout: 300), "it plays to the end")
 
         let forward = app.buttons["Forward 15 seconds"]
         press(forward)
         press(forward)
+        let verse = app.buttons["Leviticus 19:18 KJV"]   // looked for once the story stands still: playing, it is up for ten seconds
         XCTAssertTrue(verse.waitForExistence(timeout: 30), "skipping lands on the verse")
         press(verse)
         let header = app.buttons["Choose book and chapter, now Leviticus 19"]
@@ -40,7 +46,7 @@ final class StoryWalk: XCTestCase {
         #endif
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["-pro.early", "YES", "-welcomed", "YES", "-seenVersion", "2.5.0", "-tab", "bible"]
+        app.launchArguments = ["-pro.early", "YES", "-welcomed", "YES", "-seenVersion", Self.version]
         app.launch()
 
         for name in ["Home", "Search", "Listen", "Reading Settings"] {
@@ -60,7 +66,8 @@ final class StoryWalk: XCTestCase {
         let version = app.buttons.matching(NSPredicate(format: "label CONTAINS 'King James' OR value CONTAINS 'King James'")).firstMatch
         XCTAssertTrue(version.waitForExistence(timeout: 30), "the version can be changed on an iPhone")
         sleep(2)
-        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.15)).tap()   // outside the sheet or popover
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: 0.15)).tap()   // outside the sheet, and left of the iPad's popover
+        XCTAssertTrue(app.sliders["Text size"].waitForNonExistence(timeout: 10), "the Reading sheet closed")   // not the version: an iPad shows that on the toolbar too
 
         press(app.buttons["Today"].firstMatch)
         sleep(3)
@@ -80,7 +87,7 @@ final class StoryWalk: XCTestCase {
     @MainActor func testTheWalkthroughAnswersAnywhereOnItsButton() {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["-pro.early", "YES", "-welcomed", "NO", "-seenVersion", "", "-tab", "bible"]
+        app.launchArguments = ["-pro.early", "YES", "-welcomed", "NO", "-seenVersion", "", "-tab", "bible", "-jumpVerse", "0"]   // at the top, wherever another test left the reader
         app.launch()
 
         let next = app.buttons["Next"]
@@ -92,22 +99,24 @@ final class StoryWalk: XCTestCase {
         #else
         side.tap()
         #endif
-        XCTAssertTrue(app.staticTexts["Press and hold a verse"].waitForExistence(timeout: 10), "it moved to step two")
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Press and hold a verse' OR value BEGINSWITH 'Press and hold a verse'")).firstMatch.waitForExistence(timeout: 10), "it moved to step two")
     }
 
     /// Without Pro the Map offers the plans instead of drawing for touch, and Settings offers them too.
     @MainActor func testTheMapZoomsAndGoesBack() {
         let app = XCUIApplication()
-        app.launchArguments = ["-pro.early", "YES", "-welcomed", "YES", "-seenVersion", "2.8.0", "-tab", "map"]
+        app.launchArguments = ["-pro.early", "YES", "-welcomed", "YES", "-seenVersion", Self.version, "-tab", "map"]
         app.launch()
         let chart = app.descendants(matching: .any)["Cross reference map"].firstMatch
         XCTAssertTrue(chart.waitForExistence(timeout: 30))
-        chart.pinch(withScale: 4, velocity: 2)
         let whole = app.buttons["Whole Bible"]
+        #if !os(macOS)   // XCTest cannot pinch on a Mac
+        chart.pinch(withScale: 4, velocity: 2)
         XCTAssertTrue(whole.waitForExistence(timeout: 10), "a pinch zooms")
-        whole.tap()
+        press(whole)
         XCTAssertTrue(whole.waitForNonExistence(timeout: 10))
-        app.buttons["Zoom in"].tap()
+        #endif
+        press(app.buttons["Zoom in"])
         XCTAssertTrue(whole.waitForExistence(timeout: 10), "so does the button")
     }
 
@@ -117,7 +126,7 @@ final class StoryWalk: XCTestCase {
         #endif
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["-welcomed", "YES", "-seenVersion", "2.7.0", "-tab", "map", "-pro.early", "NO", "-pro.last", "NO"]
+        app.launchArguments = ["-welcomed", "YES", "-seenVersion", Self.version, "-tab", "map", "-pro.early", "NO", "-pro.last", "NO"]
         app.launch()
         XCTAssertTrue(app.buttons["Get Elah Pro"].waitForExistence(timeout: 60), "the Map is locked")
         sleep(3)
@@ -125,6 +134,34 @@ final class StoryWalk: XCTestCase {
         XCTAssertTrue(app.buttons["Restore Purchases"].waitForExistence(timeout: 30), "Settings can restore")
         sleep(3)
     }
+
+    /// A tab is a button on iPhone and iPad and a radio button in a Mac's toolbar.
+    @MainActor private func tab(_ name: String, _ app: XCUIApplication) -> XCUIElement {
+        #if os(macOS)
+        app.radioButtons[name].firstMatch
+        #else
+        app.buttons[name].firstMatch
+        #endif
+    }
+
+    @MainActor private func scrollDown(_ app: XCUIApplication) {
+        #if os(macOS)
+        app.scrollViews.firstMatch.scroll(byDeltaX: 0, deltaY: -400)
+        #else
+        app.swipeUp()
+        #endif
+    }
+
+    /// What was on screen when a check failed, for the log.
+    override func record(_ issue: XCTIssue) {
+        if !describing {   // reading the screen can fail too
+            describing = true
+            MainActor.assumeIsolated { print(XCUIApplication().debugDescription) }
+            describing = false
+        }
+        super.record(issue)   // last: this can end the test
+    }
+    private var describing = false
 
     @MainActor private func press(_ element: XCUIElement) {
         #if os(macOS)
