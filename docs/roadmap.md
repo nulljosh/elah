@@ -110,23 +110,12 @@ The KJV is public domain and is the only version. The NIV would need a licence f
 Ideas it does not have, none started: a home you choose and one button back to it, passage links that carry the version, no account at all.
 
 ## 2.5.0 (2026-12-30)
-- [x] Around the fire: an animated, lip-synced story on Today, with its own sound and a video builder.
-- [ ] Submit both platforms once `week_gate.py` allows it.
-- [x] Web: the story on the landing page, Listen and witnesses in the reader, every feature listed.
-- [x] Web reader has the Map, Today and plans, Saved, highlights, bookmarks, notes, share cards and reading settings.
-- [x] Three tabs on web and app: Map, Today, Bible. Search is a button on the Bible, Saved lives on Today.
-- [x] New Today screen (navy verse of the day) and a navy Map, in the app and on the web.
-- [x] Landing page rebuilt: three menu items, the app running in a window, fresh pictures, a footer that looks verses up.
 - [ ] A match-cut trailer for the landing page.
 - [ ] Retake the App Store screenshots with three tabs (the Shots workflow).
 
 ## To 3.0 (Joshua, 2026-12-30)
-- [x] 2.6.0: Bible is the first tab and the one the app opens on, then Today, then Map; a verse's cross references drawn as arcs over them, app and web; every filled button answers across its whole shape (Next in the walkthrough did not).
-- [x] 2.7.0: Settings tab and Elah Pro; the Map fills the screen (2.6.0).
 - [ ] Elah Pro on App Store Connect: the two plans, review screenshot, and a buy test (a StoreKit test or a TestFlight purchase).
-- [x] 2.8.0: Map filters (one book, Old or New Testament, strongest only); zoom by pinch or button.
 - [ ] 2.9.0: Stories, the great narratives as trails through their chapters, each led by its engraving.
-- [x] 3.0.0: Today opens on an engraving and the day's arcs; the Map fills the screen on the web too.
 - [ ] After 3.0: a Mobbin pass and the commercial.
 - [ ] Before submitting Pro: Apple can refuse a subscription on features that never change (3.1.2). Chapter videos added over time would answer that.
 
