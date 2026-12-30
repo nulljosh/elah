@@ -1,4 +1,8 @@
-# Elah handoff (2026-12-30)
+# Elah loop handoff (2026-12-30, early morning)
+
+## What the loop is
+
+Build `docs/roadmap.md` one version at a time. It reached 3.0.0 and is stopped.
 
 ## Where things stand
 
@@ -8,7 +12,7 @@
 - The web stays free: it has no accounts to sell to. `./deploy.sh` ships it; a push deploys nothing.
 - ASC record 6829146794. App Privacy is Data Not Collected.
 
-## Next
+## Next, in order
 
 1. Watch the review. A likely rejection is 3.1.2 (a subscription on features that never change): chapter videos added over time would answer it.
 2. Try a purchase in TestFlight. Check the plans screen names the 3-day trial (it did not yet on the Mac on submission day).
@@ -40,3 +44,9 @@ asc builds upload --app 6829146794 --pkg ../.asc/artifacts/Elah.pkg --version <t
 - Map zoom: from chapter arcs (`arcs.json`) down to verse arcs inside a range (`xrefs.json`), coloured by `arcReach`.
 - Witnesses, one source per round, in `witnesses.json`: Mara bar Serapion, Lucian (Peregrinus 11 to 13), Sanhedrin 43a (disputed), 1 Clement, Ignatius, Polycarp, Justin Martyr, Thallus, Tel Dan, Erastus, Nazareth (disputed). Grade them honestly and check every verse against `kjv.json`.
 - Font: Joshua wants one that looks like San Francisco with proportional spacing. Check the bundled Elah Sans against that before changing anything.
+
+## Restart prompt
+
+```
+/loop Elah: check the 3.0.0 review, then work through docs/LOOP-HANDOFF.md and docs/roadmap.md one version at a time. Submit nothing without a yes.
+```
