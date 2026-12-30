@@ -111,3 +111,6 @@ Ideas it does not have, none started: a home you choose and one button back to i
 
 ## Ingested 2026-10-31
 - [ ] iOS 1.3.0 was rejected and that submission is cancelled; its reason was never read. iOS 2.1.0 is WAITING_FOR_REVIEW and Mac 1.3.0 is still waiting. Read Apple's notes with `asc web review show --app 6829146794` once Apple sign-in clears the throttle, then answer with the nine answers. Nothing goes to Apple without Joshua's yes.
+
+## Ingested 2026-12-30
+- [ ] A short narrated summary for every chapter (Joshua). Not per verse (31,102 of them) and not generated footage: engraving or that chapter's arcs, captions and a voice, rendered by the app as `Around the fire` does (branch `stories`). Pilot on John, 21 chapters; 189 of 1,189 chapters have an engraving.
