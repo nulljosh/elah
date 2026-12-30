@@ -4,6 +4,9 @@ import SwiftUI
 
 @main
 struct BibleApp: App {
+    /// The Bible is the main tab: every launch opens there, whichever tab was last used. A -tab launch flag still wins.
+    init() { UserDefaults.standard.removeObject(forKey: "tab") }
+
     var body: some Scene {
         WindowGroup { RootView() }
         #if os(macOS)
@@ -13,19 +16,17 @@ struct BibleApp: App {
 }
 
 struct RootView: View {
-    @AppStorage("tab") private var tab = "map"
+    @AppStorage("tab") private var tab = "bible"
     @StateObject private var marks = Marks()
     var body: some View {
         TabView(selection: $tab) {
-            ArcMapView(open: open)
-                .tabItem { Label("Map", systemImage: "rainbow") }.tag("map")
-            TodayView { tab = "bible" }
-                .tabItem { Label("Today", systemImage: "sun.max") }.tag("today")
             ReaderView()
                 .tabItem { Label("Bible", systemImage: "book") }.tag("bible")
+            TodayView { tab = "bible" }
+                .tabItem { Label("Today", systemImage: "sun.max") }.tag("today")
+            ArcMapView(open: open)
+                .tabItem { Label("Map", systemImage: "rainbow") }.tag("map")
         }
-        // Search and Saved were tabs before 2.5.0: a phone that was left on one opens where that screen now lives.
-        .onAppear { if !["map", "today", "bible"].contains(tab) { tab = tab == "search" ? "bible" : "today" } }
         .environmentObject(marks)
         .font(Theme.sans(17))
         .tint(Theme.accent)

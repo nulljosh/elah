@@ -3,7 +3,7 @@
 ## Where things stand
 
 - Live in the store: iOS 2.2.0 and Mac 1.3.0.
-- 2.5.0 is on `main`: Around the fire, three tabs (Map, Today, Bible), a new Today, a navy Map. On a small screen the translation is picked in the Reading sheet, because Search took its place on the toolbar.
+- 2.5.0 is on `main`: Around the fire, three tabs (Bible first since 2.6.0, then Today, Map), a new Today, a navy Map. On a small screen the translation is picked in the Reading sheet, because Search took its place on the toolbar.
 - Build 202612300242 is uploaded for iPhone, iPad and Mac, and goes to the internal TestFlight group `testing`. The 2.5.0 drafts have their release notes. Nothing is submitted.
 - The web app has the same features (no daily reminder) and the new landing page is live. `./deploy.sh` ships it; a push deploys nothing.
 - ASC record 6829146794. App Privacy is Data Not Collected.

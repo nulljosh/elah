@@ -155,7 +155,7 @@ struct CrossRefSheet: View {
     @AppStorage("chapter") private var chapter = Place.home.chapter
     @AppStorage("jumpVerse") private var jump = 0
     @AppStorage("trail") private var trail = ""
-    @AppStorage("tab") private var tab = "map"
+    @AppStorage("tab") private var tab = "bible"
     @AppStorage("mapChapter") private var mapChapter = -1
     @Environment(\.dismiss) private var dismiss
     @Environment(\.colorScheme) private var scheme

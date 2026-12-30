@@ -12,7 +12,7 @@ const Tabs = (() => {
   bar.id = 'tabs';
   bar.setAttribute('role', 'navigation');
   bar.setAttribute('aria-label', 'Sections');
-  bar.innerHTML = [['map', 'Map'], ['today', 'Today'], ['bible', 'Bible']]
+  bar.innerHTML = [['bible', 'Bible'], ['today', 'Today'], ['map', 'Map']]
     .map(([id, n]) => '<button type="button" data-tab="' + id + '">' + n + '</button>').join('');
   document.querySelector('header').after(bar);
 
