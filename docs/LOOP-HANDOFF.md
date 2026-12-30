@@ -3,20 +3,21 @@
 ## Where things stand
 
 - Live in the store: iOS 2.2.0 and Mac 1.3.0.
-- 2.7.0 is on `main`: Around the fire, tabs Bible, Today, Map, Settings, a full-screen Map, arcs on cross references, and Elah Pro (see CLAUDE.md for what it locks).
-- Builds go to the internal TestFlight group `testing`. TestFlight is Apple's sandbox, so it shows the free app and buying costs nothing.
-- The store drafts are still numbered 2.5.0: rename them to the version being sent and push `metadata/version/<version>/`. Nothing is submitted.
-- The web stays free: it has no accounts to sell to.
-- The web app has the same features (no daily reminder) and the new landing page is live. `./deploy.sh` ships it; a push deploys nothing.
+- 3.0.0 (build 202612300323) went to App Review on 2026-12-30 on Joshua's yes: iPhone with both Elah Pro plans, then Mac. GitHub release v3.0.0 is out and the web is deployed. See CLAUDE.md for what Pro locks.
+- Builds also reach the internal TestFlight group `testing`. TestFlight is Apple's sandbox, so it shows the free app and buying costs nothing.
+- The web stays free: it has no accounts to sell to. `./deploy.sh` ships it; a push deploys nothing.
 - ASC record 6829146794. App Privacy is Data Not Collected.
 
-## Before submitting
+## Next
 
-1. Watch the Walk recording from GitHub (iPhone, iPad, Mac): `gh run download <id> -R nulljosh/elah`.
-2. Retake the store pictures (Shots workflow). The ones on the listing still show the old tabs.
-3. Rename both drafts, push the store text, attach the builds.
-3b. Elah Pro: both plans ready, sent with the version, a purchase tried in TestFlight.
-4. Submit only on Joshua's yes, and only when `week_gate.py` (apple-release skill) allows it.
+1. Watch the review. A likely rejection is 3.1.2 (a subscription on features that never change): chapter videos added over time would answer it.
+2. Try a purchase in TestFlight. Check the plans screen names the 3-day trial (it did not yet on the Mac on submission day).
+3. Retake the store pictures (Shots workflow). The ones on the listing are from 2.2.0.
+4. Watch the Walk recording from GitHub: `gh run download <id> -R nulljosh/elah`. The UI tests have not run on an iPhone yet.
+
+## Submitting with a subscription
+
+`asc review submit` sends the version alone and leaves the plans out. For a first subscription make one submission (`asc review submissions-create`), add the version, the subscription group version and each subscription version (`asc review items add`), then `asc review submissions-submit`. Submit only on Joshua's yes.
 
 ## Upload a build
 
