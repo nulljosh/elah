@@ -17,7 +17,7 @@ final class StoryWalk: XCTestCase {
 
         let card = app.buttons.matching(NSPredicate(format: "label CONTAINS 'favourite verses'")).firstMatch
         XCTAssertTrue(card.waitForExistence(timeout: 60), "the story's card is on Today")
-        for _ in 0..<6 where !card.isHittable { app.swipeUp() }
+        for _ in 0..<6 where !card.isHittable { scrollDown(app) }
         press(card)
 
         let play = app.buttons["Play"]
@@ -99,7 +99,7 @@ final class StoryWalk: XCTestCase {
         #else
         side.tap()
         #endif
-        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Press and hold a verse' OR value BEGINSWITH 'Press and hold a verse'")).firstMatch.waitForExistence(timeout: 10), "it moved to step two")
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Press and hold a verse' OR value BEGINSWITH 'Press and hold a verse'")).firstMatch.waitForExistence(timeout: 10), "it moved to step two")
     }
 
     /// Without Pro the Map offers the plans instead of drawing for touch, and Settings offers them too.
@@ -135,12 +135,20 @@ final class StoryWalk: XCTestCase {
         sleep(3)
     }
 
-    /// A tab is a button on iPhone and iPad and something else in a Mac's toolbar.
+    /// A tab is a button on iPhone and iPad and a radio button in a Mac's toolbar.
     @MainActor private func tab(_ name: String, _ app: XCUIApplication) -> XCUIElement {
         #if os(macOS)
-        app.windows.firstMatch.descendants(matching: .any).matching(NSPredicate(format: "label == %@ OR title == %@", name, name)).firstMatch
+        app.radioButtons[name].firstMatch
         #else
         app.buttons[name].firstMatch
+        #endif
+    }
+
+    @MainActor private func scrollDown(_ app: XCUIApplication) {
+        #if os(macOS)
+        app.scrollViews.firstMatch.scroll(byDeltaX: 0, deltaY: -400)
+        #else
+        app.swipeUp()
         #endif
     }
 

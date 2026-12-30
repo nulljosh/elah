@@ -38,8 +38,9 @@ jobs:
           id=$(xcrun simctl list devices available -j | jq -r --arg p '${{ matrix.name }}' '[.devices[][] | select(.name | test($p))] | last | .udid')
           xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b > /dev/null
           xcrun simctl io "$id" recordVideo --codec h264 --force walk-${{ matrix.device }}.mp4 & rec=$!
-          # a second try, because the first launch on a cold simulator can time out
-          (cd app && xcodebuild test-without-building -project Bible.xcodeproj -scheme Walk -destination "id=$id" -derivedDataPath dd -retry-tests-on-failure -test-iterations 2 > test.log 2>&1) || bad=1
+          walk() { (cd app && xcodebuild test-without-building -project Bible.xcodeproj -scheme Walk -destination "id=$id" -derivedDataPath dd -retry-tests-on-failure -test-iterations 2 > test.log 2>&1); }
+          # a cold simulator can time out before the first test starts: then, and only then, run it all again
+          walk || { ! grep -q "Test Case" app/test.log && walk; } || bad=1
           kill -INT $rec; wait $rec || true
           grep -E "error:|Executed [0-9]+ test|Test Case.*(passed|failed)" app/test.log | head -90
           grep -q "Test Case" app/test.log || tail -40 app/test.log   # the tests never started: say why
@@ -67,7 +68,7 @@ jobs:
         run: |
           screencapture -v -V 230 -x walk-mac.mov & rec=$!
           (cd app && xcodebuild test-without-building -project Bible.xcodeproj -scheme Walk -destination 'platform=macOS' -derivedDataPath dd CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= > test.log 2>&1) || bad=1
-          wait $rec || true
+          kill -INT $rec || true; sleep 10; kill -9 $rec || true   # the recorder can hang; it must not take the job with it
           grep -E "error:|Executed [0-9]+ test|Test Case.*(passed|failed)" app/test.log | head -90
           grep -q "Test Case" app/test.log || tail -40 app/test.log   # the tests never started: say why
           exit ${bad:-0}
