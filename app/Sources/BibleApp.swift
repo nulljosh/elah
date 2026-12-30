@@ -26,6 +26,8 @@ struct RootView: View {
                 .tabItem { Label("Today", systemImage: "sun.max") }.tag("today")
             ArcMapView(open: open)
                 .tabItem { Label("Map", systemImage: "rainbow") }.tag("map")
+            SettingsView()
+                .tabItem { Label("Settings", systemImage: "gearshape") }.tag("settings")
         }
         .environmentObject(marks)
         .font(Theme.sans(17))
@@ -90,6 +92,8 @@ struct ReaderView: View {
     @AppStorage("textSize") private var textSize = 19.0
     @AppStorage("version") private var version = Version.kjv.rawValue
     @State private var picking = false
+    @State private var plans = false
+    @ObservedObject private var pro = ProStore.shared
     @State private var reading = false
     @State private var searching = UserDefaults.standard.bool(forKey: "showSearch")
     @Environment(\.horizontalSizeClass) private var width
@@ -108,7 +112,7 @@ struct ReaderView: View {
     @LinkPalette private var linkColour
 
     private var place: Place { Place(book: book, chapter: chapter) }
-    private var current: Version { Version(rawValue: version) ?? .kjv }
+    private var current: Version { Version.reading(version, pro: pro.isPro) }
     private var text: [String] { bible.verses(place, current) }
 
     var body: some View {
@@ -120,6 +124,7 @@ struct ReaderView: View {
             #endif
             .sheet(isPresented: $picking) { BookPicker(place: place) { go($0) } }
             .sheet(isPresented: $searching) { SearchView { go($0) } }
+            .proPlans($plans)
             .onChange(of: place) { speaker.stop() }   // the Map and Today change the chapter too
             .onChange(of: version) { speaker.stop() }
             .onReceive(NotificationCenter.default.publisher(for: StoryPlayer.started)) { _ in speaker.stop() }
@@ -153,7 +158,7 @@ struct ReaderView: View {
                         let ref = VerseRef(place: place, verse: i + 1)
                         ForEach(Plate.at(place).dropFirst().filter { $0.verse == i + 1 }) { ChapterPlate(plate: $0).padding(.vertical, 12) }
                         VerseRow(number: i + 1, text: v, size: textSize, serif: serif, spacing: spacing, speaking: speaker.verse == i + 1 || flash == i + 1, marks: marks, ref: ref, cite: "\(bible.title(place)):\(i + 1) \(current.rawValue)",
-                                 link: links ? bible.reach(ref).map { linkColour($0, scheme == .dark) } : nil)
+                                 link: links && pro.isPro ? bible.reach(ref).map { linkColour($0, scheme == .dark) } : nil)
                             .id(i + 1)
                     }
                 }
@@ -258,7 +263,7 @@ struct ReaderView: View {
             // An iPhone has no room for a fourth button beside the title, so there the version is in the Reading sheet.
             if width != .compact {
                 Menu {
-                    Picker("Version", selection: $version) { ForEach(Version.allCases) { Text($0.title).tag($0.rawValue) } }
+                    VersionPicker { plans = true }
                 } label: { Text(current.rawValue).font(.subheadline.weight(.semibold)) }
                 .accessibilityLabel("Version, now \(current.title)")
             }

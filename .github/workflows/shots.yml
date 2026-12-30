@@ -33,7 +33,7 @@ jobs:
           app=$(ls -d app/dd/Build/Products/Debug/*.app | head -1); exe="$app/Contents/MacOS/$(defaults read "$PWD/$app/Contents/Info" CFBundleExecutable)"
           shoot() {  # name, then launch flags
             name=$1; shift
-            "$exe" -ApplePersistenceIgnoreState YES -welcomed YES -seenVersion 2.4.0 "$@" & pid=$!
+            "$exe" -ApplePersistenceIgnoreState YES -welcomed YES -seenVersion 2.7.0 -pro.early YES "$@" & pid=$!
             sleep 9; id=$(./window $pid); [ -n "$id" ] || echo "::error::$name has no window"
             screencapture -x -o -l "$id" "shots/mac-$name.png" || bad=1; kill $pid; wait $pid 2>/dev/null || true
           }
@@ -67,7 +67,7 @@ jobs:
           mkdir -p shots
           shoot() {  # name, then launch flags
             name=$1; shift
-            xcrun simctl launch --terminate-running-process "$id" com.nulljosh.bible -welcomed YES -seenVersion 2.4.0 "$@" > /dev/null
+            xcrun simctl launch --terminate-running-process "$id" com.nulljosh.bible -welcomed YES -seenVersion 2.7.0 -pro.early YES "$@" > /dev/null
             sleep 9; xcrun simctl io "$id" screenshot "shots/$device-$name.png" > /dev/null
           }
           for pair in "iphone:^iPhone 1[67] Pro Max$" "ipad:^iPad Pro 13"; do   # the sizes the App Store asks for

@@ -5,7 +5,7 @@ final class StoryWalk: XCTestCase {
     @MainActor func testTheStoryPlaysThroughAndItsVerseOpens() {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["-welcomed", "YES", "-seenVersion", "2.5.0", "-tab", "today", "-storyTime", "0"]
+        app.launchArguments = ["-pro.early", "YES", "-welcomed", "YES", "-seenVersion", "2.5.0", "-tab", "today", "-storyTime", "0"]
         app.launch()
 
         let card = app.buttons.matching(NSPredicate(format: "label CONTAINS 'favourite verses'")).firstMatch
@@ -40,7 +40,7 @@ final class StoryWalk: XCTestCase {
         #endif
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["-welcomed", "YES", "-seenVersion", "2.5.0", "-tab", "bible"]
+        app.launchArguments = ["-pro.early", "YES", "-welcomed", "YES", "-seenVersion", "2.5.0", "-tab", "bible"]
         app.launch()
 
         for name in ["Home", "Search", "Listen", "Reading Settings"] {
@@ -80,7 +80,7 @@ final class StoryWalk: XCTestCase {
     @MainActor func testTheWalkthroughAnswersAnywhereOnItsButton() {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["-welcomed", "NO", "-seenVersion", "", "-tab", "bible"]
+        app.launchArguments = ["-pro.early", "YES", "-welcomed", "NO", "-seenVersion", "", "-tab", "bible"]
         app.launch()
 
         let next = app.buttons["Next"]
@@ -93,6 +93,22 @@ final class StoryWalk: XCTestCase {
         side.tap()
         #endif
         XCTAssertTrue(app.staticTexts["Press and hold a verse"].waitForExistence(timeout: 10), "it moved to step two")
+    }
+
+    /// Without Pro the Map offers the plans instead of drawing for touch, and Settings offers them too.
+    @MainActor func testWithoutProTheMapOffersThePlans() throws {
+        #if os(macOS)
+        throw XCTSkip("an unsigned Mac build has no App Store receipt, so nothing is locked")
+        #endif
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-welcomed", "YES", "-seenVersion", "2.7.0", "-tab", "map", "-pro.early", "NO", "-pro.last", "NO"]
+        app.launch()
+        XCTAssertTrue(app.buttons["Get Elah Pro"].waitForExistence(timeout: 60), "the Map is locked")
+        sleep(3)
+        press(app.buttons["Settings"].firstMatch)
+        XCTAssertTrue(app.buttons["Restore Purchases"].waitForExistence(timeout: 30), "Settings can restore")
+        sleep(3)
     }
 
     @MainActor private func press(_ element: XCUIElement) {

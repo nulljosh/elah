@@ -73,6 +73,7 @@ struct VerseRow: View {
     @State private var editing = false
     @State private var sharingImage = false
     @State private var showingRefs = false
+    @State private var showingPlans = false
     @State private var draft = ""
 
     var body: some View {
@@ -110,13 +111,16 @@ struct VerseRow: View {
             }
             Button(marks.isBookmarked(ref) ? "Remove Bookmark" : "Bookmark", systemImage: marks.isBookmarked(ref) ? "bookmark.slash" : "bookmark") { marks.toggleBookmark(ref) }
             Button(marks.note(ref) == nil ? "Add Note" : "Edit Note", systemImage: marks.note(ref) == nil ? "note.text.badge.plus" : "square.and.pencil") { draft = marks.note(ref) ?? ""; editing = true }
-            Button("Cross References", systemImage: "arrow.triangle.branch") { showingRefs = true }
+            Button("Cross References", systemImage: ProStore.shared.isPro ? "arrow.triangle.branch" : "lock") {
+                if ProStore.shared.isPro { showingRefs = true } else { showingPlans = true }
+            }
             Button("Copy", systemImage: "doc.on.doc") { copy("\(text)\n\(cite)") }
             ShareLink(item: "\(text)\n\(cite)")
             Button("Share as Image", systemImage: "photo") { sharingImage = true }
         }
         .sheet(isPresented: $sharingImage) { ShareImageSheet(text: text, cite: cite) }
         .sheet(isPresented: $showingRefs) { CrossRefSheet(ref: ref, cite: cite) }
+        .proPlans($showingPlans)
         .task { if UserDefaults.standard.integer(forKey: "showRefs") == number { showingRefs = true } }
         .sheet(isPresented: $editing) {
             NavigationStack {

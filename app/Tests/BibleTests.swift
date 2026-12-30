@@ -320,3 +320,16 @@ final class StoryTests: XCTestCase {
         }
     }
 }
+
+/// The money rules: who keeps everything, and what is open without paying.
+final class ProTests: XCTestCase {
+    @MainActor func testEarlierOwnersKeepEverythingAndThreeBiblesAreFree() {
+        XCTAssertTrue(ProPlan.app.hadItBefore("202612300208"), "an earlier iPhone build")
+        XCTAssertTrue(ProPlan.app.hadItBefore("1.3.0"), "an earlier Mac version")
+        XCTAssertFalse(ProPlan.app.hadItBefore(ProPlan.app.firstBuild))
+        XCTAssertFalse(ProPlan.app.hadItBefore("2.7.0"))
+        XCTAssertEqual(Version.reading("Geneva", pro: false), .kjv)
+        XCTAssertEqual(Version.reading("Geneva", pro: true), .geneva)
+        XCTAssertEqual(Version.reading("BSB", pro: false), .bsb)
+    }
+}

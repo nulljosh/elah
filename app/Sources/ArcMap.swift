@@ -160,6 +160,8 @@ struct VerseArcs: View {
 struct ArcMapView: View {
     let open: (Place) -> Void
     @AppStorage("mapChapter") private var selected = -1   // -1 until chosen: start on the home chapter
+    @ObservedObject private var pro = ProStore.shared
+    @State private var plans = false
     private var map: ArcMap { ArcMap.shared }   // decoded the first time the Map is shown, not at launch
     private let bible = Bible.shared
 
@@ -175,8 +177,28 @@ struct ArcMapView: View {
         }
         .frame(maxWidth: 1100)
         .frame(maxWidth: .infinity)
+        .allowsHitTesting(pro.isPro)
+        .accessibilityHidden(!pro.isPro)
+        .overlay { if !pro.isPro { locked } }
         .background(Theme.iconTile.ignoresSafeArea())
         .environment(\.colorScheme, .dark)
+        .proPlans($plans)
+    }
+
+    /// Without Pro the arcs still show behind this, so it is plain what is being offered.
+    private var locked: some View {
+        VStack(spacing: 14) {
+            Text("The Map").font(Theme.sans(28, .bold, relativeTo: .title))
+            Text("Every cross reference in the Bible, drawn as one picture.").font(Theme.sans(15)).multilineTextAlignment(.center)
+            Button { plans = true } label: {
+                Text("Get Elah Pro").font(.headline).padding(.horizontal, 28).frame(height: Theme.control).contentShape(Capsule())
+            }
+            .buttonStyle(.plain).background(Theme.button, in: Capsule())
+        }
+        .foregroundStyle(.white)
+        .padding(28)
+        .background(.black.opacity(0.7), in: RoundedRectangle(cornerRadius: 28))
+        .padding(24)
     }
 
     private var chart: some View {

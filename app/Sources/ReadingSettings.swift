@@ -9,14 +9,15 @@ struct ReadingSettings: View {
     @AppStorage("plateColours") private var plateColours = PlateColours.blue
     @AppStorage("verseReminder") private var reminder = false
     @AppStorage("verseMinute") private var minute = 8 * 60
-    @AppStorage("version") private var version = Version.kjv.rawValue
+    @State private var plans = false
+    @ObservedObject private var pro = ProStore.shared
 
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
             HStack {
                 Text("Reading").font(.headline)
                 Spacer()
-                Picker("Version", selection: $version) { ForEach(Version.allCases) { Text($0.title).tag($0.rawValue) } }.labelsHidden()
+                VersionPicker { plans = true }.labelsHidden().proPlans($plans)
             }
             Text("And David put his hand in his bag, and took thence a stone.")
                 .font(.system(size: textSize, design: serif ? .serif : .default))
@@ -39,8 +40,10 @@ struct ReadingSettings: View {
                 Text("Loose").tag(0.6)
             }
             .pickerStyle(.segmented)
-            Toggle("Linked verses", isOn: $links)
-            if links { LinkColourPicker() }
+            if pro.isPro {
+                Toggle("Linked verses", isOn: $links)
+                if links { LinkColourPicker() }
+            }
             HStack {
                 Text("Engravings").accessibilityHidden(true)
                 Spacer()

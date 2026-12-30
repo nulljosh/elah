@@ -8,6 +8,8 @@ struct TodayView: View {
     @AppStorage("chapter") private var chapter = Place.home.chapter
     @State private var shareCard: (text: String, cite: String)?
     @State private var telling = false
+    @State private var plans = false
+    @ObservedObject private var pro = ProStore.shared
     @State private var showingSaved = UserDefaults.standard.bool(forKey: "showSaved")
     @EnvironmentObject private var marks: Marks
     @AppStorage("jumpVerse") private var jump = 0
@@ -48,7 +50,9 @@ struct TodayView: View {
                     }
                     if let story = Story.aroundTheFire {
                         card("Around the fire") {
-                            Button { telling = true } label: { StoryCard(story: story) }.buttonStyle(.plain)
+                            Button { if pro.isPro { telling = true } else { plans = true } } label: { StoryCard(story: story, locked: !pro.isPro) }
+                                .buttonStyle(.plain)
+                                .proPlans($plans)
                         }
                     }
                     card("Reading plan") {

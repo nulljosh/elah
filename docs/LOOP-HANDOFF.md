@@ -3,16 +3,19 @@
 ## Where things stand
 
 - Live in the store: iOS 2.2.0 and Mac 1.3.0.
-- 2.5.0 is on `main`: Around the fire, three tabs (Bible first since 2.6.0, then Today, Map), a new Today, a navy Map. On a small screen the translation is picked in the Reading sheet, because Search took its place on the toolbar.
-- Build 202612300242 is uploaded for iPhone, iPad and Mac, and goes to the internal TestFlight group `testing`. The 2.5.0 drafts have their release notes. Nothing is submitted.
+- 2.7.0 is on `main`: Around the fire, tabs Bible, Today, Map, Settings, a full-screen Map, arcs on cross references, and Elah Pro (see CLAUDE.md for what it locks).
+- Builds go to the internal TestFlight group `testing`. TestFlight is Apple's sandbox, so it shows the free app and buying costs nothing.
+- The store drafts are still numbered 2.5.0: rename them to the version being sent and push `metadata/version/<version>/`. Nothing is submitted.
+- The web stays free: it has no accounts to sell to.
 - The web app has the same features (no daily reminder) and the new landing page is live. `./deploy.sh` ships it; a push deploys nothing.
 - ASC record 6829146794. App Privacy is Data Not Collected.
 
-## Before submitting 2.5.0
+## Before submitting
 
 1. Watch the Walk recording from GitHub (iPhone, iPad, Mac): `gh run download <id> -R nulljosh/elah`.
 2. Retake the store pictures (Shots workflow). The ones on the listing still show the old tabs.
-3. Attach the builds to both drafts.
+3. Rename both drafts, push the store text, attach the builds.
+3b. Elah Pro: both plans ready, sent with the version, a purchase tried in TestFlight.
 4. Submit only on Joshua's yes, and only when `week_gate.py` (apple-release skill) allows it.
 
 ## Upload a build
@@ -25,7 +28,7 @@ cd app && asc xcode archive --project Bible.xcodeproj --scheme Bible --archive-p
   --xcodebuild-flag=-destination --xcodebuild-flag=generic/platform=macOS --xcodebuild-flag=-allowProvisioningUpdates
 asc xcode export --archive-path ../.asc/artifacts/ElahMac.xcarchive --export-options MacExportOptions.plist \
   --xcodebuild-flag=-allowProvisioningUpdates --overwrite --pkg-path ../.asc/artifacts/Elah.pkg
-asc builds upload --app 6829146794 --pkg ../.asc/artifacts/Elah.pkg --version 2.5.0 --build-number <the new number>
+asc builds upload --app 6829146794 --pkg ../.asc/artifacts/Elah.pkg --version <the version> --build-number <the new number>
 ```
 
 ## Open

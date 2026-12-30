@@ -4,14 +4,17 @@ import SwiftUI
 struct Walkthrough: View {
     let done: () -> Void
     @State private var step = 0
-    private let steps: [(icon: String, title: LocalizedStringKey, body: LocalizedStringKey)] = [
-        ("link", "Tap a coloured verse", "Gold links nearby, blue links across the Bible. Tap one to jump there."),
-        ("hand.tap", "Press and hold a verse", "Highlight it, bookmark it, add a note or share it as an image."),
-        ("rainbow", "Listen, or open the Map", "The headphones read the chapter aloud. The Map tab draws every cross reference in the Bible as arcs."),
-    ]
+    @ObservedObject private var pro = ProStore.shared
+    /// The coloured verses and the Map are Pro, so the card only points at what this reader can touch.
+    private var steps: [(icon: String, title: LocalizedStringKey, body: LocalizedStringKey)] {
+        let hold: (String, LocalizedStringKey, LocalizedStringKey) = ("hand.tap", "Press and hold a verse", "Highlight it, bookmark it, add a note or share it as an image.")
+        guard pro.isPro else { return [hold, ("headphones", "Listen to any chapter", "The headphones read it aloud and outline the verse they are on.")] }
+        return [("link", "Tap a coloured verse", "Gold links nearby, blue links across the Bible. Tap one to jump there."), hold,
+                ("rainbow", "Listen, or open the Map", "The headphones read the chapter aloud. The Map tab draws every cross reference in the Bible as arcs.")]
+    }
 
     var body: some View {
-        let s = steps[step]
+        let s = steps[min(step, steps.count - 1)]
         VStack(alignment: .leading, spacing: 14) {
             HStack {
                 HStack(spacing: 6) {
@@ -26,7 +29,7 @@ struct Walkthrough: View {
             }
             .padding(.top, -10)
             featureRow(s.icon, s.title, s.body)
-            if step == 0 { ArcKey().padding(.leading, 52) }
+            if step == 0 && pro.isPro { ArcKey().padding(.leading, 52) }
             Button {
                 if step + 1 < steps.count { withAnimation(.easeInOut(duration: 0.2)) { step += 1 } } else { done() }
             } label: {

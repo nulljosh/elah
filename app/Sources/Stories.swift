@@ -122,6 +122,7 @@ struct StoryView: View {
 /// Today's card: the story, how long it runs, and a play mark.
 struct StoryCard: View {
     let story: Story
+    var locked = false
     var body: some View {
         HStack(spacing: 12) {
             Fireside(story: story, time: 1).frame(width: 72, height: 72).clipShape(RoundedRectangle(cornerRadius: 12))
@@ -131,7 +132,8 @@ struct StoryCard: View {
                 Text("\(max(1, Int((story.duration / 60).rounded()))) min, dramatized").font(Theme.sans(13)).foregroundStyle(Theme.secondary)
             }
             Spacer(minLength: 0)
-            Image(systemName: "play.circle.fill").font(.title).foregroundStyle(Theme.accent).accessibilityHidden(true)
+            Image(systemName: locked ? "lock.circle.fill" : "play.circle.fill").font(.title).foregroundStyle(Theme.accent)
+                .accessibilityLabel("Needs Elah Pro").accessibilityHidden(!locked)
         }
         .contentShape(Rectangle())
     }
