@@ -120,8 +120,5 @@ Ideas it does not have, none started: a home you choose and one button back to i
 - [ ] A match-cut trailer for the landing page.
 - [ ] Retake the App Store screenshots with three tabs (the Shots workflow).
 
-## Ingested 2026-10-31
-- [ ] iOS 1.3.0 was rejected and that submission is cancelled; its reason was never read. iOS 2.1.0 is WAITING_FOR_REVIEW and Mac 1.3.0 is still waiting. Read Apple's notes with `asc web review show --app 6829146794` once Apple sign-in clears the throttle, then answer with the nine answers. Nothing goes to Apple without Joshua's yes.
-
 ## Ingested 2026-12-30
 - [ ] Every chapter told by its own character, animated (Joshua). The Jesus story in 2.5.0 is the test of it. Our own drawing, lip-synced and rendered by the app, not generated footage, one short telling per chapter rather than per verse (31,102 of them). Pilot on John, 21 chapters, since that character is drawn. All 1,189 would be roughly 800k characters of voice, many months of the current ElevenLabs plan.
