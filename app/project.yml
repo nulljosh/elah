@@ -11,6 +11,29 @@ settings:
   CURRENT_PROJECT_VERSION: 202612271128
   SWIFT_VERSION: "5.9"
 targets:
+  # The watch app, inside the iPhone app: the day's verse and its chapter.
+  ElahWatch:
+    type: application
+    platform: watchOS
+    deploymentTarget: "10.0"
+    sources:
+      - path: watchos
+      - path: Sources/DailyVerse.swift
+      - path: Sources/Resources/kjv.json
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_NAME: ElahWatch
+        PRODUCT_BUNDLE_IDENTIFIER: com.nulljosh.bible.watchkitapp
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Elah
+        INFOPLIST_KEY_WKCompanionAppBundleIdentifier: com.nulljosh.bible
+        INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp: YES
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        DEVELOPMENT_TEAM: QMM486NPYC
+        CODE_SIGN_STYLE: Automatic
+        SKIP_INSTALL: YES
   Bible:
     type: application
     supportedDestinations: [iOS, macOS]
@@ -42,6 +65,9 @@ targets:
         # Elah Sans ships in the bundle root; iOS lists each file, the Mac loads the folder.
         UIAppFonts: [ElahSans-Regular.ttf, ElahSans-Medium.ttf, ElahSans-Semibold.ttf, ElahSans-Bold.ttf]
         ATSApplicationFontsPath: "."
+    dependencies:
+      - target: ElahWatch
+        destinationFilters: [iOS]
   BibleTests:
     type: bundle.unit-test
     supportedDestinations: [iOS, macOS]
