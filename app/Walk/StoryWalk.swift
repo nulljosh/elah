@@ -2,10 +2,13 @@ import XCTest
 
 /// Goes through the story the way a person would. `.github/workflows/walk.yml` records the screen while it runs.
 final class StoryWalk: XCTestCase {
+    /// This bundle carries the app's version, so What's New never covers the screen, whatever the release.
+    private static let version = Bundle(for: StoryWalk.self).infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
+
     @MainActor func testTheStoryPlaysThroughAndItsVerseOpens() {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["-pro.early", "YES", "-welcomed", "YES", "-seenVersion", "2.5.0", "-tab", "today", "-storyTime", "0"]
+        app.launchArguments = ["-pro.early", "YES", "-welcomed", "YES", "-seenVersion", Self.version, "-tab", "today", "-storyTime", "0"]
         app.launch()
 
         let card = app.buttons.matching(NSPredicate(format: "label CONTAINS 'favourite verses'")).firstMatch
@@ -40,7 +43,7 @@ final class StoryWalk: XCTestCase {
         #endif
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["-pro.early", "YES", "-welcomed", "YES", "-seenVersion", "2.5.0", "-tab", "bible"]
+        app.launchArguments = ["-pro.early", "YES", "-welcomed", "YES", "-seenVersion", Self.version, "-tab", "bible"]
         app.launch()
 
         for name in ["Home", "Search", "Listen", "Reading Settings"] {
@@ -98,16 +101,18 @@ final class StoryWalk: XCTestCase {
     /// Without Pro the Map offers the plans instead of drawing for touch, and Settings offers them too.
     @MainActor func testTheMapZoomsAndGoesBack() {
         let app = XCUIApplication()
-        app.launchArguments = ["-pro.early", "YES", "-welcomed", "YES", "-seenVersion", "2.8.0", "-tab", "map"]
+        app.launchArguments = ["-pro.early", "YES", "-welcomed", "YES", "-seenVersion", Self.version, "-tab", "map"]
         app.launch()
         let chart = app.descendants(matching: .any)["Cross reference map"].firstMatch
         XCTAssertTrue(chart.waitForExistence(timeout: 30))
-        chart.pinch(withScale: 4, velocity: 2)
         let whole = app.buttons["Whole Bible"]
+        #if !os(macOS)   // XCTest cannot pinch on a Mac
+        chart.pinch(withScale: 4, velocity: 2)
         XCTAssertTrue(whole.waitForExistence(timeout: 10), "a pinch zooms")
-        whole.tap()
+        press(whole)
         XCTAssertTrue(whole.waitForNonExistence(timeout: 10))
-        app.buttons["Zoom in"].tap()
+        #endif
+        press(app.buttons["Zoom in"])
         XCTAssertTrue(whole.waitForExistence(timeout: 10), "so does the button")
     }
 
@@ -117,7 +122,7 @@ final class StoryWalk: XCTestCase {
         #endif
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["-welcomed", "YES", "-seenVersion", "2.7.0", "-tab", "map", "-pro.early", "NO", "-pro.last", "NO"]
+        app.launchArguments = ["-welcomed", "YES", "-seenVersion", Self.version, "-tab", "map", "-pro.early", "NO", "-pro.last", "NO"]
         app.launch()
         XCTAssertTrue(app.buttons["Get Elah Pro"].waitForExistence(timeout: 60), "the Map is locked")
         sleep(3)

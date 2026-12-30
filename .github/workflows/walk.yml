@@ -23,7 +23,11 @@ jobs:
           - { device: ipad, name: "^iPad Pro 13" }
     steps:
       - uses: actions/checkout@v4
-      - run: which xcodegen || brew install xcodegen
+      - name: XcodeGen, ready built (Homebrew compiles it on Intel, ten minutes)
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/xcodegen.zip" https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip
+          echo "85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"; echo "$RUNNER_TEMP/xcodegen/bin" >> "$GITHUB_PATH"
       - name: Build
         run: |
           cd app && xcodegen generate
@@ -36,7 +40,7 @@ jobs:
           xcrun simctl io "$id" recordVideo --codec h264 --force walk-${{ matrix.device }}.mp4 & rec=$!
           (cd app && xcodebuild test-without-building -project Bible.xcodeproj -scheme Walk -destination "id=$id" -derivedDataPath dd > test.log 2>&1) || bad=1
           kill -INT $rec; wait $rec || true
-          grep -E "error:|Executed [0-9]+ test|t = " app/test.log | head -90
+          grep -E "error:|Executed [0-9]+ test|Test Case.*(passed|failed)" app/test.log | head -90 || true
           exit ${bad:-0}
       - uses: actions/upload-artifact@v4
         if: always()
@@ -47,7 +51,11 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - run: which xcodegen || brew install xcodegen
+      - name: XcodeGen, ready built (Homebrew compiles it on Intel, ten minutes)
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/xcodegen.zip" https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip
+          echo "85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"; echo "$RUNNER_TEMP/xcodegen/bin" >> "$GITHUB_PATH"
       - name: Build
         run: |
           cd app && xcodegen generate
@@ -58,7 +66,7 @@ jobs:
           screencapture -v -V 230 -x walk-mac.mov & rec=$!
           (cd app && xcodebuild test-without-building -project Bible.xcodeproj -scheme Walk -destination 'platform=macOS' -derivedDataPath dd CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= > test.log 2>&1) || bad=1
           wait $rec || true
-          grep -E "error:|Executed [0-9]+ test|t = " app/test.log | head -90
+          grep -E "error:|Executed [0-9]+ test|Test Case.*(passed|failed)" app/test.log | head -90 || true
           exit ${bad:-0}
       - uses: actions/upload-artifact@v4
         if: always()
