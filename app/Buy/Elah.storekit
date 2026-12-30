@@ -1,0 +1,76 @@
+{
+  "identifier": "E1AHPR00",
+  "nonRenewingSubscriptions": [],
+  "products": [],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [
+    {
+      "id": "22782387",
+      "localizations": [],
+      "name": "Elah Pro",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "14.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "6854088132",
+          "introductoryOffer": {
+            "internalID": "68540881321",
+            "paymentMode": "free",
+            "subscriptionPeriod": "P3D"
+          },
+          "localizations": [
+            {
+              "description": "Cross references, the Map, stories, nine Bibles",
+              "displayName": "Elah Pro Yearly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.nulljosh.bible.pro.yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Elah Pro Yearly",
+          "subscriptionGroupID": "22782387",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "1.99",
+          "familyShareable": false,
+          "groupNumber": 2,
+          "internalID": "6854088114",
+          "introductoryOffer": {
+            "internalID": "68540881141",
+            "paymentMode": "free",
+            "subscriptionPeriod": "P3D"
+          },
+          "localizations": [
+            {
+              "description": "Cross references, the Map, stories, nine Bibles",
+              "displayName": "Elah Pro Monthly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.nulljosh.bible.pro.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Elah Pro Monthly",
+          "subscriptionGroupID": "22782387",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

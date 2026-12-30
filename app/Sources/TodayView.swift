@@ -7,7 +7,7 @@ struct TodayView: View {
     @AppStorage("book") private var book = Place.home.book
     @AppStorage("chapter") private var chapter = Place.home.chapter
     @State private var shareCard: (text: String, cite: String)?
-    @State private var telling = false
+    @State private var telling = UserDefaults.standard.bool(forKey: "showStory")   // QA: -showStory YES -storyTime 40
     @State private var plans = false
     @ObservedObject private var pro = ProStore.shared
     @State private var showingSaved = UserDefaults.standard.bool(forKey: "showSaved")

@@ -23,7 +23,7 @@ jobs:
             || { grep -E "error:" build.log | sort -u | head -30; tail -20 build.log; exit 1; }
       - name: Take the pictures
         run: |
-          mkdir -p shots
+          mkdir -p shots; V=$(sed -n 's/.*MARKETING_VERSION: "\(.*\)"/\1/p' app/project.yml)   # or What's New covers every picture
           cat > window.swift <<'S'
           import CoreGraphics
           let all = CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as! [[String: Any]]
@@ -33,19 +33,21 @@ jobs:
           app=$(ls -d app/dd/Build/Products/Debug/*.app | head -1); exe="$app/Contents/MacOS/$(defaults read "$PWD/$app/Contents/Info" CFBundleExecutable)"
           shoot() {  # name, then launch flags
             name=$1; shift
-            "$exe" -ApplePersistenceIgnoreState YES -welcomed YES -seenVersion 2.7.0 -pro.early YES "$@" & pid=$!
+            "$exe" -ApplePersistenceIgnoreState YES -welcomed YES -seenVersion "$V" -pro.early YES "$@" & pid=$!
             sleep 9; id=$(./window $pid); [ -n "$id" ] || echo "::error::$name has no window"
             screencapture -x -o -l "$id" "shots/mac-$name.png" || bad=1; kill $pid; wait $pid 2>/dev/null || true
           }
           shoot warm -tab today
-          shoot 01-map -tab map
-          shoot 02-creation -tab bible -book 0 -chapter 1
-          shoot 03-lions -tab bible -book 26 -chapter 6
-          shoot 04-today -tab today
-          shoot 05-sea -tab bible -book 39 -chapter 14 -jumpVerse 25
-          shoot 06-new -tab bible -book 65 -chapter 6 -seenVersion ""
+          shoot 01-map -tab map -mapChapter 499
+          shoot 02-today -tab today
+          shoot 03-refs -tab bible -book 42 -chapter 3 -jumpVerse 16 -showRefs 16
+          shoot 04-creation -tab bible -book 0 -chapter 1
+          shoot 05-story -tab today -showStory YES -storyTime 40
+          shoot 06-lions -tab bible -book 26 -chapter 6
+          shoot 07-sea -tab bible -book 39 -chapter 14 -jumpVerse 25
+          shoot 08-new -tab bible -book 65 -chapter 6 -seenVersion ""
           defaults write -g AppleInterfaceStyle Dark; killall cfprefsd || true
-          shoot 07-dark -tab bible -book 0 -chapter 11
+          shoot 09-dark -tab bible -book 0 -chapter 11
           exit ${bad:-0}
       - uses: actions/upload-artifact@v4
         if: always()
@@ -64,10 +66,10 @@ jobs:
             || { grep -E "error:" build.log | sort -u | head -30; tail -20 build.log; exit 1; }
       - name: Take the pictures
         run: |
-          mkdir -p shots
+          mkdir -p shots; V=$(sed -n 's/.*MARKETING_VERSION: "\(.*\)"/\1/p' app/project.yml)   # or What's New covers every picture
           shoot() {  # name, then launch flags
             name=$1; shift
-            xcrun simctl launch --terminate-running-process "$id" com.nulljosh.bible -welcomed YES -seenVersion 2.7.0 -pro.early YES "$@" > /dev/null
+            xcrun simctl launch --terminate-running-process "$id" com.nulljosh.bible -welcomed YES -seenVersion "$V" -pro.early YES "$@" > /dev/null
             sleep 9; xcrun simctl io "$id" screenshot "shots/$device-$name.png" > /dev/null
           }
           for pair in "iphone:^iPhone 1[67] Pro Max$" "ipad:^iPad Pro 13"; do   # the sizes the App Store asks for
@@ -78,14 +80,16 @@ jobs:
             xcrun simctl status_bar "$id" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
             xcrun simctl install "$id" app/dd/Build/Products/Debug-iphonesimulator/*.app
             shoot warm -tab today
-            shoot 01-map -tab map
-            shoot 02-creation -tab bible -book 0 -chapter 1
-            shoot 03-lions -tab bible -book 26 -chapter 6
-            shoot 04-today -tab today
-            shoot 05-sea -tab bible -book 39 -chapter 14 -jumpVerse 25
-            shoot 06-new -tab bible -book 65 -chapter 6 -seenVersion ""
+            shoot 01-map -tab map -mapChapter 499
+            shoot 02-today -tab today
+            shoot 03-refs -tab bible -book 42 -chapter 3 -jumpVerse 16 -showRefs 16
+            shoot 04-creation -tab bible -book 0 -chapter 1
+            shoot 05-story -tab today -showStory YES -storyTime 40
+            shoot 06-lions -tab bible -book 26 -chapter 6
+            shoot 07-sea -tab bible -book 39 -chapter 14 -jumpVerse 25
+            shoot 08-new -tab bible -book 65 -chapter 6 -seenVersion ""
             xcrun simctl ui "$id" appearance dark
-            shoot 07-dark -tab bible -book 0 -chapter 11
+            shoot 09-dark -tab bible -book 0 -chapter 11
             xcrun simctl shutdown "$id"
           done
       - uses: actions/upload-artifact@v4
