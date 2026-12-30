@@ -53,7 +53,22 @@ targets:
       TEST_HOST[sdk=macosx*]: "$(BUILT_PRODUCTS_DIR)/Bible.app/Contents/MacOS/Bible"
       TEST_HOST[sdk=iphone*]: "$(BUILT_PRODUCTS_DIR)/Bible.app/Bible"
       BUNDLE_LOADER: "$(TEST_HOST)"
+  # A UI test that goes through the story; only the Walk workflow runs it (its own scheme).
+  Walk:
+    type: bundle.ui-testing
+    supportedDestinations: [iOS, macOS]
+    sources: [Walk]
+    dependencies:
+      - target: Bible
+    settings:
+      GENERATE_INFOPLIST_FILE: YES
+      TEST_TARGET_NAME: Bible
 schemes:
+  Walk:
+    build:
+      targets: {Bible: all, Walk: [test]}
+    test:
+      targets: [Walk]
   Bible:
     build:
       targets: {Bible: all, BibleTests: [test]}

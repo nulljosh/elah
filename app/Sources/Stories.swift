@@ -51,6 +51,7 @@ struct StoryView: View {
                 }
                 .padding(Theme.page)
                 .onChange(of: Int(time) / 10) { saved = time }   // an hour is long: keep the place even if the app is killed
+                .onChange(of: player.playing) { if !player.playing { player.objectWillChange.send() } }   // at the end, stop redrawing
             }
             .navigationTitle(story.title)
             #if os(iOS)

@@ -1,0 +1,65 @@
+name: Walk
+# Records a path through the story on iPhone, iPad and Mac: open it from Today, play it to the end, open a verse.
+# The pictures only (a simulator records no sound). By hand, or when the walk changes.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/walk.yml", "app/Walk/**"]
+permissions:
+  contents: read
+concurrency:
+  group: walk-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  simulator:
+    runs-on: macos-26-intel
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { device: iphone, name: "^iPhone 1[67] Pro Max$" }
+          - { device: ipad, name: "^iPad Pro 13" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: which xcodegen || brew install xcodegen
+      - name: Build
+        run: |
+          cd app && xcodegen generate
+          xcodebuild build-for-testing -project Bible.xcodeproj -scheme Walk -destination 'generic/platform=iOS Simulator' -derivedDataPath dd > build.log 2>&1 \
+            || { grep -E "error:" build.log | sort -u | head -30; tail -20 build.log; exit 1; }
+      - name: Walk through the story and record it
+        run: |
+          id=$(xcrun simctl list devices available -j | jq -r --arg p '${{ matrix.name }}' '[.devices[][] | select(.name | test($p))] | last | .udid')
+          xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b > /dev/null
+          xcrun simctl io "$id" recordVideo --codec h264 --force walk-${{ matrix.device }}.mp4 & rec=$!
+          (cd app && xcodebuild test-without-building -project Bible.xcodeproj -scheme Walk -destination "id=$id" -derivedDataPath dd > test.log 2>&1) || bad=1
+          kill -INT $rec; wait $rec || true
+          grep -E "error:|Executed [0-9]+ test|t = " app/test.log | head -90
+          exit ${bad:-0}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "walk-${{ matrix.device }}", path: "walk-${{ matrix.device }}.mp4", if-no-files-found: ignore }
+
+  mac:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: which xcodegen || brew install xcodegen
+      - name: Build
+        run: |
+          cd app && xcodegen generate
+          xcodebuild build-for-testing -project Bible.xcodeproj -scheme Walk -destination 'platform=macOS' -derivedDataPath dd CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= > build.log 2>&1 \
+            || { grep -E "error:" build.log | sort -u | head -30; tail -20 build.log; exit 1; }
+      - name: Walk through the story and record it
+        run: |
+          screencapture -v -V 230 -x walk-mac.mov & rec=$!
+          (cd app && xcodebuild test-without-building -project Bible.xcodeproj -scheme Walk -destination 'platform=macOS' -derivedDataPath dd CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= > test.log 2>&1) || bad=1
+          wait $rec || true
+          grep -E "error:|Executed [0-9]+ test|t = " app/test.log | head -90
+          exit ${bad:-0}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: walk-mac, path: walk-mac.mov, if-no-files-found: ignore }
