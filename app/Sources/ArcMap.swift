@@ -92,8 +92,8 @@ private struct Layout {
     let size: CGSize, count: Int
     var pad: CGFloat { 8 }
     var step: CGFloat { (size.width - 2 * pad) / CGFloat(max(1, count)) }
-    var base: CGFloat { size.height * 0.80 }
-    var barMax: CGFloat { size.height * 0.16 }
+    var base: CGFloat { size.height - min(size.height * 0.20, 72) }   // on a full screen the arcs get the room
+    var barMax: CGFloat { min(size.height * 0.16, 60) }
     var ratio: CGFloat { base * 0.96 / max(1, (size.width - 2 * pad) / 2) }   // the widest arc just fits
     func x(_ i: Int) -> CGFloat { pad + (CGFloat(i) + 0.5) * step }
     func chapter(at x: CGFloat) -> Int { min(count - 1, max(0, Int((x - pad) / step))) }
@@ -160,39 +160,23 @@ struct VerseArcs: View {
 struct ArcMapView: View {
     let open: (Place) -> Void
     @AppStorage("mapChapter") private var selected = -1   // -1 until chosen: start on the home chapter
-    @Environment(\.colorScheme) private var scheme
     private var map: ArcMap { ArcMap.shared }   // decoded the first time the Map is shown, not at launch
     private let bible = Bible.shared
 
     private var chapter: Int { selected < 0 ? map.index(.home) : min(selected, map.count - 1) }
-    private var dark: Bool { scheme == .dark }
 
+    /// Night navy edge to edge, whatever the system's appearance: the arcs take every point of height left over by
+    /// the chosen chapter and the chapters it reaches, which sit along the bottom.
     var body: some View {
-        NavigationStack {
-            ScrollView { content }
-            .navigationTitle("Map")
+        VStack(spacing: 0) {
+            chart.frame(minHeight: 200, maxHeight: .infinity)
+            guide
+            detail.padding(.top, 16).padding(.bottom, 12)
         }
-    }
-
-    /// The page itself, outside the navigation stack so it can be rendered on its own for screenshots and QA.
-    var content: some View {
-                VStack(alignment: .leading, spacing: 0) {
-                    Text("Every arc joins two chapters that quote or echo each other. Drag along the bottom to light one up.")
-                        .font(Theme.sans(15)).foregroundStyle(Theme.secondary)
-                        .padding(.horizontal, Theme.page).padding(.top, 8)
-                    // night navy under the arcs, whatever the system's appearance: the Map looks like the icon
-                    VStack(spacing: 4) {
-                        chart.frame(height: 280)
-                        guide
-                    }
-                    .padding(.top, 16).padding(.bottom, 12)
-                    .background(Theme.iconTile, in: RoundedRectangle(cornerRadius: 28))
-                    .padding(.horizontal, 12).padding(.top, 16)
-                    detail.padding(.horizontal, Theme.page).padding(.top, 24)
-                }
-                .frame(maxWidth: 1100)
-                .frame(maxWidth: .infinity)
-                .padding(.bottom, 32)
+        .frame(maxWidth: 1100)
+        .frame(maxWidth: .infinity)
+        .background(Theme.iconTile.ignoresSafeArea())
+        .environment(\.colorScheme, .dark)
     }
 
     private var chart: some View {
@@ -216,10 +200,7 @@ struct ArcMapView: View {
             }
             .contentShape(Rectangle())
             .onTapGesture { p in selected = L.chapter(at: p.x) }
-            .simultaneousGesture(DragGesture(minimumDistance: 12).onChanged { d in
-                // sideways drags scrub the chapters, vertical ones are left to the scroll view
-                if abs(d.translation.width) > abs(d.translation.height) { selected = L.chapter(at: d.location.x) }
-            })
+            .gesture(DragGesture(minimumDistance: 4).onChanged { selected = L.chapter(at: $0.location.x) })
             .accessibilityElement()
             .accessibilityLabel("Cross reference map")
             .accessibilityValue("\(bible.title(map.place(chapter))), linked to \(map.links(chapter).count) chapters")
@@ -249,30 +230,36 @@ struct ArcMapView: View {
     private var detail: some View {
         let here = map.place(chapter), links = map.links(chapter)
         return VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: .firstTextBaseline) {
-                VStack(alignment: .leading, spacing: 4) {
+            HStack {
+                VStack(alignment: .leading, spacing: 2) {
                     Text(bible.title(here)).font(Theme.sans(28, .bold, relativeTo: .title))
-                    Text(links.isEmpty ? "No strong links" : "Linked to \(links.count) chapter\(links.count == 1 ? "" : "s")").font(Theme.sans(15)).foregroundStyle(Theme.secondary)
+                    Text(links.isEmpty ? "No strong links" : "Linked to \(links.count) chapter\(links.count == 1 ? "" : "s")").font(Theme.sans(15)).foregroundStyle(.white.opacity(0.7))
                 }
                 Spacer()
                 Button { open(here) } label: { Text("Read").font(Theme.sans(15, .semibold)).padding(.horizontal, 20).frame(height: 40).contentShape(Capsule()) }
-                    .buttonStyle(.plain).foregroundStyle(.white).background(Theme.button, in: Capsule())
+                    .buttonStyle(.plain).background(Theme.button, in: Capsule())
             }
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 8)], spacing: 8) {
-                ForEach(links, id: \.chapter) { link in
-                    let span: Int = abs(link.chapter - chapter)
-                    Button { open(map.place(link.chapter)) } label: {
-                        HStack(spacing: 8) {
-                            Circle().fill(Theme.arc(arcReach(span, of: map.count), dark: dark)).frame(width: 10, height: 10)
-                            Text(bible.title(map.place(link.chapter))).font(Theme.sans(15, .medium)).lineLimit(1)
-                            Spacer(minLength: 0)
+            .padding(.horizontal, Theme.page)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(links, id: \.chapter) { link in
+                        let span: Int = abs(link.chapter - chapter)
+                        Button { open(map.place(link.chapter)) } label: {
+                            HStack(spacing: 8) {
+                                Circle().fill(Theme.arc(arcReach(span, of: map.count), dark: true)).frame(width: 10, height: 10)
+                                Text(bible.title(map.place(link.chapter))).font(Theme.sans(15, .medium)).fixedSize()
+                            }
+                            .padding(.horizontal, 14).frame(height: 44).background(.white.opacity(0.12), in: Capsule())
                         }
-                        .padding(.horizontal, 14).frame(height: 44).background(Theme.surface, in: Capsule())
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("Open \(bible.title(map.place(link.chapter)))")
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Open \(bible.title(map.place(link.chapter)))")
                 }
+                .padding(.horizontal, Theme.page)
             }
+            .frame(height: 44)
+            .id(chapter)   // a new chapter's list starts at its strongest link
         }
+        .foregroundStyle(.white)
     }
 }
