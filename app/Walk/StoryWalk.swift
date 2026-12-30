@@ -32,6 +32,44 @@ final class StoryWalk: XCTestCase {
         sleep(3)
     }
 
+    /// Three tabs, and the two screens that stopped being tabs. The Mac was checked by hand; this is for the narrow screens,
+    /// where one more toolbar button can fold the rest away.
+    @MainActor func testSearchSavedAndTheMapAreReachable() throws {
+        #if os(macOS)
+        throw XCTSkip("the Mac's toolbar has room")
+        #endif
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-welcomed", "YES", "-seenVersion", "2.5.0", "-tab", "bible"]
+        app.launch()
+
+        for name in ["Home", "Search", "Listen", "Reading Settings"] {
+            let button = app.buttons[name].firstMatch
+            XCTAssertTrue(button.waitForExistence(timeout: 60) && button.isHittable, "\(name) is on the Bible's toolbar")
+        }
+        let title = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Choose book and chapter'")).firstMatch
+        XCTAssertTrue(title.isHittable, "the chapter's title is on the toolbar")
+        sleep(2)
+        press(app.buttons["Search"].firstMatch)
+        let done = app.buttons["Done"].firstMatch
+        XCTAssertTrue(done.waitForExistence(timeout: 30), "search opened")
+        sleep(3)
+        press(done)
+
+        press(app.buttons["Today"].firstMatch)
+        sleep(3)
+        let saved = app.buttons.matching(NSPredicate(format: "label CONTAINS 'keep it here' OR label CONTAINS 'Bookmarks, highlights'")).firstMatch
+        for _ in 0..<8 where !saved.isHittable { app.swipeUp() }
+        press(saved)
+        XCTAssertTrue(done.waitForExistence(timeout: 30), "Saved opened")
+        sleep(3)
+        press(done)
+
+        press(app.buttons["Map"].firstMatch)
+        XCTAssertTrue(app.descendants(matching: .any)["Cross reference map"].waitForExistence(timeout: 60), "the Map drew")
+        sleep(3)
+    }
+
     @MainActor private func press(_ element: XCUIElement) {
         #if os(macOS)
         element.click()
