@@ -40,7 +40,8 @@ jobs:
           xcrun simctl io "$id" recordVideo --codec h264 --force walk-${{ matrix.device }}.mp4 & rec=$!
           (cd app && xcodebuild test-without-building -project Bible.xcodeproj -scheme Walk -destination "id=$id" -derivedDataPath dd > test.log 2>&1) || bad=1
           kill -INT $rec; wait $rec || true
-          grep -E "error:|Executed [0-9]+ test|Test Case.*(passed|failed)" app/test.log | head -90 || true
+          grep -E "error:|Executed [0-9]+ test|Test Case.*(passed|failed)" app/test.log | head -90
+          grep -q "Test Case" app/test.log || tail -40 app/test.log   # the tests never started: say why
           exit ${bad:-0}
       - uses: actions/upload-artifact@v4
         if: always()
@@ -66,7 +67,8 @@ jobs:
           screencapture -v -V 230 -x walk-mac.mov & rec=$!
           (cd app && xcodebuild test-without-building -project Bible.xcodeproj -scheme Walk -destination 'platform=macOS' -derivedDataPath dd CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= > test.log 2>&1) || bad=1
           wait $rec || true
-          grep -E "error:|Executed [0-9]+ test|Test Case.*(passed|failed)" app/test.log | head -90 || true
+          grep -E "error:|Executed [0-9]+ test|Test Case.*(passed|failed)" app/test.log | head -90
+          grep -q "Test Case" app/test.log || tail -40 app/test.log   # the tests never started: say why
           exit ${bad:-0}
       - uses: actions/upload-artifact@v4
         if: always()
