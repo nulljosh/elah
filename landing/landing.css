@@ -33,7 +33,7 @@ h1 em { display: block; font-style: normal; color: var(--accent); }
 .titlebar i:nth-child(2) { background: #febc2e; }
 .titlebar i:nth-child(3) { background: #28c840; }
 .titlebar span { margin: 0 auto; padding-right: 52px; font-size: 13px; font-weight: 600; color: var(--sub); }
-.window iframe { display: block; width: 100%; height: clamp(560px, 80vh, 720px); border: 0; }
+.window iframe { display: block; width: 100%; height: clamp(600px, 90vh, 900px); border: 0; }
 
 .sec { max-width: var(--wrap); margin: 0 auto; padding: var(--sp-8) var(--page); text-align: center; }
 .sec h2 { font-size: clamp(34px, 5vw, 56px); line-height: 1.05; letter-spacing: -.03em; }
@@ -102,6 +102,6 @@ details p { padding-bottom: var(--s4); color: var(--sub); }
   .also { grid-template-columns: 1fr; gap: var(--s4); }
   dl div { grid-template-columns: 1fr; gap: 0; }
   .cols { grid-template-columns: repeat(2, 1fr); }
-  .window iframe { height: 620px; }
+  .window iframe { height: 80svh; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

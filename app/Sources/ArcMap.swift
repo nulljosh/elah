@@ -8,7 +8,7 @@ final class ArcMap {
     static let shared = ArcMap()
     let verses: [Int]
     let arcs: [Arc]
-    private let starts: [Int]
+    let starts: [Int]
     private let byChapter: [Int: [Arc]]
 
     struct Arc: Hashable { let a: Int, b: Int, weight: Int; var span: Int { b - a } }
@@ -43,7 +43,9 @@ final class ArcMap {
     }
 
     func arcs(touching i: Int) -> [Arc] { byChapter[i] ?? [] }
+
 }
+
 
 extension Theme {
     /// The arc palette, mirrors --arc-1 to --arc-5 in brand/tokens.css: ochre for neighbours to Elah blue across the Bible.
@@ -90,25 +92,31 @@ private func arcPath(_ x0: CGFloat, _ x1: CGFloat, base: CGFloat, ratio: CGFloat
 /// The geometry both layers share, so the bright arcs sit exactly on the faint ones.
 private struct Layout {
     let size: CGSize, count: Int
+    var from = 0.0, zoom = 1.0   // the first chapter in view, and how far in
     var pad: CGFloat { 8 }
-    var step: CGFloat { (size.width - 2 * pad) / CGFloat(max(1, count)) }
+    var step: CGFloat { (size.width - 2 * pad) / CGFloat(max(1, count)) * zoom }
+    var span: Double { Double(count) / zoom }
+    func sees(_ a: Int, _ b: Int) -> Bool { Double(b) >= from - 1 && Double(a) <= from + span }
     var base: CGFloat { size.height - min(size.height * 0.20, 72) }   // on a full screen the arcs get the room
     var barMax: CGFloat { min(size.height * 0.16, 60) }
     var ratio: CGFloat { base * 0.96 / max(1, (size.width - 2 * pad) / 2) }   // the widest arc just fits
-    func x(_ i: Int) -> CGFloat { pad + (CGFloat(i) + 0.5) * step }
-    func chapter(at x: CGFloat) -> Int { min(count - 1, max(0, Int((x - pad) / step))) }
+    func x(_ i: Int) -> CGFloat { pad + (CGFloat(Double(i) - from) + 0.5) * step }
+    func chapter(at x: CGFloat) -> Int { min(count - 1, max(0, Int(Double((x - pad) / step) + from))) }
 }
 
 /// Every arc, drawn once, bucketed by colour and weight so it is a few dozen strokes rather than seven thousand.
 private struct ArcField: View, Equatable {
     let dark: Bool
-    static func == (l: Self, r: Self) -> Bool { l.dark == r.dark }
+    var from = 0.0, zoom = 1.0
+    var filter = MapFilter.all
+    var book = 0..<0
+    static func == (l: Self, r: Self) -> Bool { l.dark == r.dark && l.from == r.from && l.zoom == r.zoom && l.filter == r.filter && l.book == r.book }
     var body: some View {
         Canvas { ctx, size in
-            let map = ArcMap.shared, L = Layout(size: size, count: map.count), buckets = 24, maxW = Double(map.maxWeight)
+            let map = ArcMap.shared, L = Layout(size: size, count: map.count, from: from, zoom: zoom), buckets = 24, maxW = Double(map.maxWeight)
             guard map.count > 0 else { return }
             var paths = [[Path]](repeating: [Path](repeating: Path(), count: 3), count: buckets)
-            for arc in map.arcs {
+            for arc in map.arcs where L.sees(arc.a, arc.b) && map.shows(arc, filter, book: book) {
                 let t: Double = arcReach(arc.span, of: map.count) * Double(buckets)
                 let c: Int = min(buckets - 1, Int(t))
                 let strength: Double = (Double(arc.weight) / maxW).squareRoot() * 3
@@ -127,8 +135,8 @@ private struct ArcField: View, Equatable {
             let maxV: CGFloat = CGFloat(map.verses.max() ?? 1)
             let barAlpha: Double = 0.45
             let barWidth: CGFloat = max(0.6, L.step * 0.8)
-            for (i, v) in map.verses.enumerated() {
-                let x: CGFloat = L.pad + CGFloat(i) * L.step
+            for (i, v) in map.verses.enumerated() where L.sees(i, i) {
+                let x: CGFloat = L.x(i) - L.step / 2
                 let h: CGFloat = L.barMax * CGFloat(v) / maxV
                 let colour: Color = Theme.arc(Double(i) / Double(map.count - 1), dark: dark)
                 ctx.fill(Path(CGRect(x: x, y: L.base + 2, width: barWidth, height: h)), with: GraphicsContext.Shading.color(colour.opacity(barAlpha)))
@@ -162,6 +170,11 @@ struct ArcMapView: View {
     @AppStorage("mapChapter") private var selected = -1   // -1 until chosen: start on the home chapter
     @ObservedObject private var pro = ProStore.shared
     @State private var plans = false
+    @State private var filter = MapFilter(rawValue: UserDefaults.standard.string(forKey: "mapShow") ?? "") ?? .all   // QA: -mapShow book
+    @State private var zoom = max(1, UserDefaults.standard.double(forKey: "mapZoom"))   // QA: -mapZoom 8
+    @State private var from = 0.0
+    @State private var panStart: Double?
+    @State private var pinch: (zoom: Double, under: Double)?
     private var map: ArcMap { ArcMap.shared }   // decoded the first time the Map is shown, not at launch
     private let bible = Bible.shared
 
@@ -203,12 +216,13 @@ struct ArcMapView: View {
 
     private var chart: some View {
         GeometryReader { geo in
-            let L = Layout(size: geo.size, count: map.count)
+            let L = Layout(size: geo.size, count: map.count, from: from, zoom: zoom)
+            let book = map.book(around: chapter)
             ZStack {
-                ArcField(dark: true).equatable()
+                ArcField(dark: true, from: from, zoom: zoom, filter: filter, book: filter == .book ? book : 0..<0).equatable()
                 Canvas { ctx, size in
-                    let L = Layout(size: size, count: map.count)
-                    for arc in map.arcs(touching: chapter).reversed() {
+                    let L = Layout(size: size, count: map.count, from: from, zoom: zoom)
+                    for arc in map.arcs(touching: chapter).reversed() where map.shows(arc, filter, book: book) {
                         let colour: Color = Theme.arc(arcReach(arc.span, of: map.count), dark: true)
                         let path: Path = arcPath(L.x(arc.a), L.x(arc.b), base: L.base, ratio: L.ratio)
                         ctx.stroke(path, with: GraphicsContext.Shading.color(colour), lineWidth: 1.6)
@@ -222,7 +236,22 @@ struct ArcMapView: View {
             }
             .contentShape(Rectangle())
             .onTapGesture { p in selected = L.chapter(at: p.x) }
-            .gesture(DragGesture(minimumDistance: 4).onChanged { selected = L.chapter(at: $0.location.x) })
+            // at full width a drag lights chapters one after another; zoomed in, it slides the view along
+            .gesture(DragGesture(minimumDistance: 4).onChanged { d in
+                guard pinch == nil else { return }
+                if zoom == 1 { selected = L.chapter(at: d.location.x); return }
+                let start = panStart ?? from
+                panStart = start
+                from = clamped(start - Double(d.translation.width / L.step), zoom)
+            }.onEnded { _ in panStart = nil })
+            .simultaneousGesture(MagnifyGesture().onChanged { m in
+                // the chapter under the fingers stays under them
+                let at = Double(m.startAnchor.x)
+                let start = pinch ?? (zoom, from + at * L.span)
+                pinch = start
+                zoom = min(24, max(1, start.zoom * m.magnification))
+                from = clamped(start.under - at * Double(map.count) / zoom, zoom)
+            }.onEnded { _ in pinch = nil })
             .accessibilityElement()
             .accessibilityLabel("Cross reference map")
             .accessibilityValue("\(bible.title(map.place(chapter))), linked to \(map.links(chapter).count) chapters")
@@ -230,6 +259,44 @@ struct ArcMapView: View {
                 selected = min(map.count - 1, max(0, chapter + (d == .increment ? 1 : -1)))
             }
         }
+        .clipped()
+        .overlay(alignment: .top) { controls }
+        .onAppear { if zoom > 1 { from = clamped(Double(chapter) - Double(map.count) / zoom / 2, zoom) } }
+        .onChange(of: selected) {
+            // chosen from the list or from a verse while zoomed somewhere else: bring it into view
+            let span = Double(map.count) / zoom
+            if Double(chapter) < from || Double(chapter) >= from + span { from = clamped(Double(chapter) - span / 2, zoom) }
+        }
+    }
+
+    private func clamped(_ f: Double, _ zoom: Double) -> Double { min(max(0, f), Double(map.count) - Double(map.count) / zoom) }
+
+    private var controls: some View {
+        HStack {
+            if zoom > 1 {
+                Button { zoom = 1; from = 0 } label: { pill(Label("Whole Bible", systemImage: "arrow.down.right.and.arrow.up.left")) }
+                    .buttonStyle(.plain)
+            }
+            Spacer()
+            if zoom < 24 {
+                // a mouse cannot pinch, and VoiceOver gets a way in too
+                Button {
+                    zoom = min(24, zoom * 3)
+                    from = clamped(Double(chapter) + 0.5 - Double(map.count) / zoom / 2, zoom)
+                } label: { pill(Label("Zoom in", systemImage: "plus.magnifyingglass").labelStyle(.iconOnly)) }
+                    .buttonStyle(.plain)
+            }
+            Menu {
+                Picker("Show", selection: $filter) { ForEach(MapFilter.allCases) { Text($0.title).tag($0) } }
+            } label: { pill(Label(filter.title, systemImage: "line.3.horizontal.decrease")) }
+                .menuStyle(.button).buttonStyle(.plain).fixedSize()
+        }
+        .padding(.horizontal, 12).padding(.top, 8)
+    }
+
+    private func pill(_ label: some View) -> some View {
+        label.font(Theme.sans(13, .semibold, relativeTo: .footnote)).foregroundStyle(.white)
+            .padding(.horizontal, 14).frame(height: 36).background(.white.opacity(0.14), in: Capsule()).contentShape(Capsule())
     }
 
     private struct Landmark { let book: Int; let name: String }
@@ -240,9 +307,19 @@ struct ArcMapView: View {
     private var guide: some View {
         GeometryReader { geo in
             let L = Layout(size: CGSize(width: geo.size.width, height: 1), count: map.count)
-            ForEach(Self.landmarks, id: \.book) { mark in
-                Text(mark.name).font(Theme.sans(11, .semibold, relativeTo: .caption2)).foregroundStyle(.white.opacity(0.75))
-                    .fixedSize().position(x: min(max(L.x(map.index(Place(book: mark.book, chapter: 1))), 28), geo.size.width - 18), y: 8)
+            if zoom > 1 {
+                // zoomed in, the landmarks are mostly off screen: name the two ends of what is in view
+                HStack {
+                    Text(bible.title(map.place(Int(from))))
+                    Spacer()
+                    Text(bible.title(map.place(min(map.count - 1, Int(from + Double(map.count) / zoom) - 1))))
+                }
+                .font(Theme.sans(11, .semibold, relativeTo: .caption2)).foregroundStyle(.white.opacity(0.75)).padding(.horizontal, 8)
+            } else {
+                ForEach(Self.landmarks, id: \.book) { mark in
+                    Text(mark.name).font(Theme.sans(11, .semibold, relativeTo: .caption2)).foregroundStyle(.white.opacity(0.75))
+                        .fixedSize().position(x: min(max(L.x(map.index(Place(book: mark.book, chapter: 1))), 28), geo.size.width - 18), y: 8)
+                }
             }
         }
         .frame(height: 16)
@@ -250,7 +327,9 @@ struct ArcMapView: View {
     }
 
     private var detail: some View {
-        let here = map.place(chapter), links = map.links(chapter)
+        let here = map.place(chapter), book = map.book(around: chapter)
+        let shown = Set(map.arcs(touching: chapter).filter { map.shows($0, filter, book: book) }.map { $0.a == chapter ? $0.b : $0.a })
+        let links = map.links(chapter).filter { shown.contains($0.chapter) }
         return VStack(alignment: .leading, spacing: 12) {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {

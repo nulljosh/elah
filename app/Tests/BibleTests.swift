@@ -333,3 +333,16 @@ final class ProTests: XCTestCase {
         XCTAssertEqual(Version.reading("BSB", pro: false), .bsb)
     }
 }
+
+final class MapFilterTests: XCTestCase {
+    func testEachFilterKeepsOnlyItsArcs() {
+        let map = ArcMap.shared, john = map.book(around: map.index(Place(book: 42, chapter: 3)))
+        XCTAssertEqual(john.count, 21)
+        XCTAssertEqual(map.newTestament, 929)
+        XCTAssertTrue(map.arcs.filter { map.shows($0, .old, book: john) }.allSatisfy { $0.b < 929 })
+        XCTAssertTrue(map.arcs.filter { map.shows($0, .new, book: john) }.allSatisfy { $0.a >= 929 })
+        XCTAssertTrue(map.arcs.filter { map.shows($0, .book, book: john) }.allSatisfy { john.contains($0.a) || john.contains($0.b) })
+        let strongest = map.arcs.filter { map.shows($0, .strongest, book: john) }.count
+        XCTAssertTrue((700..<1200).contains(strongest), "\(strongest)")   // ties at the cut come along
+    }
+}

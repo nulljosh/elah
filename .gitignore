@@ -10,3 +10,4 @@ build/
 landing/v/
 stories/out/
 stories/scans/
+.asc/publish/

@@ -13,6 +13,8 @@ struct TodayView: View {
     @State private var showingSaved = UserDefaults.standard.bool(forKey: "showSaved")
     @EnvironmentObject private var marks: Marks
     @AppStorage("jumpVerse") private var jump = 0
+    @AppStorage("mapChapter") private var mapChapter = -1
+    @AppStorage("tab") private var tab = ""
     @AppStorage("verseReminder") private var reminder = false
     @AppStorage("verseMinute") private var minute = 8 * 60
     private let bible = Bible.shared
@@ -90,13 +92,35 @@ struct TodayView: View {
     private func hero(_ r: VerseRef) -> some View {
         let text = bible.verses(r.place)[r.verse - 1]
         let cite = "\(bible.title(r.place)):\(r.verse) KJV"
+        // an engraving from the verse's chapter, or the nearest in its book, and the arcs from the verse
+        let day = Calendar.current.ordinality(of: .day, in: .era, for: .now) ?? 0
+        let near = Plate.all.filter { $0.book == r.place.book }.min { abs($0.chapter - r.place.chapter) < abs($1.chapter - r.place.chapter) }
+        let plate = Plate.at(r.place).first ?? near ?? (Plate.all.isEmpty ? nil : Plate.all[day % Plate.all.count])
+        let refs = bible.crossRefs(r)
         return VStack(alignment: .leading, spacing: 20) {
+            if let plate {
+                Button { book = plate.book; chapter = plate.chapter; read() } label: {
+                    VStack(alignment: .leading, spacing: 8) {
+                        PlateView(plate: plate, pixels: 900).aspectRatio(4 / 3, contentMode: .fit)
+                            .clipShape(RoundedRectangle(cornerRadius: 16))
+                        Text(plate.cite).font(.footnote).opacity(0.7)
+                    }
+                }
+                .buttonStyle(.plain)
+            }
             HStack(spacing: 10) {
                 ArcMark().frame(width: 32, height: 32).accessibilityHidden(true)
                 Text("Verse of the day").textCase(.uppercase).font(.footnote.weight(.semibold)).opacity(0.8)
             }
             Text(text).font(.system(.title2, design: .serif)).lineSpacing(4)
             Text(cite).font(.subheadline.weight(.semibold)).opacity(0.8)
+            if !refs.isEmpty {
+                Button { mapChapter = ArcMap.shared.index(r.place); tab = "map" } label: {
+                    VerseArcs(from: r.place, to: refs.map(\.place))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("See \(bible.title(r.place)) on the Map")
+            }
             HStack(spacing: 12) {
                 Button { book = r.place.book; chapter = r.place.chapter; read() } label: {
                     Text("Read \(bible.title(r.place))").font(.subheadline.weight(.semibold)).foregroundStyle(Color(hex: 0x14254f))

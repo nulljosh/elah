@@ -96,6 +96,21 @@ final class StoryWalk: XCTestCase {
     }
 
     /// Without Pro the Map offers the plans instead of drawing for touch, and Settings offers them too.
+    @MainActor func testTheMapZoomsAndGoesBack() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-pro.early", "YES", "-welcomed", "YES", "-seenVersion", "2.8.0", "-tab", "map"]
+        app.launch()
+        let chart = app.descendants(matching: .any)["Cross reference map"].firstMatch
+        XCTAssertTrue(chart.waitForExistence(timeout: 30))
+        chart.pinch(withScale: 4, velocity: 2)
+        let whole = app.buttons["Whole Bible"]
+        XCTAssertTrue(whole.waitForExistence(timeout: 10), "a pinch zooms")
+        whole.tap()
+        XCTAssertTrue(whole.waitForNonExistence(timeout: 10))
+        app.buttons["Zoom in"].tap()
+        XCTAssertTrue(whole.waitForExistence(timeout: 10), "so does the button")
+    }
+
     @MainActor func testWithoutProTheMapOffersThePlans() throws {
         #if os(macOS)
         throw XCTSkip("an unsigned Mac build has no App Store receipt, so nothing is locked")

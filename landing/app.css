@@ -52,6 +52,7 @@ main .card.hero p.ref{color:rgba(255,255,255,.8)}
 
 /* night navy under the arcs, as in the app */
 #arcs{display:block;width:100%;height:max(320px,calc(100dvh - 330px));margin-top:8px;border-radius:24px;background:linear-gradient(#14254f,#070f24);touch-action:pan-y;cursor:crosshair}
+#mapShow,#whole,#closer{font:inherit;font-size:15px;font-weight:600;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--surface);color:var(--text)}
 #at{display:block;width:100%;height:44px;padding:0;margin:0 0 8px;background:transparent;border:0;accent-color:var(--accent)}
 
 .seg{display:flex;gap:4px;padding:4px;border-radius:var(--r-pill);background:var(--surface)}
@@ -61,3 +62,18 @@ main .card.hero p.ref{color:rgba(255,255,255,.8)}
 .seg input:checked+span{background:var(--bg);color:var(--accent)}
 .seg input:focus-visible+span{box-shadow:0 0 0 4px var(--accent-ring)}
 #fs{width:100%;height:44px;padding:0;background:transparent;border:0;accent-color:var(--accent)}
+/* the Map fills the screen, edge to edge, as in the app */
+#r[data-view=map]{max-width:none;padding:8px 0 24px}
+#r[data-view=map]>h1,#r[data-view=map]>h1+.note{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#r[data-view=map]>*:not(#arcs){padding-inline:var(--page)}
+#r[data-view=map] #arcs{height:max(360px,calc(100dvh - 250px));margin-top:8px;border-radius:0}
+@media (min-width:700px){#r[data-view=map] #arcs{height:max(420px,calc(100dvh - 190px))}}
+body.demo:has(#r[data-view=map]) header{display:none}
+body.demo #r[data-view=map] #arcs{height:calc(100dvh - 112px)}
+/* Today opens on the engraving and the arcs */
+.card.hero figure{margin:0 0 16px}
+.card.hero figure span,.card.hero figure i{max-width:100%}
+.card.hero figure i{aspect-ratio:4/3!important}
+.card.hero figcaption{color:rgba(255,255,255,.7)}
+.card.hero .reach{display:block;width:100%;height:auto;margin:0 0 16px;padding:0;border:0;background:transparent}
+.card.hero .reach svg{display:block;width:100%}

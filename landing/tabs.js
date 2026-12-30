@@ -5,6 +5,7 @@ const Tabs = (() => {
   const PLANS = [['gospels', 'The Gospels in 30 days', 39, 43, 30], ['psalms', 'Psalms in 30 days', 18, 19, 30],
     ['nt', 'New Testament in 90 days', 39, 66, 90], ['year', 'The whole Bible in a year', 0, 66, 365]];
   const demo = new URLSearchParams(location.search).has('demo');   // the copy running on the landing page
+  document.body.classList.toggle('demo', demo);
   let current = 'bible', started = false, verses = [], kind = 'bookmarks';
   const daily = fetch('v/today.json').then(x => x.ok ? x.json() : []).then(x => { verses = x; }).catch(() => {});
 
@@ -48,7 +49,8 @@ const Tabs = (() => {
     let h = '<p class="date">' + now.toLocaleDateString('en', { weekday: 'long', month: 'long', day: 'numeric' }) + '</p><h1>Today</h1>';
     if (at) {
       const k = at.b + '.' + at.c + '.' + at.from, ref = cite(key(k));
-      h += box('Verse of the day', '<p class="verse">' + esc(Marks.words(k)) + '</p><p class="ref">' + ref + ' ' + v.value + '</p><div class="row">'
+      const pl = PL.filter(x => x.book === at.b).sort((x, y) => Math.abs(x.chapter - at.c) - Math.abs(y.chapter - at.c))[0] || PL[day % PL.length];
+      h += box('Verse of the day', (pl ? plate(pl, bible[pl.book].name) : '') + '<p class="verse">' + esc(Marks.words(k)) + '</p><p class="ref">' + ref + ' ' + v.value + '</p>' + reachArcs([at.b, at.c, at.from], (X[k] || []).map(key)) + '<div class="row">'
         + btn('data-go="' + ref + '"', 'Read ' + bible[at.b].name + ' ' + at.c, true) + btn('data-card="' + k + '"', 'Share') + '</div>', 'hero');
     }
     h += box('Continue reading', '<div class="row">' + btn('data-go="' + place + '"', place + ' &rarr;') + '</div>');
