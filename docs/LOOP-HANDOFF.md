@@ -8,26 +8,23 @@ Build `docs/roadmap.md` one version at a time. 3.0.0 is with App Review. The cur
 
 - Live in the store: iOS 2.2.0 and Mac 1.3.0.
 - 3.0.0 (build 202612300323, Elah Pro with two subscriptions and a 3-day trial) is waiting for App Review on iPhone and Mac. Nothing is approved yet. The GitHub release v3.0.0 is out and the web is deployed.
-- PR 47 (`elah-store-kit`) is open, not merged. It holds the purchase test (a Buy scheme, so it runs on CI only), a fix so the Mac tests stop crashing on GitHub's Intel Macs (no graphics chip), the App Store banner script (`scripts/header.swift`), the 3.1.0 store text and a new Product Hunt kit. The store name in the draft is "Elah: Illustrated Bible Map"; Joshua can veto it.
-- The purchase test (run 52753040123, job `buy`) had no result at the last check.
+- PR 47 (`elah-store-kit`) is open, not merged. Branch `elah-store-kit-next` has been pushed onto it (screenshot caption tool, Product Hunt lead image, Watch picture job). It holds the purchase test (a Buy scheme, so it runs on CI only), a fix so the Mac tests stop crashing on GitHub's Intel Macs (no graphics chip), the App Store banner script (`scripts/header.swift`), the 3.1.0 store text and a new Product Hunt kit. The store name in the draft is "Elah: Illustrated Bible Map"; Joshua can veto it.
+- The purchase test passed (run 52753040123, job `buy`): buy unlocks Pro, a restart keeps it, and expiry locks it.
 - The banner is uploaded to the App Store asset library, but Apple will not place it while 3.0.0 is waiting for review.
-- 3.1.0 build 202612300555 (iPhone, iPad and the Watch app) is built and saved at `.asc/artifacts/Elah-3.1.0.ipa`. It is not on TestFlight. The Mac 3.1.0 build is not made.
-- New store screenshots are not taken yet. The Shots job is queued.
+- 3.1.0 build 202612300555 (iPhone, iPad and the Watch app) is on TestFlight and processed VALID. It is also saved at `.asc/artifacts/Elah-3.1.0.ipa`. The Mac 3.1.0 build is not made.
+- New Tests and Shots runs (52756556264, 52756556321) are pending. No new store screenshots yet.
 - The Apple sandbox test account does not exist. Apple's server returned error 500 three times when creating it.
-- Branch `elah-store-kit-next` has later commits (screenshot caption tool, Product Hunt lead image, Watch picture job). Do not push it onto `elah-store-kit` while the purchase test runs: the push cancels the run.
 - The web stays free: it has no accounts to sell to. `./deploy.sh` ships it; a push deploys nothing.
 - ASC record 6829146794. App Privacy is Data Not Collected.
 
 ## Next, in order
 
-1. Read PR 47's `buy` job (run 52753040123). That is the purchase test.
-2. If it passed, upload the 3.1.0 build to TestFlight: `asc builds upload --app 6829146794 --ipa .asc/artifacts/Elah-3.1.0.ipa`. Then make the Mac 3.1.0 build.
-3. Once the purchase test is read, push `elah-store-kit-next` onto `elah-store-kit` (adds the Watch picture and a faster setup).
-4. Download the Shots pictures, run `swift scripts/store_shots.swift <raw> screenshots`, and look at every one.
-5. When 3.0.0 is approved: make 3.1.0, add the text, the shots and the banner. Then Product Hunt. Do not launch on Product Hunt before 3.0.0 is live.
-6. Watch the 3.0.0 review. A likely rejection is 3.1.2 (a subscription on features that never change): chapter videos added over time would answer it.
-7. Try a purchase in TestFlight. Check the plans screen names the 3-day trial.
-8. Watch the Walk recording from GitHub: `gh run download <id> -R nulljosh/elah`. The UI tests have not run on an iPhone yet.
+1. Read the Tests and Shots runs (52756556264, 52756556321). Download the Shots pictures, run `swift scripts/store_shots.swift <raw> screenshots`, and look at every one.
+2. Make the Mac 3.1.0 build (see Upload a build).
+3. When 3.0.0 is approved: make 3.1.0, add the text, the shots and the banner. Then Product Hunt. Do not launch on Product Hunt before 3.0.0 is live.
+4. Watch the 3.0.0 review. A likely rejection is 3.1.2 (a subscription on features that never change): chapter videos added over time would answer it.
+5. Check the plans screen names the 3-day trial in TestFlight.
+6. Watch the Walk recording from GitHub: `gh run download <id> -R nulljosh/elah`. The UI tests have not run on an iPhone yet.
 
 ## Submitting with a subscription
 
