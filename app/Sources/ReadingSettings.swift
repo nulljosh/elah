@@ -9,10 +9,15 @@ struct ReadingSettings: View {
     @AppStorage("plateColours") private var plateColours = PlateColours.blue
     @AppStorage("verseReminder") private var reminder = false
     @AppStorage("verseMinute") private var minute = 8 * 60
+    @AppStorage("version") private var version = Version.kjv.rawValue
 
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
-            Text("Reading").font(.headline)
+            HStack {
+                Text("Reading").font(.headline)
+                Spacer()
+                Picker("Version", selection: $version) { ForEach(Version.allCases) { Text($0.title).tag($0.rawValue) } }.labelsHidden()
+            }
             Text("And David put his hand in his bag, and took thence a stone.")
                 .font(.system(size: textSize, design: serif ? .serif : .default))
                 .lineSpacing(textSize * spacing)

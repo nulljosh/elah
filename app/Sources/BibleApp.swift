@@ -91,6 +91,7 @@ struct ReaderView: View {
     @State private var picking = false
     @State private var reading = false
     @State private var searching = UserDefaults.standard.bool(forKey: "showSearch")
+    @Environment(\.horizontalSizeClass) private var width
     @AppStorage("serif") private var serif = false
     @AppStorage("spacing") private var spacing = 0.35
     @AppStorage("links") private var links = true
@@ -119,6 +120,7 @@ struct ReaderView: View {
             .sheet(isPresented: $picking) { BookPicker(place: place) { go($0) } }
             .sheet(isPresented: $searching) { SearchView { go($0) } }
             .onChange(of: place) { speaker.stop() }   // the Map and Today change the chapter too
+            .onChange(of: version) { speaker.stop() }
             .onReceive(NotificationCenter.default.publisher(for: StoryPlayer.started)) { _ in speaker.stop() }
             .onAppear { picking = UserDefaults.standard.bool(forKey: "showBooks")}
             .task { if UserDefaults.standard.bool(forKey: "showPlayer") { speaker.preview(text, at: 12) }
@@ -252,17 +254,18 @@ struct ReaderView: View {
         }
         ToolbarItemGroup(placement: .primaryAction) {
             Button { searching = true } label: { Label("Search", systemImage: "magnifyingglass") }
-            Menu {
-                Picker("Version", selection: Binding(get: { version }, set: { speaker.stop(); version = $0 })) {
-                    ForEach(Version.allCases) { Text($0.title).tag($0.rawValue) }
-                }
-            } label: { Text(current.rawValue).font(.subheadline.weight(.semibold)) }
-            .accessibilityLabel("Version, now \(current.title)")
+            // An iPhone has no room for a fourth button beside the title, so there the version is in the Reading sheet.
+            if width != .compact {
+                Menu {
+                    Picker("Version", selection: $version) { ForEach(Version.allCases) { Text($0.title).tag($0.rawValue) } }
+                } label: { Text(current.rawValue).font(.subheadline.weight(.semibold)) }
+                .accessibilityLabel("Version, now \(current.title)")
+            }
             Button { speaker.toggle(text) } label: {
                 Label(speaker.playing ? "Pause" : "Listen", systemImage: speaker.playing ? "pause.fill" : "headphones")
             }
             Button { reading = true } label: { Label("Reading Settings", systemImage: "textformat.size") }
-                .popover(isPresented: $reading) { ReadingSettings().presentationCompactAdaptation(.sheet).presentationDetents([.height(680), .large]) }
+                .popover(isPresented: $reading) { ReadingSettings().presentationCompactAdaptation(.sheet).presentationDetents([.height(700), .large]) }
         }
     }
 

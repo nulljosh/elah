@@ -56,6 +56,12 @@ final class StoryWalk: XCTestCase {
         sleep(3)
         press(done)
 
+        press(app.buttons["Reading Settings"].firstMatch)
+        let version = app.buttons.matching(NSPredicate(format: "label CONTAINS 'King James' OR value CONTAINS 'King James'")).firstMatch
+        XCTAssertTrue(version.waitForExistence(timeout: 30), "the version can be changed on an iPhone")
+        sleep(2)
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.15)).tap()   // outside the sheet or popover
+
         press(app.buttons["Today"].firstMatch)
         sleep(3)
         let saved = app.buttons.matching(NSPredicate(format: "label CONTAINS 'keep it here' OR label CONTAINS 'Bookmarks, highlights'")).firstMatch
