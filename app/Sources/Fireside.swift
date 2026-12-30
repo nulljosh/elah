@@ -23,7 +23,7 @@ struct Story: Decodable {
 /// "Around the fire", drawn and animated in code: the same picture plays in the app and renders to the video
 /// (stories/render.swift). The stage is 1920 x 1080; a squarer frame shows its middle, so keep the action there.
 struct Fireside: View {
-    static let scenes: Set<String> = ["fire", "stranger", "well", "sea", "belly", "shore", "nineveh", "repent", "gourd", "cattle"]
+    static let scenes: Set<String> = ["fire", "stranger", "well", "sea", "belly", "shore", "nineveh", "repent", "gourd", "cattle", "home"]
     let story: Story
     let time: Double
     /// Captions, title and end card baked into the picture, for the video.
@@ -85,6 +85,7 @@ struct Fireside: View {
         case "repent": nineveh(g, t, repented: story.cue(at: t)?.ref == nil ? since : 100)
         case "gourd": gourd(g, t, since)
         case "cattle": cattle(g, t)
+        case "home": home(g, t)
         default: fireside(g, t, guest: scene == "stranger" ? since : nil)
         }
     }

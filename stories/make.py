@@ -9,6 +9,7 @@ Verses are pulled from the app's own kjv.json by reference, so they cannot be mi
 by text, voice and model: re-rendering costs no credits."""
 import base64, hashlib, json, os, re, subprocess, sys, urllib.request
 from pathlib import Path
+import ambience
 
 here = Path(__file__).resolve().parent
 root, out = here.parent, here / 'out'
@@ -111,7 +112,7 @@ def narrate():
 
 
 def master(parts, path):
-    """Joins the batches and brings them to -16 LUFS in two passes, so the level is even without pumping."""
+    """Joins the batches and brings the voice to -16 LUFS in two passes, so the level is even without pumping."""
     inputs = [x for p in parts for x in ('-i', str(p))]
     join = ''.join(f'[{i}:a]' for i in range(len(parts))) + f'concat=n={len(parts)}:v=0:a=1'
     target = 'loudnorm=I=-16:TP=-1.5:LRA=11'
@@ -121,7 +122,18 @@ def master(parts, path):
     measured = (f":measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
                 f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
     subprocess.run(['ffmpeg', '-v', 'error', '-y', *inputs, '-filter_complex', f'{join},{target}{measured}',
-                    '-ar', '44100', '-ac', '1', '-c:a', 'aac', '-b:a', '64k', str(path)], check=True)
+                    '-ar', '44100', '-ac', '1', str(path)], check=True)
+
+
+def mix(voice, bed, audio, length):
+    """The voice over its sounds: the app's file is the story alone, the video's also has the title and end cards."""
+    end = 'amix=inputs=2:normalize=0:duration={},alimiter=limit=0.89:level=0'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(voice), '-ss', str(ambience.LEAD), '-i', str(bed),
+                    '-filter_complex', '[0:a][1:a]' + end.format('first'), '-ar', '44100', '-ac', '1', '-c:a', 'aac', '-b:a', '80k', str(audio)], check=True)
+    full = out / 'mix.wav'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(voice), '-i', str(bed), '-filter_complex',
+                    f'[0:a]adelay={int(ambience.LEAD * 1000)}:all=1[v];[v][1:a]' + end.format('longest'), '-ar', '44100', '-ac', '1', str(full)], check=True)
+    return full
 
 
 def render(cues, length, audio, sheet):
@@ -137,7 +149,7 @@ def render(cues, length, audio, sheet):
     target = out / 'around-the-fire.mp4'
     draw = subprocess.Popen([str(tool), str(data)], stdout=subprocess.PIPE)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', '1920x1080', '-r', '25', '-i', '-',
-                    '-i', str(audio), '-af', 'adelay=4000:all=1,apad', '-c:v', 'libx264', '-preset', 'medium', '-crf', '23',
+                    '-i', str(audio), '-c:v', 'libx264', '-preset', 'medium', '-crf', '23',
                     '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart', str(target)],
                    stdin=draw.stdout, check=True)
     assert draw.wait() == 0, 'the renderer failed'
@@ -150,8 +162,10 @@ if __name__ == '__main__':
     assert [viseme(c) for c in 'am o'] == [4, 0, 0, 2]
     parts, cues, mouth, length = narrate()
     audio = res / 'around-the-fire.m4a'
-    master(parts, audio)
+    master(parts, out / 'voice.wav')
+    ambience.build(cues, length, out / 'ambience.wav')
+    soundtrack = mix(out / 'voice.wav', out / 'ambience.wav', audio, length)
     (res / 'around-the-fire.json').write_text(json.dumps(
         {'title': story['title'], 'duration': round(length, 3), 'cues': cues, 'mouth': mouth}, ensure_ascii=False, separators=(',', ':')) + '\n')
     print(f'{length:.1f}s, {len(cues)} captions')
-    print(render(cues, length, audio, '--sheet' in sys.argv))
+    print(render(cues, length, soundtrack, '--sheet' in sys.argv))
