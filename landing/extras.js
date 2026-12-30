@@ -35,13 +35,12 @@
     const row = document.createElement('div');
     row.className = 'ex';
     if (talk) row.innerHTML = '<button type="button" id="hear">Listen</button>';
-    if (TOLD.includes(at.b + '.' + at.c)) row.innerHTML += '<a href="/#fire">Watch the story</a>';
+    if (TOLD.includes(at.b + '.' + at.c)) row.innerHTML += '<a href="/#fire" target="_top">Watch the story</a>';
     title.closest('h1').after(row);
   }
 
   const plain = show;
   show = ref => { plain(ref); add(); };
-  if (document.getElementById('title')) add();
   addEventListener('pagehide', hush);
   r.addEventListener('click', e => {
     if (e.target.id === 'hear') {

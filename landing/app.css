@@ -1,0 +1,63 @@
+/* The web app's tabs, verse actions, saved marks, Today and Map (tabs.js, marks.js, map.js). */
+#tabs{display:flex;justify-content:center;gap:4px;width:100%;max-width:var(--measure);margin:0 auto;padding:12px var(--page) 0}
+#tabs button{flex:1;max-width:140px;height:40px;padding:0 8px;border-color:transparent;background:transparent;color:var(--text2)}
+#tabs button[aria-current]{background:var(--surface);color:var(--accent)}
+main{padding-top:var(--s5,24px)}
+#r.wide{max-width:1100px}
+
+#r p[id^=v]{font-size:var(--fs,19px);line-height:var(--lh,1.58);border-radius:6px}
+#r p[data-k]{cursor:pointer}
+#r p[data-k]:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+#r.serif p[id^=v]{font-family:var(--serif)}
+#r.plain p a.vl{color:inherit;text-decoration:none}
+#r.plain p[style] sup{color:var(--text2)}
+.hl0{background:rgba(255,216,77,.35)}
+.hl1{background:rgba(126,217,138,.35)}
+.hl2{background:rgba(127,178,255,.35)}
+.hl3{background:rgba(255,159,196,.35)}
+.mk{width:14px;height:14px;margin-left:6px;vertical-align:-1px;color:var(--accent)}
+
+.act{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#r .xr .act button{height:44px;padding:0 16px;border:1px solid var(--line);background:var(--surface);color:var(--text)}
+#r .xr .act .sw{width:44px;padding:0;border-radius:50%}
+#r .xr .act .sw0{background:#ffd84d}
+#r .xr .act .sw1{background:#7ed98a}
+#r .xr .act .sw2{background:#7fb2ff}
+#r .xr .act .sw3{background:#ff9fc4}
+#r .xr .act .sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--text)}
+.mine{display:block;flex-basis:100%;margin:4px 0 0;font-size:15px!important;line-height:22px!important;color:var(--text2)}
+dialog textarea{display:block;width:100%;margin:0 0 12px;padding:12px 16px;font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:16px;resize:vertical}
+
+.card{margin:0 0 var(--s4,16px);padding:20px;border-radius:var(--r-group);background:var(--surface)}
+main .card h2{margin:0 0 12px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--text2)}
+main .card p.verse{font-family:var(--serif);font-size:21px;line-height:32px}
+main .card p.ref{font-size:15px;font-weight:600;color:var(--accent)}
+main .date{margin:0;font-size:13px;font-weight:600;line-height:20px;text-transform:uppercase;color:var(--text2)}
+/* the verse of the day, white on the icon's navy under its arcs: the screen's one loud thing */
+main .card.hero{color:#fff;background:linear-gradient(#14254f,#070f24);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);padding:24px}
+.card.hero h2{display:flex;align-items:center;gap:10px}
+main .card.hero h2{color:rgba(255,255,255,.8)}
+.card.hero h2::before{content:"";width:32px;height:32px;background:url(mark.svg) center/contain no-repeat}
+main .card.hero p.ref{color:rgba(255,255,255,.8)}
+#r .card.hero .row button{border:0;background:rgba(255,255,255,.16);color:#fff}
+#r .card.hero .row button.go{background:#fff;color:#14254f}
+#r .card.hero .row button:hover{filter:brightness(1.1)}
+.card.hero .row button:focus-visible{box-shadow:0 0 0 3px #fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.row button{height:44px;padding:0 18px;font-size:15px}
+.card .row button.soft{background:var(--bg)}
+.kinds button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.card progress{width:100%;height:8px;accent-color:var(--accent)}
+@media(prefers-color-scheme:dark){.kinds button[aria-pressed=true]{background:#2f66d0;border-color:#2f66d0}}
+
+/* night navy under the arcs, as in the app */
+#arcs{display:block;width:100%;height:320px;margin-top:8px;border-radius:24px;background:linear-gradient(#14254f,#070f24);touch-action:pan-y;cursor:crosshair}
+#at{display:block;width:100%;height:44px;padding:0;margin:0 0 8px;background:transparent;border:0;accent-color:var(--accent)}
+
+.seg{display:flex;gap:4px;padding:4px;border-radius:var(--r-pill);background:var(--surface)}
+.seg label{flex:1;position:relative}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:block;width:auto!important;padding:10px 0;border-radius:var(--r-pill);text-align:center;font-size:15px;font-weight:600;cursor:pointer}
+.seg input:checked+span{background:var(--bg);color:var(--accent)}
+.seg input:focus-visible+span{box-shadow:0 0 0 4px var(--accent-ring)}
+#fs{width:100%;height:44px;padding:0;background:transparent;border:0;accent-color:var(--accent)}

@@ -161,8 +161,14 @@ struct ArcMapView: View {
                     Text("Every arc joins two chapters that quote or echo each other. Drag along the bottom to light one up.")
                         .font(Theme.sans(15)).foregroundStyle(Theme.secondary)
                         .padding(.horizontal, Theme.page).padding(.top, 8)
-                    chart.frame(height: 280).padding(.top, 16)
-                    guide
+                    // night navy under the arcs, whatever the system's appearance: the Map looks like the icon
+                    VStack(spacing: 4) {
+                        chart.frame(height: 280)
+                        guide
+                    }
+                    .padding(.top, 16).padding(.bottom, 12)
+                    .background(Theme.iconTile, in: RoundedRectangle(cornerRadius: 28))
+                    .padding(.horizontal, 12).padding(.top, 16)
                     detail.padding(.horizontal, Theme.page).padding(.top, 24)
                 }
                 .frame(maxWidth: 1100)
@@ -174,11 +180,11 @@ struct ArcMapView: View {
         GeometryReader { geo in
             let L = Layout(size: geo.size, count: map.count)
             ZStack {
-                ArcField(dark: dark).equatable()
+                ArcField(dark: true).equatable()
                 Canvas { ctx, size in
                     let L = Layout(size: size, count: map.count)
                     for arc in map.arcs(touching: chapter).reversed() {
-                        let colour: Color = Theme.arc(arcReach(arc.span, of: map.count), dark: dark)
+                        let colour: Color = Theme.arc(arcReach(arc.span, of: map.count), dark: true)
                         let path: Path = arcPath(L.x(arc.a), L.x(arc.b), base: L.base, ratio: L.ratio)
                         ctx.stroke(path, with: GraphicsContext.Shading.color(colour), lineWidth: 1.6)
                     }
@@ -186,7 +192,7 @@ struct ArcMapView: View {
                     var mark = Path()
                     mark.move(to: CGPoint(x: x, y: L.base - 6))
                     mark.addLine(to: CGPoint(x: x, y: size.height))
-                    ctx.stroke(mark, with: GraphicsContext.Shading.color(Color.primary), lineWidth: 1.5)
+                    ctx.stroke(mark, with: GraphicsContext.Shading.color(.white), lineWidth: 1.5)
                 }
             }
             .contentShape(Rectangle())
@@ -213,7 +219,7 @@ struct ArcMapView: View {
         GeometryReader { geo in
             let L = Layout(size: CGSize(width: geo.size.width, height: 1), count: map.count)
             ForEach(Self.landmarks, id: \.book) { mark in
-                Text(mark.name).font(Theme.sans(11, .semibold, relativeTo: .caption2)).foregroundStyle(Theme.secondary)
+                Text(mark.name).font(Theme.sans(11, .semibold, relativeTo: .caption2)).foregroundStyle(.white.opacity(0.75))
                     .fixedSize().position(x: min(max(L.x(map.index(Place(book: mark.book, chapter: 1))), 28), geo.size.width - 18), y: 8)
             }
         }

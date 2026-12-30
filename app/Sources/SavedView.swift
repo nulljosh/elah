@@ -4,6 +4,7 @@ import SwiftUI
 struct SavedView: View {
     let open: (Place) -> Void
     @EnvironmentObject private var marks: Marks
+    @Environment(\.dismiss) private var dismiss
     @AppStorage("savedKind") private var kind = "bookmarks"
     private let bible = Bible.shared
 
@@ -54,6 +55,10 @@ struct SavedView: View {
             .frame(maxWidth: 760)
             .frame(maxWidth: .infinity)
             .navigationTitle("Saved")
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Done") { dismiss() } } }
         }
+        #if os(macOS)
+        .frame(minWidth: 460, minHeight: 560)
+        #endif
     }
 }

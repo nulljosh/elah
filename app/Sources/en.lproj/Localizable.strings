@@ -1,3 +1,5 @@
 /* English is the source: every key is its own text. This file only tells the system the app speaks English,
    so a device in any language without its own .lproj falls back here. */
 "Today" = "Today";
+"Press and hold a verse to keep it here." = "Press and hold a verse to keep it here.";
+"Bookmarks, highlights and notes" = "Bookmarks, highlights and notes";

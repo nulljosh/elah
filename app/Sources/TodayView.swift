@@ -8,6 +8,8 @@ struct TodayView: View {
     @AppStorage("chapter") private var chapter = Place.home.chapter
     @State private var shareCard: (text: String, cite: String)?
     @State private var telling = false
+    @State private var showingSaved = UserDefaults.standard.bool(forKey: "showSaved")
+    @EnvironmentObject private var marks: Marks
     @AppStorage("jumpVerse") private var jump = 0
     @AppStorage("verseReminder") private var reminder = false
     @AppStorage("verseMinute") private var minute = 8 * 60
@@ -33,53 +35,39 @@ struct TodayView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 24) {
-                    Text("Today").font(Theme.sans(34, .bold, relativeTo: .largeTitle))
-                    card("Continue reading") {
-                        Button { read() } label: {
-                            HStack {
-                                Image(systemName: "book").foregroundStyle(Theme.accent)
-                                Text(bible.title(Place(book: book, chapter: chapter))).font(.headline)
-                                Spacer()
-                                Image(systemName: "chevron.right").foregroundStyle(.secondary)
-                            }
-                            .contentShape(Rectangle())
-                        }
-                        .buttonStyle(.plain)
+                VStack(alignment: .leading, spacing: 16) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(Date.now, format: .dateTime.weekday(.wide).month(.wide).day()).textCase(.uppercase)
+                            .font(.footnote.weight(.semibold)).foregroundStyle(Theme.secondary)
+                        Text("Today").font(Theme.sans(34, .bold, relativeTo: .largeTitle))
                     }
-                    if let r = bible.ref(Self.ofTheDay()) {
-                        let text = bible.verses(r.place)[r.verse - 1]
-                        let cite = "\(bible.title(r.place)):\(r.verse) KJV"
-                        card("Verse of the day") {
-                            VStack(alignment: .leading, spacing: 16) {
-                                Text(text).font(.system(.title3, design: .serif))
-                                Text(cite).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.accent)
-                                HStack(spacing: 12) {
-                                    Button("Read \(bible.title(r.place))") { book = r.place.book; chapter = r.place.chapter; read() }
-                                        .buttonStyle(.borderedProminent).tint(Theme.button)
-                                    Button { shareCard = (text, cite) } label: { Label("Share", systemImage: "square.and.arrow.up") }
-                                        .buttonStyle(.bordered)
-                                }
-                                .controlSize(.large)
-                            }
-                        }
+                    .padding(.bottom, 8)
+                    if let r = bible.ref(Self.ofTheDay()) { hero(r) }
+                    card("Continue reading") {
+                        row("book", Text(bible.title(Place(book: book, chapter: chapter))).font(.headline)) { read() }
                     }
                     if let story = Story.aroundTheFire {
                         card("Around the fire") {
                             Button { telling = true } label: { StoryCard(story: story) }.buttonStyle(.plain)
                         }
                     }
-                    card("Engravings") {
-                        PlateStrip { p in book = p.book; chapter = p.chapter; read() }
-                    }
                     card("Reading plan") {
                         PlanCard { p in book = p.book; chapter = p.chapter; read() }
+                    }
+                    card("Saved") {
+                        row("bookmark", Text(saved == 0 ? "Press and hold a verse to keep it here." : "Bookmarks, highlights and notes")) { showingSaved = true }
+                    }
+                    card("Engravings") {
+                        PlateStrip { p in book = p.book; chapter = p.chapter; read() }
                     }
                 }
                 .frame(maxWidth: Theme.measure, alignment: .leading)
                 .task { await DailyVerse.schedule(on: reminder, minute: minute) { reminder = $0 } }
                 .sheet(isPresented: Binding(get: { shareCard != nil }, set: { if !$0 { shareCard = nil } })) {
                     if let c = shareCard { ShareImageSheet(text: c.text, cite: c.cite) }
+                }
+                .sheet(isPresented: $showingSaved) {
+                    SavedView { p in book = p.book; chapter = p.chapter; showingSaved = false; read() }.environmentObject(marks)
                 }
                 .sheet(isPresented: $telling) {
                     if let story = Story.aroundTheFire {
@@ -90,6 +78,52 @@ struct TodayView: View {
                 .frame(maxWidth: .infinity)
             }
         }
+    }
+
+    private var saved: Int { marks.bookmarks.count + marks.highlights.count + marks.notes.count }
+
+    /// The verse of the day, white on the icon's navy under its arcs: the screen's one loud thing.
+    private func hero(_ r: VerseRef) -> some View {
+        let text = bible.verses(r.place)[r.verse - 1]
+        let cite = "\(bible.title(r.place)):\(r.verse) KJV"
+        return VStack(alignment: .leading, spacing: 20) {
+            HStack(spacing: 10) {
+                ArcMark().frame(width: 32, height: 32).accessibilityHidden(true)
+                Text("Verse of the day").textCase(.uppercase).font(.footnote.weight(.semibold)).opacity(0.8)
+            }
+            Text(text).font(.system(.title2, design: .serif)).lineSpacing(4)
+            Text(cite).font(.subheadline.weight(.semibold)).opacity(0.8)
+            HStack(spacing: 12) {
+                Button { book = r.place.book; chapter = r.place.chapter; read() } label: {
+                    Text("Read \(bible.title(r.place))").font(.subheadline.weight(.semibold)).foregroundStyle(Color(hex: 0x14254f))
+                        .padding(.horizontal, 20).frame(minHeight: 44).background(.white, in: Capsule())
+                }
+                Button { shareCard = (text, cite) } label: {
+                    Label("Share", systemImage: "square.and.arrow.up").font(.subheadline.weight(.semibold))
+                        .padding(.horizontal, 20).frame(minHeight: 44).background(.white.opacity(0.16), in: Capsule())
+                }
+            }
+            .buttonStyle(.plain)
+        }
+        .foregroundStyle(.white)
+        .padding(24)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.iconTile, in: RoundedRectangle(cornerRadius: 28))
+        .overlay(RoundedRectangle(cornerRadius: 28).stroke(.white.opacity(0.12)))
+    }
+
+    private func row(_ icon: String, _ label: Text, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 12) {
+                Image(systemName: icon).foregroundStyle(Theme.accent).accessibilityHidden(true)
+                label.multilineTextAlignment(.leading)
+                Spacer()
+                Image(systemName: "chevron.right").foregroundStyle(.secondary).accessibilityHidden(true)
+            }
+            .frame(minHeight: 32)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 
     private func card<C: View>(_ title: LocalizedStringKey, @ViewBuilder _ content: () -> C) -> some View {

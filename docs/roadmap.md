@@ -113,7 +113,12 @@ Ideas it does not have, none started: a home you choose and one button back to i
 - [x] Around the fire: an animated, lip-synced story on Today, with its own sound and a video builder.
 - [ ] Submit both platforms once `week_gate.py` allows it.
 - [x] Web: the story on the landing page, Listen and witnesses in the reader, every feature listed.
-- [ ] Web reader still lacks the Map, Today and plans, highlights, bookmarks and notes.
+- [x] Web reader has the Map, Today and plans, Saved, highlights, bookmarks, notes, share cards and reading settings.
+- [x] Three tabs on web and app: Map, Today, Bible. Search is a button on the Bible, Saved lives on Today.
+- [x] New Today screen (navy verse of the day) and a navy Map, in the app and on the web.
+- [x] Landing page rebuilt: three menu items, the app running in a window, fresh pictures, a footer that looks verses up.
+- [ ] A match-cut trailer for the landing page.
+- [ ] Retake the App Store screenshots with three tabs (the Shots workflow).
 
 ## Ingested 2026-10-31
 - [ ] iOS 1.3.0 was rejected and that submission is cancelled; its reason was never read. iOS 2.1.0 is WAITING_FOR_REVIEW and Mac 1.3.0 is still waiting. Read Apple's notes with `asc web review show --app 6829146794` once Apple sign-in clears the throttle, then answer with the nine answers. Nothing goes to Apple without Joshua's yes.

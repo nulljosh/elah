@@ -23,11 +23,9 @@ struct RootView: View {
                 .tabItem { Label("Today", systemImage: "sun.max") }.tag("today")
             ReaderView()
                 .tabItem { Label("Bible", systemImage: "book") }.tag("bible")
-            SearchView(inTab: true, open: open)
-                .tabItem { Label("Search", systemImage: "magnifyingglass") }.tag("search")
-            SavedView(open: open)
-                .tabItem { Label("Saved", systemImage: "bookmark") }.tag("saved")
         }
+        // Search and Saved were tabs before 2.5.0: a phone that was left on one opens where that screen now lives.
+        .onAppear { if !["map", "today", "bible"].contains(tab) { tab = tab == "search" ? "bible" : "today" } }
         .environmentObject(marks)
         .font(Theme.sans(17))
         .tint(Theme.accent)
@@ -45,7 +43,7 @@ struct RootView: View {
     @AppStorage("seenVersion") private var seen = ""
     static let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
 
-    /// Map, Search and Saved open a chapter the same way: set it, then show the Bible tab. The reader stops listening on the change.
+    /// The Map opens a chapter by setting it, then showing the Bible tab. The reader stops listening on the change.
     private func open(_ p: Place) {
         UserDefaults.standard.set(p.book, forKey: "book"); UserDefaults.standard.set(p.chapter, forKey: "chapter"); tab = "bible"
     }
@@ -92,6 +90,7 @@ struct ReaderView: View {
     @AppStorage("version") private var version = Version.kjv.rawValue
     @State private var picking = false
     @State private var reading = false
+    @State private var searching = UserDefaults.standard.bool(forKey: "showSearch")
     @AppStorage("serif") private var serif = false
     @AppStorage("spacing") private var spacing = 0.35
     @AppStorage("links") private var links = true
@@ -118,7 +117,8 @@ struct ReaderView: View {
             .navigationBarTitleDisplayMode(.inline)
             #endif
             .sheet(isPresented: $picking) { BookPicker(place: place) { go($0) } }
-            .onChange(of: place) { speaker.stop() }   // Map, Search, Saved and Today change the chapter too
+            .sheet(isPresented: $searching) { SearchView { go($0) } }
+            .onChange(of: place) { speaker.stop() }   // the Map and Today change the chapter too
             .onReceive(NotificationCenter.default.publisher(for: StoryPlayer.started)) { _ in speaker.stop() }
             .onAppear { picking = UserDefaults.standard.bool(forKey: "showBooks")}
             .task { if UserDefaults.standard.bool(forKey: "showPlayer") { speaker.preview(text, at: 12) }
@@ -251,6 +251,7 @@ struct ReaderView: View {
             .accessibilityLabel("Choose book and chapter, now \(bible.title(place))")
         }
         ToolbarItemGroup(placement: .primaryAction) {
+            Button { searching = true } label: { Label("Search", systemImage: "magnifyingglass") }
             Menu {
                 Picker("Version", selection: Binding(get: { version }, set: { speaker.stop(); version = $0 })) {
                     ForEach(Version.allCases) { Text($0.title).tag($0.rawValue) }

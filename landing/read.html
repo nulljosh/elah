@@ -85,21 +85,22 @@ main .note{font-size:15px;line-height:22px;color:var(--text2,#888)}
 </style>
 <link rel="stylesheet" href="plates.css">
 <link rel="stylesheet" href="extras.css">
+<link rel="stylesheet" href="app.css">
 </head>
 <body>
 <header>
-  <a class="brand" href="/" style="color:inherit;text-decoration:none"><img src="icon.svg?v=2" alt="">Elah</a>
+  <a class="brand" href="/" target="_top" style="color:inherit;text-decoration:none"><img src="icon.svg?v=2" alt="">Elah</a>
   <form id="f">
     <input id="q" value="1 Timothy 2:12" aria-label="Passage or words to search for" placeholder="John 3:16, or any words" autocapitalize="off" autocomplete="off">
     <select id="v" aria-label="Version"></select>
     <button class="go">Go</button>
   </form>
   <button type="button" id="home" title="Home: 1 Timothy 2:12" aria-label="Home, 1 Timothy 2:12"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></button>
-  <button type="button" id="opts" title="Colours" aria-label="Colours"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 18a9 9 0 0 1 18 0M8 18a4 4 0 0 1 8 0"/></svg></button>
+  <button type="button" id="opts" title="Reading settings" aria-label="Reading settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 18a9 9 0 0 1 18 0M8 18a4 4 0 0 1 8 0"/></svg></button>
 </header>
 <main id="r" aria-live="polite"><p>Loading the King James text...</p></main>
 <dialog id="pick" aria-labelledby="pt"><div class="dh"><h2 id="pt">Books</h2><button type="button" data-x>Done</button></div><div class="db" id="pb"></div></dialog>
-<dialog id="cols" aria-labelledby="ct"><div class="dh"><h2 id="ct">Colours</h2><button type="button" data-x>Done</button></div><div class="db">
+<dialog id="cols" aria-labelledby="ct"><div class="dh"><h2 id="ct">Reading</h2><button type="button" data-x>Done</button></div><div class="db">
   <h3>Link colours</h3>
   <p class="note" style="margin:0 0 12px">A linked verse is coloured by how far its strongest cross reference reaches, from nearby to across the Bible.</p>
   <div class="sets" id="sets"></div>
@@ -203,7 +204,7 @@ function swatches(){
   sets.innerHTML=[['arc','Elah'],...Object.entries(SETS).map(([k,x])=>[k,x[0]]),['own','My own']].map(([k,n])=>'<label><input type="radio" name="set" value="'+k+'"'+(k===on?' checked':'')+'><span>'+n+'</span><i style="background:linear-gradient(90deg,'+stops(k).map(c=>'rgb('+c+')').join(',')+')"></i></label>').join('');
   own.hidden=on!=='own';near.value=store('linkNear','#d0612f');far.value=store('linkFar','#1745a8');
 }
-const repaint=()=>{swatches();show(q.value)};
+const repaint=()=>{swatches();if((r.dataset.view||'bible')==='bible')show(q.value)};
 sets.onchange=e=>{keep('linkColours',e.target.value);repaint();sets.querySelector(':checked').focus()};
 near.oninput=()=>{keep('linkNear',near.value);repaint()};far.oninput=()=>{keep('linkFar',far.value);repaint()};
 // The engravings' colours are all in plates.css: the page only names the set.
@@ -233,8 +234,11 @@ v.onchange=use;
 const qs=new URLSearchParams(location.search);
 if(VERSIONS.some(([c])=>c===qs.get('v')))v.value=qs.get('v');
 if(qs.get('q'))q.value=qs.get('q');
-use();
 </script>
 <script src="extras.js"></script>
+<script src="marks.js"></script>
+<script src="map.js"></script>
+<script src="tabs.js"></script>
+<script>use().then(()=>Tabs.start());</script>
 </body>
 </html>

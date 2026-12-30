@@ -2,7 +2,6 @@ import SwiftUI
 
 /// Search every KJV verse on the device. Results group by book; tap one to open its chapter.
 struct SearchView: View {
-    var inTab = false
     let open: (Place) -> Void
     @Environment(\.dismiss) private var dismiss
     @State private var query = UserDefaults.standard.string(forKey: "searchQuery") ?? ""
@@ -65,7 +64,7 @@ struct SearchView: View {
             .frame(maxWidth: 760)
             .frame(maxWidth: .infinity)
             .navigationTitle("Search")
-            .toolbar { if !inTab { ToolbarItem(placement: .cancellationAction) { Button("Done") { dismiss() } } } }
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Done") { dismiss() } } }
         }
         #if os(macOS)
         .frame(minWidth: 460, minHeight: 560)

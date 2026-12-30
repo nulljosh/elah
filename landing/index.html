@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Elah. Nine Bibles, offline, on your iPhone, iPad and Mac.</title>
-<meta name="description" content="A Bible you can see: every cross reference as one map of arcs, Doré's engravings at their verses, nine Bibles offline. For iPhone, iPad and Mac. It opens on David and Goliath. Highlight, bookmark and add notes, search every verse, listen to any chapter. No account, no ads.">
+<title>Elah. Every verse leads somewhere.</title>
+<meta name="description" content="A Bible you can see: every cross reference as one map of arcs, Doré's engravings at their verses, nine Bibles offline. Free, with no account and no ads. iPhone, iPad, Mac and the web.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1012" media="(prefers-color-scheme: dark)">
@@ -14,141 +14,118 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Elah">
-<meta property="og:title" content="Elah. Nine Bibles, offline, on your iPhone, iPad and Mac.">
-<meta property="og:description" content="Opens on David and Goliath. Offline, no account, no ads.">
+<meta property="og:title" content="Elah. Every verse leads somewhere.">
+<meta property="og:description" content="Every cross reference, drawn. Nine Bibles offline. No account, no ads.">
 <meta property="og:url" content="https://elah.jaybulb.com/">
 <meta property="og:image" content="https://elah.jaybulb.com/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="tokens.css?v=3">
-<link rel="stylesheet" href="landing.css?v=5">
-<link rel="stylesheet" href="hero.css?v=5">
-<script src="landing.js?v=2" defer></script>
+<link rel="stylesheet" href="landing.css?v=6">
 </head>
 <body>
 
-<header class="nav" aria-label="Site">
-  <nav class="nav-links" aria-label="Main">
-    <a href="#features">Features</a>
-    <a href="#fire">The story</a>
-    <a href="read">Read online</a>
-  </nav>
-  <a class="nav-brand" href="#top" aria-label="Elah home"><img src="icon.svg?v=2" alt="" width="28" height="28"><span>Elah</span></a>
-  <div class="nav-end">
-    <a class="btn btn-solid" href="https://apps.apple.com/app/id6829146794">Get the app</a>
-  </div>
+<header class="nav">
+  <a class="brand" href="#top"><img src="icon.svg?v=2" alt="" width="24" height="24">Elah</a>
+  <nav aria-label="Main"><a href="#fire">Story</a><a href="#features">Features</a><a href="#faq">Questions</a></nav>
+  <a class="pill" href="https://apps.apple.com/app/id6829146794">Get the app</a>
 </header>
 
-<!-- Art, dithered to halftone by hand from Gustave Doré's Bible engravings (1866, public domain, via Wikimedia Commons):
-     David Slays Goliath, Saul Attempts to Kill David, David Shows Saul How He Spared His Life, David Mourns the Death of Absalom. -->
 <main id="top">
-<section class="hero" id="hero">
-  <div class="backdrop" aria-hidden="true" inert><div class="ground" id="board"></div></div>
-  <div class="sky" id="sky" aria-hidden="true" inert></div>
-  <div class="wrap center hero-copy">
-    <p class="label">Elah &middot; Nine Bibles, offline, on your iPhone, iPad and Mac</p>
-    <h1><a href="read">Read the Bible, anywhere.</a></h1>
-    <p class="lead">Read it, hear it, keep what matters.</p>
-    <div class="cta">
-      <a class="btn btn-solid" href="read">Read 1 Timothy 2:12</a>
-      <a class="btn btn-ghost" href="#features">See what it does</a>
-    </div>
-    <p class="readout" aria-hidden="true"><span class="ref" id="rRef">1 Sam 17:40</span><span class="said" id="rSaid"></span></p>
-    <p class="fine">Free. Works offline. No account, no ads.</p>
+<section class="hero">
+  <h1>Every verse <em>leads somewhere.</em></h1>
+  <p class="sub">Nine Bibles offline, and every cross reference drawn between them. Free, with no account and no ads.</p>
+  <p class="cta"><a class="btn" href="read">Open Elah</a><a class="btn ghost" href="https://apps.apple.com/app/id6829146794">Get the app</a></p>
+  <div class="window">
+    <div class="titlebar" aria-hidden="true"><i></i><i></i><i></i><span>Elah</span></div>
+    <iframe src="read?tab=map&amp;demo" title="Elah, running here: the map of cross references"></iframe>
   </div>
+  <p class="fine">This is Elah, running here. Drag along the chapters.</p>
 </section>
 
 <section class="sec" id="fire">
-  <div class="wrap center">
-    <p class="label reveal">New &middot; Around the fire</p>
-    <h2 class="reveal">Sit down. He has a story.</h2>
-    <p class="body reveal">Two minutes by a campfire with Jesus and the verses he loves, from his mother's knee to Jonah and the great fish. Watch it here. It comes to the app in the next update.</p>
-    <video class="fire" controls playsinline preload="none" poster="story/poster.jpg" width="1280" height="720" aria-label="Around the fire, an animated story with captions"><source src="story/around-the-fire.mp4" type="video/mp4"></video>
-    <p class="fire-refs"><span>Open the verses</span> <a href="read?q=Leviticus%2019:18">Leviticus 19:18</a> <a href="read?q=Leviticus%2019:34">Leviticus 19:34</a> <a href="read?q=Jonah%201:17">Jonah 1:17</a> <a href="read?q=Jonah%204:11">Jonah 4:11</a></p>
-    <p class="fine">A dramatized story with an AI voice. The verses are word for word from the King James.</p>
+  <h2>Sit down. He has a story.</h2>
+  <p class="sub">Two minutes by a campfire with Jesus and the verses he loves. It comes to the app in the next update.</p>
+  <video class="fire" controls playsinline preload="none" poster="story/poster.jpg" width="1280" height="720" aria-label="Around the fire, an animated story with captions"><source src="story/around-the-fire.mp4" type="video/mp4"></video>
+  <p class="verses"><a href="read?q=Leviticus%2019:18">Leviticus 19:18</a><a href="read?q=Leviticus%2019:34">Leviticus 19:34</a><a href="read?q=Jonah%201:17">Jonah 1:17</a><a href="read?q=Jonah%204:11">Jonah 4:11</a></p>
+  <p class="fine">A dramatized story with an AI voice. The verses are word for word from the King James.</p>
+</section>
+
+<section class="sec" id="features">
+  <h2>Read it. Follow it. Keep it.</h2>
+  <p class="sub">The same in the app and in your browser.</p>
+  <div class="tiles">
+      <article class="tile"><picture><source media="(prefers-color-scheme: dark)" srcset="shots/dark-links.jpg"><img src="shots/light-links.jpg" alt="John 1:5 with its cross references open" width="780" height="976" loading="lazy"></picture><h3>Follow any verse</h3><p>Each verse takes the colour of its strongest cross reference. Tap it to see where it points.</p></article>
+      <article class="tile"><picture><source media="(prefers-color-scheme: dark)" srcset="shots/dark-keep.jpg"><img src="shots/light-keep.jpg" alt="Psalm 23 with highlights, a bookmark and a note" width="780" height="976" loading="lazy"></picture><h3>Keep what matters</h3><p>Four highlight colours, bookmarks and notes. They stay on your device.</p></article>
+      <article class="tile"><picture><source media="(prefers-color-scheme: dark)" srcset="shots/dark-today.jpg"><img src="shots/light-today.jpg" alt="Today with the verse of the day" width="780" height="976" loading="lazy"></picture><h3>A little every day</h3><p>A verse each morning, and a plan: the Gospels in a month or the whole Bible in a year.</p></article>
+      <article class="tile"><picture><source media="(prefers-color-scheme: dark)" srcset="shots/dark-witness.jpg"><img src="shots/light-witness.jpg" alt="Luke 3 with a Roman historian beside the verse" width="780" height="976" loading="lazy"></picture><h3>What others wrote down</h3><p>Tacitus, Josephus and more, beside the verses they speak to.</p></article>
+      <article class="tile"><picture><source media="(prefers-color-scheme: dark)" srcset="shots/dark-dore.jpg"><img src="shots/light-dore.jpg" alt="Genesis 1 under an engraving of the creation of light" width="780" height="976" loading="lazy"></picture><h3>Dor&eacute;, at the verse he drew</h3><p>180 engravings from 1866, in 154 chapters.</p></article>
+      <article class="tile square"><img src="shots/card.jpg" alt="Psalm 23:1 as a square card" width="780" height="780" loading="lazy"><h3>Send a verse</h3><p>A square card on the navy of the icon, ready for any chat.</p></article>
+  </div>
+  <div class="also">
+      <p><strong>Hear it.</strong> Any chapter read aloud, the verse outlined as it goes.</p>
+      <p><strong>Find it.</strong> Every word of every verse. Quotes keep a phrase together.</p>
+      <p><strong>Nine Bibles.</strong> KJV, BSB, ASV, New Heart, Young's, Darby, Webster, Basic English and Geneva.</p>
+      <p><strong>Your way.</strong> Size, serif, spacing and link colours.</p>
   </div>
 </section>
 
-<section class="sec field" id="screens">
-  <div class="wrap center">
-    <div class="reveal">
-      <i class="mark" aria-hidden="true"></i>
-      <p class="label">1 Samuel 17:45</p>
-      <p class="verse">Thou comest to me with a sword, and with a spear, and with a shield: but I come to thee in the name of the LORD of hosts.</p>
-    </div>
-  </div>
-  <!-- Shots: shots/light-*.jpg and shots/dark-*.jpg. An animated GIF with the same name (.gif) beside them is used instead, see landing.js. -->
-  <div class="shots reveal">
-    <picture><source media="(prefers-color-scheme: dark)" srcset="shots/dark-bible.jpg"><img src="shots/light-bible.jpg" alt="1 Samuel 17 in the reader, with a highlight and a bookmark" width="600" height="1304" loading="lazy"></picture>
-    <picture><source media="(prefers-color-scheme: dark)" srcset="shots/dark-today.jpg"><img src="shots/light-today.jpg" alt="Today: continue reading and the verse of the day" width="600" height="1304" loading="lazy"></picture>
-    <picture><source media="(prefers-color-scheme: dark)" srcset="shots/dark-search.jpg"><img src="shots/light-search.jpg" alt="Search for smooth stones" width="600" height="1304" loading="lazy"></picture>
-    <picture><source media="(prefers-color-scheme: dark)" srcset="shots/dark-saved.jpg"><img src="shots/light-saved.jpg" alt="Saved notes" width="600" height="1304" loading="lazy"></picture>
+<section class="sec" id="get">
+  <h2>On every screen you read on.</h2>
+  <div class="plats">
+      <article><h3>iPhone</h3><p>Nine Bibles offline. Listen, highlight, write notes.</p><a href="https://apps.apple.com/app/id6829146794">App Store</a></article>
+      <article><h3>iPad</h3><p>A wide reading column in any orientation.</p><a href="https://apps.apple.com/app/id6829146794">App Store</a></article>
+      <article><h3>Mac</h3><p>The same app in a window.</p><a href="https://apps.apple.com/app/id6829146794">App Store</a></article>
+      <article><h3>Web</h3><p>Nothing to install. Open it and read.</p><a href="read">Open Elah</a></article>
   </div>
 </section>
 
-<section class="band" id="features">
-  <div class="band-head">
-    <div class="art band-art" style="--img: url(art/ammonites.png)" aria-hidden="true"></div>
-    <div class="band-copy reveal">
-      <p class="label">1 Samuel 17:40</p>
-      <h2>Five smooth stones</h2>
-      <p>Nine whole Bibles sit on your phone, the King James and the Berean Standard among them. Every chapter opens at once, with or without a signal.</p>
-    </div>
-  </div>
-  <div class="frows">
-    <article class="frow reveal"><div class="art" style="--img: url(art/c-moses.png)" aria-hidden="true"></div><div><p class="label">Read &middot; Moses, Exodus 32</p><h3>A page that reads like a page</h3><p>Sans or serif, three line spacings, any size. Tap the reference to jump to any book and chapter. The house brings you back to the valley of Elah.</p></div></article>
-    <article class="frow reveal"><div class="art" style="--img: url(art/saul.png)" aria-hidden="true"></div><div><p class="label">Listen &middot; David and Saul, 1 Samuel 18</p><h3>Hear any chapter</h3><p>Your device reads it aloud and outlines the verse it is on. Skip a verse, change the speed, keep it going with the screen off.</p></div></article>
-    <article class="frow reveal"><div class="art" style="--img: url(art/c-noah.png)" aria-hidden="true"></div><div><p class="label">Keep &middot; Noah, Genesis 8</p><h3>Highlight, bookmark, write it down</h3><p>Press and hold a verse. Four colours, a bookmark, a note. Everything you marked waits in Saved, in canon order, on your device only.</p></div></article>
-  </div>
-  <div class="cells">
-      <article class="cell reveal"><p class="label">Map</p><h3>Every cross reference, as one picture</h3><p>Seven thousand arcs from Genesis to Revelation. Drag along the chapters to light one up and open what it reaches.</p></article>
-      <article class="cell reveal"><p class="label">Engravings</p><h3>Doré, at the verse he drew</h3><p>Gustave Doré's 1866 plates, printed in blue halftone, each beside the verse it shows.</p></article>
-      <article class="cell reveal"><p class="label">Links</p><h3>Every verse leads somewhere</h3><p>Each verse takes the colour of its strongest cross reference. Tap it to see where it points, jump there, and walk back.</p></article>
-      <article class="cell reveal"><p class="label">Versions</p><h3>Nine Bibles, all real text</h3><p>KJV, BSB, ASV, New Heart, Young's, Darby, Webster, Basic English and the Geneva. Switch at the top.</p></article>
-      <article class="cell reveal"><p class="label">Witnesses</p><h3>What others wrote down</h3><p>Tacitus, Josephus and more, beside the verses they speak to, each marked independent, disputed or an object you can see.</p></article>
-      <article class="cell reveal"><p class="label">Plans</p><h3>A little every day</h3><p>The Gospels or Psalms in 30 days, the New Testament in 90, the whole Bible in a year. Check off each day.</p></article>
-      <article class="cell reveal"><p class="label">Search</p><h3>Every verse, offline</h3><p>Type a few words. Results come back by book in a blink.</p></article>
-      <article class="cell reveal"><p class="label">Today</p><h3>A verse every day</h3><p>Pick up where you left off, or start with today's verse.</p></article>
-      <article class="cell reveal"><p class="label">Colours</p><h3>Print it your way</h3><p>Four sets of colours for the links, or pick your own two. Four inks for the engravings. Light and dark.</p></article>
-      <article class="cell reveal"><p class="label">Share</p><h3>Send a verse as a card</h3><p>A square image on the navy of the icon, under its arcs, ready for any chat.</p></article>
-  </div>
+<section class="sec narrow" id="specs">
+  <h2>Specs.</h2>
+  <dl>
+      <div><dt>Runs on</dt><dd>iPhone and iPad (iOS 17 and up), Mac (macOS 14 and up), any browser</dd></div>
+      <div><dt>Bibles</dt><dd>Nine, all public domain</dd></div>
+      <div><dt>Cross references</dt><dd>29,320 verses linked, from OpenBible.info</dd></div>
+      <div><dt>Engravings</dt><dd>180 by Gustave Dor&eacute;, public domain</dd></div>
+      <div><dt>Offline</dt><dd>The apps work with no signal. The web version needs one to load.</dd></div>
+      <div><dt>Account</dt><dd>None</dd></div>
+      <div><dt>Price</dt><dd>Free, with no ads</dd></div>
+      <div><dt>Languages</dt><dd>The app speaks English and Spanish</dd></div>
+      <div><dt>Source</dt><dd><a href="https://github.com/nulljosh/elah">Open on GitHub</a>, Apache 2.0</dd></div>
+  </dl>
 </section>
 
-<section class="sec plats" id="get">
-  <div class="wrap center">
-    <p class="label reveal">Get it</p>
-    <h2 class="reveal">On every screen you read on</h2>
-    <p class="body reveal">One free app for iPhone, iPad and Mac, <a href="https://apps.apple.com/app/id6829146794">on the App Store</a>. Or <a href="read">read online</a>.</p>
-    <div class="prods">
-      <article class="prod reveal"><div class="art prod-art" style="--img: url(art/c-daniel.png)" aria-hidden="true"></div><p class="label">iOS 17 and up &middot; Daniel 6</p><h3>iPhone</h3><p>Nine Bibles offline. Listen, highlight, write notes.</p><a href="https://apps.apple.com/app/id6829146794" aria-label="Elah for iPhone on the App Store">App Store</a></article>
-      <article class="prod reveal"><div class="art prod-art" style="--img: url(art/c-abraham.png)" aria-hidden="true"></div><p class="label">iPadOS 17 and up &middot; Genesis 12</p><h3>iPad</h3><p>A wide reading column in any orientation.</p><a href="https://apps.apple.com/app/id6829146794" aria-label="Elah for iPad on the App Store">App Store</a></article>
-      <article class="prod reveal"><div class="art prod-art" style="--img: url(art/c-samson.png)" aria-hidden="true"></div><p class="label">macOS 14 and up &middot; Judges 16</p><h3>Mac</h3><p>The same app in a window.</p><a href="https://apps.apple.com/app/id6829146794" aria-label="Elah for Mac on the App Store">App Store</a></article>
-      <article class="prod reveal"><div class="art prod-art" style="--img: url(art/c-david.png)" aria-hidden="true"></div><p class="label">Any browser &middot; 1 Timothy 2:12</p><h3>Web</h3><p>Nine versions in your browser. Search, listen, and follow the links between verses.</p><a href="read">Read online &rarr;</a></article>
-    </div>
-  </div>
+<section class="sec narrow" id="faq">
+  <h2>Questions.</h2>
+    <details><summary>What is Elah?</summary><p>A Bible you can see. Every cross reference is drawn as one map of arcs, and Dor&eacute;'s engravings sit at their verses.</p></details>
+    <details><summary>Where are my highlights and notes?</summary><p>On your device, or in your browser. There is no account and nothing is sent anywhere. Clearing the browser data removes them.</p></details>
+    <details><summary>Is the story scripture?</summary><p>No. The verses it quotes are word for word from the King James. The rest is a dramatized telling with an AI voice.</p></details>
+    <details><summary>Why is it called Elah?</summary><p>The valley of Elah is where David met Goliath with five smooth stones.</p></details>
 </section>
-
-<section class="faq" id="faq"><style>.faq{max-width:720px;margin:0 auto;padding:64px 20px}.faq h2{font:600 28px/1.2 inherit;margin:0 0 20px}.faq details{border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);padding:16px 0}.faq details:last-child{border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent)}.faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";opacity:.6}.faq details[open] summary::after{content:"\2212"}.faq p{margin:12px 0 0;opacity:.75;line-height:1.5}</style><h2>FAQ</h2><details><summary>What is Elah?</summary><p>A Bible you can see. Every cross reference is drawn as one map of arcs, and Dore&#x27;s engravings sit at their chapters.</p></details><details><summary>Which Bibles are included?</summary><p>Nine, all offline.</p></details><details><summary>What can I do while reading?</summary><p>Highlight, bookmark, add notes and search. It runs on iPhone, iPad and Mac.</p></details><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Elah?", "acceptedAnswer": {"@type": "Answer", "text": "A Bible you can see. Every cross reference is drawn as one map of arcs, and Dore's engravings sit at their chapters."}}, {"@type": "Question", "name": "Which Bibles are included?", "acceptedAnswer": {"@type": "Answer", "text": "Nine, all offline."}}, {"@type": "Question", "name": "What can I do while reading?", "acceptedAnswer": {"@type": "Answer", "text": "Highlight, bookmark, add notes and search. It runs on iPhone, iPad and Mac."}}]}</script></section>
 </main>
 
-<footer class="foot" id="footer">
-  <div class="foot-top">
-    <div class="foot-brand"><img src="icon.svg?v=2" alt="" width="40" height="40"><b>Elah</b><p>Nine Bibles, on every screen.</p></div>
-    <nav class="foot-cols" aria-label="Footer">
-      <div><p class="label">Elah</p><a href="read">Read online</a><a href="#features">Features</a><a href="https://apps.apple.com/app/id6829146794">Get the app</a><a href="support">Support</a></div>
-      <div><p class="label">Source</p><a href="https://github.com/nulljosh/elah">GitHub</a><a href="https://github.com/nulljosh/elah/blob/main/WHITEPAPER.md">Whitepaper</a><a href="https://github.com/nulljosh/elah/blob/main/docs/roadmap.md">Roadmap</a></div>
-      <div><p class="label">More</p><a href="mailto:info@jaybulb.com?subject=Elah">Feedback</a><a href="https://jaybulb.com">More apps</a><a href="#top">Back to top</a></div>
-    </nav>
+<footer class="foot">
+  <div class="foot-story">
+    <img src="icon.svg?v=2" alt="" width="56" height="56">
+    <div><h2>Five smooth stones.</h2><p>Look one up, right here.</p></div>
   </div>
-  <figure class="xref">
-    <div class="word-band arc-band" aria-hidden="true"><canvas class="word-canvas"></canvas></div>
-    <figcaption>Every arc is a cross-reference between two chapters, Genesis to Revelation, coloured by reach: <span class="xref-key">near <i></i> far</span>. 326,263 of them, after Chris Harrison and Christoph Römhild. Data: <a href="https://www.openbible.info/labs/cross-references/">OpenBible.info</a>, CC BY.</figcaption>
-  </figure>
-  <p class="legal">&copy; 2026 Joshua Trommel &middot; Apache 2.0 &middot; Bible texts public domain &middot; Engravings by Gustave Doré (1866) &middot; <a href="privacy">Privacy</a></p>
+  <form class="look" id="look">
+    <input name="q" aria-label="A verse or some words" placeholder="John 3:16, or smooth stones" autocomplete="off" required>
+    <button class="btn">Look it up</button>
+  </form>
+  <p class="found" id="found" aria-live="polite"></p>
+  <nav class="cols" aria-label="Footer">
+    <div><h3>Elah</h3><a href="read">Read online</a><a href="#features">Features</a><a href="https://apps.apple.com/app/id6829146794">Get the app</a></div>
+    <div><h3>Help</h3><a href="support">Support</a><a href="privacy">Privacy</a><a href="mailto:info@jaybulb.com?subject=Elah">Feedback</a></div>
+    <div><h3>Project</h3><a href="https://github.com/nulljosh/elah">Source</a><a href="https://github.com/nulljosh/elah/blob/main/docs/roadmap.md">Roadmap</a><a href="https://jaybulb.com">More apps</a></div>
+  </nav>
+  <p class="legal">&copy; 2026 Joshua Trommel &middot; Apache 2.0 &middot; Bible texts public domain &middot; Engravings by Gustave Dor&eacute; (1866)</p>
+  <canvas id="arcs" aria-hidden="true"></canvas>
+  <p class="arc-say" id="arcSay" aria-live="polite">Point at the arcs to light a chapter up.</p>
+  <p class="legal">Cross references: OpenBible.info, CC BY, drawn after Chris Harrison and Christoph R&ouml;mhild.</p>
 </footer>
 
-<script src="footer-band.js?v=3" defer></script>
-<script src="hero.js?v=7" defer></script>
+<script src="footer-band.js?v=4" defer></script>
 </body>
 </html>
