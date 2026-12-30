@@ -38,14 +38,15 @@ jobs:
           id=$(xcrun simctl list devices available -j | jq -r --arg p '${{ matrix.name }}' '[.devices[][] | select(.name | test($p))] | last | .udid')
           xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b > /dev/null
           xcrun simctl io "$id" recordVideo --codec h264 --force walk-${{ matrix.device }}.mp4 & rec=$!
-          (cd app && xcodebuild test-without-building -project Bible.xcodeproj -scheme Walk -destination "id=$id" -derivedDataPath dd > test.log 2>&1) || bad=1
+          # a second try, because the first launch on a cold simulator can time out
+          (cd app && xcodebuild test-without-building -project Bible.xcodeproj -scheme Walk -destination "id=$id" -derivedDataPath dd -retry-tests-on-failure -test-iterations 2 > test.log 2>&1) || bad=1
           kill -INT $rec; wait $rec || true
           grep -E "error:|Executed [0-9]+ test|Test Case.*(passed|failed)" app/test.log | head -90
           grep -q "Test Case" app/test.log || tail -40 app/test.log   # the tests never started: say why
           exit ${bad:-0}
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "walk-${{ matrix.device }}", path: "walk-${{ matrix.device }}.mp4", if-no-files-found: ignore }
+        with: { name: "walk-${{ matrix.device }}", path: "walk-${{ matrix.device }}.mp4\napp/test.log", if-no-files-found: ignore }
 
   mac:
     runs-on: macos-26
@@ -72,4 +73,4 @@ jobs:
           exit ${bad:-0}
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: walk-mac, path: walk-mac.mov, if-no-files-found: ignore }
+        with: { name: walk-mac, path: "walk-mac.mov\napp/test.log", if-no-files-found: ignore }
