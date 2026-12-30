@@ -11,9 +11,9 @@ struct TodayView: View {
     @AppStorage("verseMinute") private var minute = 8 * 60
     private let bible = Bible.shared
 
-    static var verses: [String] { DailyVerse.refs }
+    static var verses: [String] { VerseOfDay.refs }
 
-    static func ofTheDay(_ date: Date = .now) -> String { DailyVerse.ofTheDay(date) }
+    static func ofTheDay(_ date: Date = .now) -> String { VerseOfDay.ofTheDay(date) }
 
     var body: some View {
         NavigationStack {

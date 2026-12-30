@@ -18,7 +18,7 @@ targets:
     deploymentTarget: "10.0"
     sources:
       - path: watchos
-      - path: Sources/DailyVerse.swift
+      - path: Sources/VerseOfDay.swift
       - path: Sources/Resources/kjv.json
         buildPhase: resources
     settings:

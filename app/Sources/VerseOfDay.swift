@@ -1,7 +1,7 @@
 import Foundation
 
 /// One verse a day, the same for everyone. Shared by the app and the watch.
-enum DailyVerse {
+enum VerseOfDay {
     static let refs = [
         "1 Samuel 17:45", "1 Samuel 17:47", "1 Samuel 16:7", "Psalms 23:1", "Psalms 46:1", "Psalms 46:10", "Psalms 27:1",
         "Psalms 119:105", "Psalms 121:1", "Psalms 91:1", "Psalms 34:8", "Psalms 37:4", "Psalms 139:14", "Psalms 118:24",

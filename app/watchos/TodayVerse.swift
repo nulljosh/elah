@@ -14,7 +14,7 @@ struct Passage {
 
     var text: String { verses.indices.contains(verse - 1) ? verses[verse - 1] : "" }
 
-    static func today() -> Passage? { load(DailyVerse.ofTheDay()) }
+    static func today() -> Passage? { load(VerseOfDay.ofTheDay()) }
 
     /// "1 Samuel 17:45": the last space splits the book from chapter and verse.
     static func load(_ reference: String) -> Passage? {
@@ -53,7 +53,7 @@ struct TodayVerse: View {
         }
         .onAppear { passage = Passage.today() }
         .onChange(of: phase) { _, new in
-            if new == .active, passage?.reference != DailyVerse.ofTheDay() { passage = Passage.today() }
+            if new == .active, passage?.reference != VerseOfDay.ofTheDay() { passage = Passage.today() }
         }
     }
 }
