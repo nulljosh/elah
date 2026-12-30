@@ -1,0 +1,19 @@
+{
+"title": "Around the Fire",
+"voice": "9kO3KAnFMqlK2p0A9Fnm",
+"model": "eleven_v4",
+"cuts": [["And Jonah was in the belly", "belly"], ["And lo, the whole city", "repent"], ["Was Jonah glad", "gourd"], ["And should not I spare", "repent"], ["and also much cattle", "cattle"]],
+"segments": [
+  {"scene": "fire", "say": "Come, and sit with me. The fire is yet warm. You ask which words I love best. Verily, that is to ask a man which of his friends he would keep. Yet I will tell you."},
+  {"scene": "home", "say": "The first I learned at my mother's knee, before ever I could read. I spoke it at waking and at lying down. I speak it still."},
+  {"scene": "fire", "ref": "Leviticus 19:18"},
+  {"scene": "stranger", "ref": "Leviticus 19:34"},
+  {"scene": "well", "say": "Then came a certain lawyer, asking, Who is my neighbour? He hoped the list was short. But I sat down at a well in Samaria, where my people would not share a cup with hers, and I asked her for a drink."},
+  {"scene": "sea", "say": "And then there is Jonah. O, I love Jonah. A prophet sent east to Nineveh, who paid his fare to the uttermost west. He would sooner drown than see his enemies forgiven."},
+  {"scene": "sea", "ref": "Jonah 1:17"},
+  {"scene": "shore", "say": "And on the third day the fish cast him up, and this time he went."},
+  {"scene": "nineveh", "say": "His whole sermon was five words in our tongue. It may be the worst sermon ever preached. And lo, the whole city repented, from the king even unto the cattle. Was Jonah glad? He was exceeding wroth. So God asked him a thing."},
+  {"scene": "nineveh", "ref": "Jonah 4:11"},
+  {"scene": "fire", "say": "And there the book ends, with a question, and much cattle. Jonah answereth not. Methinks the answer was left for thee. Tarry a while. There is more."}
+]
+}
