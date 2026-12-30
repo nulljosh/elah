@@ -27,6 +27,16 @@ final class BibleTests: XCTestCase {
         XCTAssertEqual(bible.witnesses(VerseRef(place: Place(book: 41, chapter: 3), verse: 1)).count, 2, "Luke 3:1: Tacitus, Pilate Stone")
     }
 
+    func testNoMarginNotesInTheKingJames() {
+        for (b, book) in bible.books.enumerated() {
+            for (c, chapter) in book.chapters.enumerated() {
+                for (v, text) in chapter.enumerated() where text.contains("\u{2026}") || text.contains("Heb.") || text.contains(".,") || text.firstMatch(of: #/\. [a-z]/#) != nil {
+                    XCTFail("\(bible.title(Place(book: b, chapter: c + 1))):\(v + 1) \(text.suffix(60))")
+                }
+            }
+        }
+    }
+
     func testTypedReferences() {
         func at(_ q: String) -> String? { bible.typed(q).map { bible.title($0.place) + ($0.verse.map { ":\($0)" } ?? "") } }
         XCTAssertEqual(at("John 3:16"), "John 3:16")
