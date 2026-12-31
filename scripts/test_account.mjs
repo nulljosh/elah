@@ -1,5 +1,5 @@
 // Sign-in and sync, end to end: the real page in Chrome against the real jaybulb-api code on an in-memory database.
-// Nothing reaches the live API. Needs Chrome, ../jaybulb-api and any installed playwright-core:
+// Nothing reaches the live API. Needs Chrome, ../jaybulb-api, ../atlin and any installed playwright-core:
 //   ./deploy.sh --copy-only && node scripts/test_account.mjs <path to node_modules/playwright-core> [folder for pictures]
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
@@ -50,6 +50,7 @@ async function device({ width = 393, height = 760, colorScheme = 'light', apple 
       return route.fulfill({ status: r.status, headers: Object.fromEntries(r.headers), body: Buffer.from(await r.arrayBuffer()) });
     }
     if (u.host === 'appleid.cdn-apple.com') return route.fulfill({ contentType: 'text/javascript', body: 'window.AppleID={auth:{init(c){this.c=c},signIn(){return appleSheet(this.c)}}}' });
+    if (u.host === 'atlin.jaybulb.com') return route.fulfill({ contentType: 'text/html', body: readFileSync(resolve(root, '../atlin/public/google.html')) });
     if (u.pathname === '/gsi/client') return route.fulfill({ contentType: 'text/javascript', body: 'window.google={accounts:{id:{initialize(c){this.c=c},renderButton(el){const b=document.createElement("button");b.type="button";b.textContent="Google";b.onclick=async()=>this.c.callback({credential:await googleNode(this.c.client_id,this.c.nonce)});el.append(b)}}}}' });
     return route.abort();
   });
@@ -92,7 +93,9 @@ assert.deepEqual(rows().map(r => r.kind + r.id), ['bookmark' + V + 1, 'highlight
 }
 
 { // Google, with the same address, is the same account
-  const g = await device(); await g.open(); await g.p.click('#acct'); await g.p.click('#google button'); await g.said('Everything is saved');
+  const g = await device(); await g.open(); await g.p.click('#acct'); await g.p.locator('#google.on').waitFor();
+  await g.p.evaluate(() => postMessage({ google: 'not from Google' }, '*')); await g.p.waitForTimeout(200); assert.equal(await g.p.textContent('#said'), '');   // only the frame is listened to
+  await g.p.frameLocator('#google iframe').locator('button').click(); await g.said('Everything is saved');
   assert.deepEqual((await g.store()).highlights, { [V + 1]: 1 }); assert.equal(db.prepare('SELECT count(*) n FROM auth_users').get().n, 1); assert.deepEqual(g.errors, []); await g.c.close(); ok('Sign in with Google opens the same account');
 }
 

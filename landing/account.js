@@ -4,7 +4,7 @@
 const Account = (() => {
   if (document.body.classList.contains('demo')) return {};
   const APPLE = 'com.heyitsmejosh.websignin';   // elah.jaybulb.com/read is registered on it: asc web service-ids domains
-  const GOOGLE = '337798947774-he7noqsqk3epo00ic06ibpom75p3tr3h.apps.googleusercontent.com';   // elah.jaybulb.com is an allowed origin on it, in Google Cloud
+  const GOOGLE = 'https://atlin.jaybulb.com';
   const KINDS = ['highlight', 'bookmark', 'note', 'plan'];
   const $ = s => dlg.querySelector(s), json = (k, none) => { try { return JSON.parse(store(k, '')) || none; } catch (e) { return none; } };
   let sb, ready, user = null, busy = false, resetting = false;
@@ -167,16 +167,22 @@ const Account = (() => {
     const secret = crypto.randomUUID(), sum = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(secret));
     return [secret, [...new Uint8Array(sum)].map(b => b.toString(16).padStart(2, '0')).join('')];
   }
-  // Google draws its own button, in its own frame, and calls back with the token.
+  // Google's button sits in a frame on atlin.jaybulb.com (public/google.html there), a site on the client's list. It posts the token back.
+  let googleSecret;
   async function primeGoogle() {
-    const [secret, hash] = await nonce();
-    await script('https://accounts.google.com/gsi/client');
-    google.accounts.id.initialize({ client_id: GOOGLE, nonce: hash, callback: ({ credential }) => doing(async () => { say(''); must(await sb.auth.signInWithIdToken({ provider: 'google', token: credential, nonce: secret })); }) });
-    $('#google').replaceChildren();
-    google.accounts.id.renderButton($('#google'), { shape: 'pill', size: 'large', theme: dark.matches ? 'filled_black' : 'outline', text: 'signin_with', width: Math.min(400, $('#google').offsetWidth) });
+    const [secret, hash] = await nonce(), f = document.createElement('iframe');
+    googleSecret = secret;
+    f.title = 'Sign in with Google'; f.allow = 'identity-credentials-get';
+    f.src = `${GOOGLE}/google#nonce=${hash}${dark.matches ? '&dark=1' : ''}`;
+    $('#google').replaceChildren(f);
   }
+  addEventListener('message', e => {
+    if (e.origin !== GOOGLE || e.source !== $('#google iframe')?.contentWindow || typeof e.data?.google !== 'string') return;
+    if (e.data.google === 'ready') { $('#google').classList.add('on'); return; }   // no Google, no button: Apple and email are still there
+    doing(async () => { say(''); must(await sb.auth.signInWithIdToken({ provider: 'google', token: e.data.google, nonce: googleSecret })); });
+  });
   async function prime() {
-    primeGoogle().catch(() => {});   // no Google, no button: Apple and email are still there
+    primeGoogle().catch(() => {});
     const [secret, hash] = await nonce();
     await script('https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js');
     raw = secret;

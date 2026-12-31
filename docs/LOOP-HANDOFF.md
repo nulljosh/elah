@@ -1,4 +1,4 @@
-# Elah loop handoff (2026-12-30, evening)
+# Elah loop handoff (2026-12-30, night)
 
 ## What the loop is
 
@@ -14,7 +14,11 @@ Build `docs/roadmap.md` one version at a time. 3.0.0 is with App Review. The cur
 - 3.1.0 build 202612300555 (iPhone, iPad and the Watch app) is on TestFlight and processed VALID. It is also saved at `.asc/artifacts/Elah-3.1.0.ipa`. The Mac 3.1.0 build is not made.
 - New Tests and Shots runs (52756556264, 52756556321) are pending. No new store screenshots yet.
 - The Apple sandbox test account does not exist. Apple's server returned error 500 three times when creating it.
-- The web stays free: it has no accounts to sell to. `./deploy.sh` ships it; a push deploys nothing.
+- The web stays free and reading never asks for an account. Optional sign-in with Apple or email (PR 54, merged and deployed) syncs highlights, bookmarks, notes and the plan through the shared items table. No real Apple login has been completed yet. Apple's window says Kernel because the shared Services ID belongs to that app; Elah gets its own after 3.0.0 clears review.
+- Google sign-in is live. The button is a frame from `atlin.jaybulb.com/google` (`public/google.html` in the atlin repo), because Google's client lists that site and not this one.
+- Live QA of web sign-in with a real email account: 9 of 9 checks pass on elah.jaybulb.com (sign-in, wrong password, highlight, bookmark, note and reading plan syncing between a phone-size and a desktop browser, reload, removals, sign-out, no page errors). The offline end-to-end test on main passes 18 of 18. No real Apple login yet.
+- Elah Pro is App Store only. People whose first copy is older than 2.7.0 keep Pro.
+- `./deploy.sh` ships the web; a push deploys nothing.
 - ASC record 6829146794. App Privacy is Data Not Collected.
 
 ## Next, in order
