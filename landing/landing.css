@@ -1,4 +1,4 @@
-/* Elah landing: a slim bar, a two-line headline, the real app in a window, then the story, the features and the specs.
+/* Elah landing: a slim bar, the real app, a two-line headline, then the story, the features and the specs.
    Every colour, face and radius comes from tokens.css (copied from brand/ at deploy, shared with the app). */
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; }
@@ -17,8 +17,8 @@ p { text-wrap: pretty; }
 .nav .pill { margin-left: auto; min-height: 32px; padding: 0 14px; border-radius: var(--r-pill); background: var(--btn); color: #fff; font-weight: 600; font-size: 14px; }
 .brand:hover { opacity: .8; }
 
-.hero { padding: var(--sp-8) var(--page) var(--sp-7); text-align: center; }
-h1 { max-width: 14ch; margin: 0 auto; font-size: clamp(44px, 8vw, 92px); line-height: 1; letter-spacing: -.04em; }
+.hero { padding: var(--s5) var(--page) var(--sp-7); text-align: center; }
+h1 { max-width: 14ch; margin: var(--sp-7) auto 0; font-size: clamp(44px, 8vw, 92px); line-height: 1; letter-spacing: -.04em; }
 h1 em { display: block; font-style: normal; color: var(--accent); }
 .sub { max-width: 46ch; margin: var(--s4) auto 0; color: var(--sub); font-size: 19px; line-height: 28px; }
 .cta { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s5); }
@@ -27,13 +27,7 @@ h1 em { display: block; font-style: normal; color: var(--accent); }
 .btn.ghost { background: var(--surface); color: var(--text); }
 .fine { margin-top: var(--s3); color: var(--sub); font-size: var(--size-footnote); line-height: 18px; }
 
-.window { max-width: 1040px; margin: var(--sp-7) auto 0; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); box-shadow: 0 32px 80px -24px rgba(7, 15, 36, .45); }
-.titlebar { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; background: var(--surface); border-bottom: 1px solid var(--line); }
-.titlebar i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
-.titlebar i:nth-child(2) { background: #febc2e; }
-.titlebar i:nth-child(3) { background: #28c840; }
-.titlebar span { margin: 0 auto; padding-right: 52px; font-size: 13px; font-weight: 600; color: var(--sub); }
-.window iframe { display: block; width: 100%; height: clamp(600px, 90vh, 900px); border: 0; }
+.demo { display: block; width: 100%; max-width: 1040px; height: clamp(480px, 68vh, 760px); margin: 0 auto; border: 0; }
 
 .sec { max-width: var(--wrap); margin: 0 auto; padding: var(--sp-8) var(--page); text-align: center; }
 .sec h2 { font-size: clamp(34px, 5vw, 56px); line-height: 1.05; letter-spacing: -.03em; }
@@ -102,6 +96,8 @@ details p { padding-bottom: var(--s4); color: var(--sub); }
   .also { grid-template-columns: 1fr; gap: var(--s4); }
   dl div { grid-template-columns: 1fr; gap: 0; }
   .cols { grid-template-columns: repeat(2, 1fr); }
-  .window iframe { height: 80svh; }
+  .hero { padding-top: var(--s3); }
+  h1 { margin-top: var(--s6); }
+  .demo { width: calc(100% + 2 * var(--page)); max-width: none; height: 60svh; margin-inline: calc(-1 * var(--page)); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
