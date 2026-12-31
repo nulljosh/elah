@@ -15,7 +15,11 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - run: which xcodegen || brew install xcodegen
+      - name: XcodeGen, ready built (Homebrew compiles it on Intel, ten minutes)
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/xcodegen.zip" https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip
+          echo "85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"; echo "$RUNNER_TEMP/xcodegen/bin" >> "$GITHUB_PATH"
       - name: Build
         run: |
           cd app && xcodegen generate
@@ -23,7 +27,7 @@ jobs:
             || { grep -E "error:" build.log | sort -u | head -30; tail -20 build.log; exit 1; }
       - name: Take the pictures
         run: |
-          mkdir -p shots
+          mkdir -p shots; V=$(sed -n 's/.*MARKETING_VERSION: "\(.*\)"/\1/p' app/project.yml)   # or What's New covers every picture
           cat > window.swift <<'S'
           import CoreGraphics
           let all = CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as! [[String: Any]]
@@ -33,19 +37,21 @@ jobs:
           app=$(ls -d app/dd/Build/Products/Debug/*.app | head -1); exe="$app/Contents/MacOS/$(defaults read "$PWD/$app/Contents/Info" CFBundleExecutable)"
           shoot() {  # name, then launch flags
             name=$1; shift
-            "$exe" -ApplePersistenceIgnoreState YES -welcomed YES -seenVersion 2.7.0 -pro.early YES "$@" & pid=$!
+            "$exe" -ApplePersistenceIgnoreState YES -welcomed YES -seenVersion "$V" -pro.early YES "$@" & pid=$!
             sleep 9; id=$(./window $pid); [ -n "$id" ] || echo "::error::$name has no window"
             screencapture -x -o -l "$id" "shots/mac-$name.png" || bad=1; kill $pid; wait $pid 2>/dev/null || true
           }
           shoot warm -tab today
-          shoot 01-map -tab map
-          shoot 02-creation -tab bible -book 0 -chapter 1
-          shoot 03-lions -tab bible -book 26 -chapter 6
-          shoot 04-today -tab today
-          shoot 05-sea -tab bible -book 39 -chapter 14 -jumpVerse 25
-          shoot 06-new -tab bible -book 65 -chapter 6 -seenVersion ""
+          shoot 01-map -tab map -mapChapter 499
+          shoot 02-today -tab today
+          shoot 03-refs -tab bible -book 42 -chapter 3 -jumpVerse 16 -showRefs 16
+          shoot 04-creation -tab bible -book 0 -chapter 1
+          shoot 05-story -tab today -showStory YES -storyTime 40
+          shoot 06-lions -tab bible -book 26 -chapter 6
+          shoot 07-sea -tab bible -book 39 -chapter 14 -jumpVerse 25
+          shoot 08-new -tab bible -book 65 -chapter 6 -seenVersion ""
           defaults write -g AppleInterfaceStyle Dark; killall cfprefsd || true
-          shoot 07-dark -tab bible -book 0 -chapter 11
+          shoot 09-dark -tab bible -book 0 -chapter 11
           exit ${bad:-0}
       - uses: actions/upload-artifact@v4
         if: always()
@@ -56,7 +62,11 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - run: which xcodegen || brew install xcodegen
+      - name: XcodeGen, ready built (Homebrew compiles it on Intel, ten minutes)
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/xcodegen.zip" https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip
+          echo "85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"; echo "$RUNNER_TEMP/xcodegen/bin" >> "$GITHUB_PATH"
       - name: Build for iPhone and iPad
         run: |
           cd app && xcodegen generate
@@ -64,10 +74,10 @@ jobs:
             || { grep -E "error:" build.log | sort -u | head -30; tail -20 build.log; exit 1; }
       - name: Take the pictures
         run: |
-          mkdir -p shots
+          mkdir -p shots; V=$(sed -n 's/.*MARKETING_VERSION: "\(.*\)"/\1/p' app/project.yml)   # or What's New covers every picture
           shoot() {  # name, then launch flags
             name=$1; shift
-            xcrun simctl launch --terminate-running-process "$id" com.nulljosh.bible -welcomed YES -seenVersion 2.7.0 -pro.early YES "$@" > /dev/null
+            xcrun simctl launch --terminate-running-process "$id" com.nulljosh.bible -welcomed YES -seenVersion "$V" -pro.early YES "$@" > /dev/null
             sleep 9; xcrun simctl io "$id" screenshot "shots/$device-$name.png" > /dev/null
           }
           for pair in "iphone:^iPhone 1[67] Pro Max$" "ipad:^iPad Pro 13"; do   # the sizes the App Store asks for
@@ -78,14 +88,16 @@ jobs:
             xcrun simctl status_bar "$id" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
             xcrun simctl install "$id" app/dd/Build/Products/Debug-iphonesimulator/*.app
             shoot warm -tab today
-            shoot 01-map -tab map
-            shoot 02-creation -tab bible -book 0 -chapter 1
-            shoot 03-lions -tab bible -book 26 -chapter 6
-            shoot 04-today -tab today
-            shoot 05-sea -tab bible -book 39 -chapter 14 -jumpVerse 25
-            shoot 06-new -tab bible -book 65 -chapter 6 -seenVersion ""
+            shoot 01-map -tab map -mapChapter 499
+            shoot 02-today -tab today
+            shoot 03-refs -tab bible -book 42 -chapter 3 -jumpVerse 16 -showRefs 16
+            shoot 04-creation -tab bible -book 0 -chapter 1
+            shoot 05-story -tab today -showStory YES -storyTime 40
+            shoot 06-lions -tab bible -book 26 -chapter 6
+            shoot 07-sea -tab bible -book 39 -chapter 14 -jumpVerse 25
+            shoot 08-new -tab bible -book 65 -chapter 6 -seenVersion ""
             xcrun simctl ui "$id" appearance dark
-            shoot 07-dark -tab bible -book 0 -chapter 11
+            shoot 09-dark -tab bible -book 0 -chapter 11
             xcrun simctl shutdown "$id"
           done
       - uses: actions/upload-artifact@v4
@@ -97,3 +109,28 @@ jobs:
           xcodebuild test-without-building -project Bible.xcodeproj -scheme Bible -destination "id=$IPHONE" -derivedDataPath dd CODE_SIGNING_ALLOWED=NO > test.log 2>&1 \
             || { grep -E "error:|failed" test.log | sort -u | head -30; tail -20 test.log; exit 1; }
           grep -E "Executed [0-9]+ test" test.log | tail -1
+
+  watch:   # the App Store wants at least one Watch picture once the iPhone app carries a Watch app
+    runs-on: macos-26-intel
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: XcodeGen, ready built (Homebrew compiles it on Intel, ten minutes)
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/xcodegen.zip" https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip
+          echo "85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"; echo "$RUNNER_TEMP/xcodegen/bin" >> "$GITHUB_PATH"
+      - name: Build and take the picture
+        run: |
+          mkdir -p shots; (cd app && xcodegen generate)
+          id=$(xcrun simctl list devices available | grep -m1 "Apple Watch Ultra" | grep -oE "[0-9A-F-]{36}")
+          xcodebuild build -project app/Bible.xcodeproj -target ElahWatch -sdk watchsimulator CODE_SIGNING_ALLOWED=NO SYMROOT="$RUNNER_TEMP/dd" > build.log 2>&1 \
+            || { grep -E "error:" build.log | sort -u | head -30; tail -20 build.log; exit 1; }
+          xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b > /dev/null
+          xcrun simctl install "$id" "$(find "$RUNNER_TEMP/dd" -name ElahWatch.app | head -1)"
+          xcrun simctl launch "$id" com.nulljosh.bible.watchkitapp > /dev/null; sleep 25   # the first launch is slow
+          xcrun simctl launch --terminate-running-process "$id" com.nulljosh.bible.watchkitapp > /dev/null; sleep 12
+          xcrun simctl io "$id" screenshot shots/watch-01-today.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: watch, path: shots, if-no-files-found: ignore }

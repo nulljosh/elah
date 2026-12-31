@@ -33,3 +33,31 @@ jobs:
           xcodebuild test -project Bible.xcodeproj -scheme Bible -destination 'platform=macOS' CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= > build.log 2>&1 \
             || { grep -E "error:|failed" build.log | sort -u | head -30; tail -20 build.log; exit 1; }
           grep -E "Executed [0-9]+ test|Test run with" build.log | tail -1
+
+  # Buys Elah Pro in the app from Apple's local test store, nothing charged: locked, buy, unlocked, still unlocked after a
+  # restart, locked when the plan ends. iOS 26.2 on purpose: later simulators ignore test stores outside Xcode.
+  # ARCHS=x86_64: without it the app builds arm64 only on these Intel Macs and the test runner is killed.
+  buy:
+    runs-on: macos-15-intel
+    timeout-minutes: 75
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+      - name: XcodeGen, ready built (Homebrew compiles it on Intel, ten minutes)
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/xcodegen.zip" https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip
+          echo "85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"; echo "$RUNNER_TEMP/xcodegen/bin" >> "$GITHUB_PATH"
+      - name: Buy Elah Pro on an iPhone
+        run: |
+          cd app && xcodegen generate
+          for _ in $(seq 60); do xcrun simctl list devices available | grep -q "iPhone 17 Pro Max" && break; sleep 5; done
+          xcodebuild test -project Bible.xcodeproj -scheme Buy -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max,OS=26.2' -resultBundlePath buy.xcresult ARCHS=x86_64 ONLY_ACTIVE_ARCH=NO -test-timeouts-enabled YES -maximum-test-execution-time-allowance 420 CODE_SIGN_IDENTITY=- > build.log 2>&1 \
+            || { grep -E "error:|Test Case.*failed" build.log | sort -u | head -30; tail -20 build.log; exit 1; }
+          grep -E "Test Case.*(passed|failed)|Executed" build.log | tail -3
+      - if: always()
+        run: xcrun xcresulttool export attachments --path app/buy.xcresult --output-path shots || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: buy, path: shots, if-no-files-found: ignore }
