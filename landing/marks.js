@@ -133,5 +133,5 @@ const Marks = (() => {
 
   const plain = show;
   show = ref => { plain(ref); decorate(); };
-  return { all, card, words };
+  return { all, card, words, decorate };
 })();

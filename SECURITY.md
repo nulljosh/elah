@@ -12,6 +12,8 @@ The deployed version and the tip of `main`. Nothing else.
 
 ## What keeps you safe
 
-Elah keeps no account, no cookie and no analytics. The page is static. It stores nothing and runs no server code of its own.
+Reading needs no account and sets no cookie. Signed out, highlights, bookmarks, notes and the reading plan stay in the browser.
 
-The passage you type goes to BibleGateway inside a frame, the same as opening their site. The frame address is built with `encodeURIComponent`, so a passage cannot change the host or add parameters. Nothing from the frame is read back, and the page loads scripts from its own address only.
+Signing in on the web is optional. It uses the login shared by the jaybulb.com apps (api.jaybulb.com) and saves those four things there, each readable only by its owner. Sign in with Apple carries a one-time nonce, so a copied token is refused. The session is kept in local storage.
+
+The passage you type stays in the page. Everything shown from it, and from your notes, is escaped. The only outside scripts are Cloudflare's cookieless visit counter and Apple's sign-in, which loads when you open the sign-in sheet.
