@@ -99,7 +99,8 @@ Each version closes rows above and refreshes both matrices. Every release ships 
 - 7.0 Shortcuts and Siri: "read 1 Samuel 17", "what links to Psalm 23"
 - 8.0 sync highlights, notes and plans through iCloud, still no account
 - Web sign-in: a Services ID of Elah's own, so Apple's window stops saying Kernel. After 3.0.0 clears review, turn on Sign in with Apple for `com.nulljosh.bible` in the developer portal, make the ID with it as the primary app and `https://elah.jaybulb.com/read` as the return URL, add it to `APPLE_AUDIENCES` in jaybulb-api, change `APPLE` in `landing/account.js` and drop the line under the button
-- Web sign-in with Google: add `https://elah.jaybulb.com` to the OAuth client in Google Cloud, then a button beside Apple's
+- Web sign-in with Google: built and tested in draft PR 55 (branch `google-sign-in`), not merged. It needs `https://elah.jaybulb.com` added as a JavaScript origin on the web client in Google Cloud project `jaybulb-signin` (only the jatrommel Chrome profile can edit it). Undecided: a new client in the epiphany project instead, which would likely show "epiphany" to people signing in
+- Web sign-in with Apple or email is live on the web (PR 54). No real Apple login has been completed yet; `scripts/test_account.mjs` checks it end to end with a stand-in for Apple
 - 9.0 the interface in many languages, and public domain Bibles beyond English (Luther 1545, Reina-Valera 1909, Louis Segond 1910)
 - 10.0 Strong's numbers on the King James: tap a word for its Hebrew or Greek and every verse that uses it
 
