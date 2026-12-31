@@ -15,7 +15,7 @@ Build `docs/roadmap.md` one version at a time. 3.0.0 is with App Review. The cur
 - New Tests and Shots runs (52756556264, 52756556321) are pending. No new store screenshots yet.
 - The Apple sandbox test account does not exist. Apple's server returned error 500 three times when creating it.
 - The web stays free and reading never asks for an account. Optional sign-in with Apple or email (PR 54, merged and deployed) syncs highlights, bookmarks, notes and the plan through the shared items table. No real Apple login has been completed yet. Apple's window says Kernel because the shared Services ID belongs to that app; Elah gets its own after 3.0.0 clears review.
-- Google sign-in is built and tested in draft PR 55 (branch `google-sign-in`), not merged or deployed. It needs `https://elah.jaybulb.com` added as a JavaScript origin on the existing web client in Google Cloud project `jaybulb-signin`. The epiphany project was checked and rejected: its consent screen is unpublished, and publishing it would show a personal email as the support contact.
+- Google sign-in is live. The button is a frame from `atlin.jaybulb.com/google` (`public/google.html` in the atlin repo), because Google's client lists that site and not this one.
 - Live QA of web sign-in with a real email account: 9 of 9 checks pass on elah.jaybulb.com (sign-in, wrong password, highlight, bookmark, note and reading plan syncing between a phone-size and a desktop browser, reload, removals, sign-out, no page errors). The offline end-to-end test on main passes 18 of 18. No real Apple login yet.
 - Elah Pro is App Store only. People whose first copy is older than 2.7.0 keep Pro.
 - `./deploy.sh` ships the web; a push deploys nothing.
@@ -23,13 +23,12 @@ Build `docs/roadmap.md` one version at a time. 3.0.0 is with App Review. The cur
 
 ## Next, in order
 
-1. Google sign-in: once the origin is added to the jaybulb-signin web client, merge PR 55 and deploy the web, on Joshua's yes.
-2. Read the Tests and Shots runs (52756556264, 52756556321). Download the Shots pictures, run `swift scripts/store_shots.swift <raw> screenshots`, and look at every one.
-3. Make the Mac 3.1.0 build (see Upload a build).
-4. When 3.0.0 is approved: make 3.1.0, add the text, the shots and the banner. Then Product Hunt. Do not launch on Product Hunt before 3.0.0 is live.
-5. Watch the 3.0.0 review. A likely rejection is 3.1.2 (a subscription on features that never change): chapter videos added over time would answer it.
-6. Check the plans screen names the 3-day trial in TestFlight.
-7. Watch the Walk recording from GitHub: `gh run download <id> -R nulljosh/elah`. The UI tests have not run on an iPhone yet.
+1. Read the Tests and Shots runs (52756556264, 52756556321). Download the Shots pictures, run `swift scripts/store_shots.swift <raw> screenshots`, and look at every one.
+2. Make the Mac 3.1.0 build (see Upload a build).
+3. When 3.0.0 is approved: make 3.1.0, add the text, the shots and the banner. Then Product Hunt. Do not launch on Product Hunt before 3.0.0 is live.
+4. Watch the 3.0.0 review. A likely rejection is 3.1.2 (a subscription on features that never change): chapter videos added over time would answer it.
+5. Check the plans screen names the 3-day trial in TestFlight.
+6. Watch the Walk recording from GitHub: `gh run download <id> -R nulljosh/elah`. The UI tests have not run on an iPhone yet.
 
 ## Submitting with a subscription
 
