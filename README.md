@@ -1,23 +1,25 @@
 <img src="icon.svg" width="80" height="80" alt="Elah icon">
 
-![version](https://img.shields.io/badge/version-1.3.0-1745a8) ![license](https://img.shields.io/badge/license-Apache_2.0-1745a8)
+![version](https://img.shields.io/badge/version-3.0.0-1745a8) ![license](https://img.shields.io/badge/license-Apache_2.0-1745a8)
 
-Read the King James Bible on your iPhone, iPad and Mac. The app opens on the Map, every cross reference drawn as arcs, and any verse with cross references can show its chapter there.
+A Bible you can see. Every cross reference is one map of arcs, and Doré's engravings sit at the verses he drew. iPhone, iPad, Mac and the web.
 
-No account, no ads, no tracking. One page and a search box. Type any passage and read it in the King James, the same public domain text the app carries. One button takes you back to 1 Samuel 17.
+No account, no ads, no tracking.
 
 <p>
-<img src="docs/screenshots/light.png" width="360" alt="1 Samuel 17 in the NIV, light">
-<img src="docs/screenshots/dark.png" width="360" alt="1 Samuel 17 in the NIV, dark">
+<img src="docs/screenshots/read.gif" width="360" alt="1 Samuel 17: a verse opens its cross references, gets a highlight, and leads to another chapter">
+<img src="docs/screenshots/map.gif" width="360" alt="The Map in dark mode: arcs light up chapter by chapter, then zoom in">
 </p>
 
 Live at [elah.jaybulb.com](https://elah.jaybulb.com).
 
 ## Features
 
-Any book, chapter or range: `Psalm 23`, `John 3:16`, `1 Samuel 17:45-47`. The King James. The Map as the first tab in the app. Light and dark that follow your system.
+Any book, chapter or range: `Psalm 23`, `John 3:16`, `1 Samuel 17:45-47`. Tap a verse to see where it points. Highlight it, bookmark it, add a note, or share it as a card. Search every word, follow a reading plan, or have a chapter read aloud. Light and dark follow your system.
 
-There's a native app too, for iPhone, iPad and Mac. The King James is built in and works offline. Highlight, bookmark and add notes to any verse, search the whole Bible, read the verse of the day, or have a chapter read aloud. The app's menus and buttons follow your device in English or Spanish; the Bible text stays in English.
+Nine public domain Bibles: King James, Berean Standard, American Standard, New Heart, Young's, Darby, Webster, Basic English and Geneva. The apps carry them offline. The menus speak English or Spanish; the Bible text stays in English.
+
+The web version is free. Reading is free in the apps too, and Elah Pro adds the cross references, the Map and more Bibles.
 
 ## Run it
 
@@ -25,6 +27,7 @@ There's a native app too, for iPhone, iPad and Mac. The King James is built in a
 open landing/index.html
 cd app && xcodegen generate && open Bible.xcodeproj
 ./deploy.sh   # copies the brand files into landing/ and deploys the Worker
+node scripts/readme_gifs.mjs <node_modules/playwright-core>   # films the two GIFs above from the live web app
 python3 scripts/train_llm.py "1 Samuel 17"   # experiment, needs torch: trains a tiny language model on the KJV and prints what it writes
 ```
 
