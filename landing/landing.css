@@ -25,6 +25,8 @@ h1 em { display: block; font-style: normal; color: var(--accent); }
 .btn { display: inline-flex; align-items: center; height: var(--control); padding: 0 var(--s5); border: 0; border-radius: var(--r-pill); background: var(--btn); color: #fff; font: 600 17px/1 var(--font); text-decoration: none; cursor: pointer; }
 .btn:hover { filter: brightness(1.1); }
 .btn.ghost { background: var(--surface); color: var(--text); }
+.signin { margin-top: var(--s4); color: var(--sub); font-size: 15px; }
+.signin a { display: inline-block; padding: 9px 4px; color: var(--accent); font-weight: 600; }
 .fine { margin-top: var(--s3); color: var(--sub); font-size: var(--size-footnote); line-height: 18px; }
 
 .demo { display: block; width: 100%; max-width: 1040px; height: clamp(480px, 68vh, 760px); margin: 0 auto; border: 0; }

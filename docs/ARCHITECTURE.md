@@ -29,7 +29,7 @@ Elah is a Bible reader for iPhone, iPad, Mac and the web, with a map that draws 
 
 ## Where data lives
 
-The text, the cross references (from OpenBible.info) and the engravings (from Wikimedia Commons) ship with the app. Highlights, bookmarks, notes and settings are kept on the device. There is no account and no sync. The web reader keeps its colour choices in the browser.
+The text, the cross references (from OpenBible.info) and the engravings (from Wikimedia Commons) ship with the app. Highlights, bookmarks, notes and settings are kept on the device. The app has no account and no sync. The web reader keeps the same things in the browser, and in the shared `items` table of jaybulb-api for someone who signs in (`landing/account.js`).
 
 ## Build and test
 

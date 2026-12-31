@@ -66,7 +66,7 @@ const Tabs = (() => {
     r.innerHTML = '<h1>Saved</h1><div class="row kinds">' + [['bookmarks', 'Bookmarks'], ['highlights', 'Highlights'], ['notes', 'Notes']].map(([id, n]) => btn('data-kind="' + id + '" aria-pressed="' + (id === kind) + '"', n)).join('') + '</div>'
       + (list.length ? list.map(([k, at]) => '<button type="button" class="hit' + (k in m.highlights ? ' hl' + m.highlights[k] : '') + '" data-go="' + cite(at) + '"><b>' + esc(cite(at)) + '</b>' + esc(Marks.words(k))
         + (kind === 'notes' ? '<span class="mine">' + esc(m.notes[k]) + '</span>' : '') + '</button>').join('')
-        : '<p class="note">Tap a verse to bookmark it, highlight it or write a note. It waits here, in this browser only.</p>');
+        : '<p class="note">Tap a verse to bookmark it, highlight it or write a note. It waits here. Sign in to keep it on every browser.</p>');
   }
 
   function open(tab, push) {
@@ -97,6 +97,7 @@ const Tabs = (() => {
   show = ref => { plain(ref); select('bible'); if (started) remember(); };
 
   return {
+    refresh() { if (current === 'today') today(); else if (current === 'saved') saved(); },   // after a sync changes what is saved
     async start() {
       started = true;
       select('bible');
