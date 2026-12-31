@@ -4,6 +4,7 @@
 const Account = (() => {
   if (document.body.classList.contains('demo')) return {};
   const APPLE = 'com.heyitsmejosh.websignin';   // elah.jaybulb.com/read is registered on it: asc web service-ids domains
+  const GOOGLE = '337798947774-he7noqsqk3epo00ic06ibpom75p3tr3h.apps.googleusercontent.com';   // elah.jaybulb.com is an allowed origin on it, in Google Cloud
   const KINDS = ['highlight', 'bookmark', 'note', 'plan'];
   const $ = s => dlg.querySelector(s), json = (k, none) => { try { return JSON.parse(store(k, '')) || none; } catch (e) { return none; } };
   let sb, ready, user = null, busy = false, resetting = false;
@@ -123,6 +124,7 @@ const Account = (() => {
       <p class="note">Keep your highlights, bookmarks, notes and reading plan on every browser you use. You never need an account to read.</p>
       <div id="social"><button type="button" id="apple"><svg width="17" height="20" viewBox="0 0 814 1000" fill="currentColor" aria-hidden="true"><path d="M788 341c-6 4-108 62-108 190 0 148 130 201 134 202-1 3-21 71-69 141-42 62-87 124-155 124s-85-40-163-40c-76 0-103 41-165 41s-105-57-155-127C49 790 1 663 1 541c0-194 126-297 250-297 66 0 121 43 163 43 39 0 101-46 176-46 28 0 131 3 198 100zM554 159c31-37 53-88 53-139 0-7-1-14-2-20-50 2-110 34-146 76-28 32-55 83-55 135 0 8 1 16 2 18 3 1 8 1 13 1 45 0 102-30 135-71z"/></svg>Sign in with Apple</button>
       <p class="via">Apple's window says Kernel, another of our apps. It is the same login.</p>
+      <div id="google"></div>
       <p class="or">or use your email</p></div>
       <form><input type="email" name="email" aria-label="Email" placeholder="Email" autocomplete="username" required><input type="password" name="password" aria-label="Password" placeholder="Password" autocomplete="current-password" minlength="8" required>
       <button class="go">Sign in</button></form>
@@ -155,17 +157,29 @@ const Account = (() => {
   }).catch(e => { ready = null; throw e; });
 
   // Apple's script loads when the sheet opens, not on the click: Safari blocks a popup that waits for a download first.
-  let raw, apple;
-  const loadApple = () => apple ||= new Promise((ok, no) => {
+  let raw;
+  const loading = {}, script = src => loading[src] ||= new Promise((ok, no) => {
     const s = document.createElement('script');
-    s.src = 'https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js';
-    s.onload = ok; s.onerror = () => { apple = null; s.remove(); no(); };
+    s.src = src; s.onload = ok; s.onerror = () => { delete loading[src]; s.remove(); no(); };
     document.head.append(s);
   });
-  async function prime() {   // Apple signs the hash, the API gets the original: a stolen token is no use without it
-    raw = crypto.randomUUID();
-    const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw)))].map(b => b.toString(16).padStart(2, '0')).join('');
-    await loadApple();
+  async function nonce() {   // they sign the hash, the API gets the original: a stolen token is no use without it
+    const secret = crypto.randomUUID(), sum = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(secret));
+    return [secret, [...new Uint8Array(sum)].map(b => b.toString(16).padStart(2, '0')).join('')];
+  }
+  // Google draws its own button, in its own frame, and calls back with the token.
+  async function primeGoogle() {
+    const [secret, hash] = await nonce();
+    await script('https://accounts.google.com/gsi/client');
+    google.accounts.id.initialize({ client_id: GOOGLE, nonce: hash, callback: ({ credential }) => doing(async () => { say(''); must(await sb.auth.signInWithIdToken({ provider: 'google', token: credential, nonce: secret })); }) });
+    $('#google').replaceChildren();
+    google.accounts.id.renderButton($('#google'), { shape: 'pill', size: 'large', theme: dark.matches ? 'filled_black' : 'outline', text: 'signin_with', width: Math.min(400, $('#google').offsetWidth) });
+  }
+  async function prime() {
+    primeGoogle().catch(() => {});   // no Google, no button: Apple and email are still there
+    const [secret, hash] = await nonce();
+    await script('https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js');
+    raw = secret;
     AppleID.auth.init({ clientId: APPLE, scope: 'name email', redirectURI: location.origin + '/read', nonce: hash, usePopup: true });
     $('#apple').disabled = false;
   }

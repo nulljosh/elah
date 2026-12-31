@@ -18,15 +18,15 @@ const db = new DatabaseSync(':memory:'); db.exec('PRAGMA foreign_keys=ON'); db.e
 const prepare = (sql, args = []) => ({ bind: (...a) => prepare(sql, a), first: async () => db.prepare(sql).get(...args) ?? null, all: async () => ({ results: db.prepare(sql).all(...args) }), run: async () => ({ meta: { changes: db.prepare(sql).run(...args).changes } }) });
 const mails = [], kv = { get: async () => null, put: async () => {}, delete: async () => {}, list: async () => ({ keys: [], list_complete: true }) };
 const env = { DB: { prepare, batch: async l => { const o = []; for (const s of l) o.push(await s.all()); return o; } }, AUTHMAIL: { fetch: async (u, o) => { mails.push(JSON.parse(o.body)); return new Response('{}'); } },
-  BILLING: { fetch: async () => new Response('{"ok":true,"subscriptions":[]}') }, FILES: kv, DOSE_KV: kv, JWT_SECRET: 'test', INTERNAL_SECRET: 'x', ALLOWED_ORIGIN_SUFFIX: '.jaybulb.com', APPLE_AUDIENCES: 'com.heyitsmejosh.websignin', GOOGLE_AUDIENCES: 'g' };
+  BILLING: { fetch: async () => new Response('{"ok":true,"subscriptions":[]}') }, FILES: kv, DOSE_KV: kv, JWT_SECRET: 'test', INTERNAL_SECRET: 'x', ALLOWED_ORIGIN_SUFFIX: '.jaybulb.com', APPLE_AUDIENCES: 'com.heyitsmejosh.websignin', GOOGLE_AUDIENCES: '337798947774-he7noqsqk3epo00ic06ibpom75p3tr3h.apps.googleusercontent.com' };
 const ctx = { waitUntil() {} };
 // Apple's signing key, ours for the test
 const pair = await crypto.subtle.generateKey({ name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['sign', 'verify']);
 const jwk = { ...(await crypto.subtle.exportKey('jwk', pair.publicKey)), kid: 'k' }, real = globalThis.fetch;
-globalThis.fetch = async (u, o) => String(u) === 'https://appleid.apple.com/auth/keys' ? Response.json({ keys: [jwk] }) : real(u, o);
+globalThis.fetch = async (u, o) => ['https://appleid.apple.com/auth/keys', 'https://www.googleapis.com/oauth2/v3/certs'].includes(String(u)) ? Response.json({ keys: [jwk] }) : real(u, o);
 const b64 = x => Buffer.from(x).toString('base64url');
-async function appleToken(nonce, sub, email) {
-  const p = b64(JSON.stringify({ alg: 'RS256', kid: 'k' })) + '.' + b64(JSON.stringify({ iss: 'https://appleid.apple.com', aud: 'com.heyitsmejosh.websignin', exp: Date.now() / 1000 + 600, sub, email, email_verified: true, nonce }));
+async function appleToken(nonce, sub, email, who = { iss: 'https://appleid.apple.com', aud: 'com.heyitsmejosh.websignin' }) {
+  const p = b64(JSON.stringify({ alg: 'RS256', kid: 'k' })) + '.' + b64(JSON.stringify({ ...who, exp: Date.now() / 1000 + 600, sub, email, email_verified: true, nonce }));
   return p + '.' + b64(new Uint8Array(await crypto.subtle.sign('RSASSA-PKCS1-v1_5', pair.privateKey, Buffer.from(p))));
 }
 const rows = () => db.prepare("SELECT kind,id,data,deleted FROM items WHERE app='elah' ORDER BY kind,id").all().map(r => ({ ...r }));
@@ -50,8 +50,10 @@ async function device({ width = 393, height = 760, colorScheme = 'light', apple 
       return route.fulfill({ status: r.status, headers: Object.fromEntries(r.headers), body: Buffer.from(await r.arrayBuffer()) });
     }
     if (u.host === 'appleid.cdn-apple.com') return route.fulfill({ contentType: 'text/javascript', body: 'window.AppleID={auth:{init(c){this.c=c},signIn(){return appleSheet(this.c)}}}' });
+    if (u.pathname === '/gsi/client') return route.fulfill({ contentType: 'text/javascript', body: 'window.google={accounts:{id:{initialize(c){this.c=c},renderButton(el){const b=document.createElement("button");b.type="button";b.textContent="Google";b.onclick=async()=>this.c.callback({credential:await googleNode(this.c.client_id,this.c.nonce)});el.append(b)}}}}' });
     return route.abort();
   });
+  await c.exposeFunction('googleNode', (aud, nonce) => appleToken(nonce, 'google-1', 'ann@example.com', { iss: 'https://accounts.google.com', aud }));
   await c.exposeFunction('appleSheetNode', async conf => closePopup ? null : { conf, token: await appleToken(conf.nonce, ...apple) });
   await c.addInitScript(() => { window.appleSheet = async conf => { const r = await appleSheetNode(conf); if (!r) throw { error: 'popup_closed_by_user' }; window.appleConf = r.conf; return { authorization: { id_token: r.token }, user: { name: { firstName: 'Ann', lastName: 'Lee' } } }; }; });
   const p = await c.newPage();
@@ -87,6 +89,11 @@ assert.deepEqual(rows().map(r => r.kind + r.id), ['bookmark' + V + 1, 'highlight
   const n = createHash('sha256').update('secret').digest('hex'), t = await appleToken(n, 'apple-1', 'ann@example.com');
   const go = nonce => worker.fetch(new Request('https://api.jaybulb.com/auth/token?grant_type=id_token', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ provider: 'apple', id_token: t, nonce }) }), env, ctx).then(r => r.status);
   assert.equal(await go(), 401); assert.equal(await go('wrong'), 401); assert.equal(await go('secret'), 200); ok('a stolen Apple token is refused');
+}
+
+{ // Google, with the same address, is the same account
+  const g = await device(); await g.open(); await g.p.click('#acct'); await g.p.click('#google button'); await g.said('Everything is saved');
+  assert.deepEqual((await g.store()).highlights, { [V + 1]: 1 }); assert.equal(db.prepare('SELECT count(*) n FROM auth_users').get().n, 1); assert.deepEqual(g.errors, []); await g.c.close(); ok('Sign in with Google opens the same account');
 }
 
 // 3. A second device gets them, on the page, without a reload; edits and removals travel both ways

@@ -19,7 +19,7 @@ Any book, chapter or range: `Psalm 23`, `John 3:16`, `1 Samuel 17:45-47`. Tap a 
 
 Nine public domain Bibles: King James, Berean Standard, American Standard, New Heart, Young's, Darby, Webster, Basic English and Geneva. The apps carry them offline. The menus speak English or Spanish; the Bible text stays in English.
 
-On the web you can sign in, with Apple or your email, to keep highlights, bookmarks, notes and your reading plan in every browser.
+On the web you can sign in, with Apple, Google or your email, to keep highlights, bookmarks, notes and your reading plan in every browser.
 
 The web version is free. Reading is free in the apps too, and Elah Pro adds the cross references, the Map and more Bibles.
 
