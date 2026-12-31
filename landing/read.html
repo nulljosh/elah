@@ -84,6 +84,8 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
 main h2{font-size:17px;margin:24px 0 8px}
 main .note{font-size:15px;line-height:22px;color:var(--text2,#888)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* On the landing page the map holds still, so a swipe over it scrolls the page. */
+html:has(body.demo main[data-view=map]){overflow:hidden}
 </style>
 <link rel="stylesheet" href="plates.css">
 <link rel="stylesheet" href="extras.css">
